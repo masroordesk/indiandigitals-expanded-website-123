@@ -11,6 +11,25 @@ function getLogoSvg(size){
 }
 
 // ============================================================
+// NEW B2B SAAS SERVICES LIST (Injected into Header & Footer)
+// ============================================================
+var NEW_SAAS_SERVICES = [
+  { name: 'Content Production for B2B SaaS', url: '/services/content-production-for-b2b-saas/' },
+  { name: 'B2B SaaS Content Writing Agency', url: '/services/b2b-saas-content-writing-agency/' },
+  { name: 'Content Refresh for B2B SaaS', url: '/services/content-refresh-for-b2b-saas/' },
+  { name: 'Website & Landing Page Copy for B2B SaaS', url: '/services/website-and-landing-page-copy-for-b2b-saas-brands/' },
+  { name: 'Case Studies Writing for B2B SaaS', url: '/services/case-studies-writing-for-b2b-saas-brands/' }
+];
+
+// ============================================================
+// FREE RESOURCES LIST (Playbooks)
+// ============================================================
+var FREE_RESOURCES = [
+  { name: 'Free Product-Led Content Playbook', url: '/free-resources/free-product-led-content-playbook/' },
+  { name: 'BOFU Content Creation Free Playbook', url: '/free-resources/bofu-content-creation-free-playbook/' }
+];
+
+// ============================================================
 // FREE TOOLS LIST (Add new tools here in the future!)
 // ============================================================
 var FREE_TOOLS = [
@@ -61,11 +80,67 @@ var SOCIALS = [
 
   var nav = document.querySelector('header.hdr nav.nav');
   if(nav){
+    // 1. Remove standalone "AI Search" link from top-level header (already in Services dropdown)
+    var standaloneAiLink = nav.querySelector(':scope > a[href="/services/ai-search-optimization/"]');
+    if(standaloneAiLink){
+      standaloneAiLink.remove();
+    }
+
+    // 2. Remove duplicate plain "Contact" link from header (keep "Let's Talk" button)
     var contactLink = nav.querySelector('a[href="/contact/"]:not(.btn)');
     if(contactLink){
       contactLink.remove();
     }
 
+    // 3. Rename "Insights" to "Blogs" (keep /blog URL)
+    var blogLink = nav.querySelector(':scope > a[href="/blog"]');
+    if(blogLink){
+      blogLink.textContent = 'Blogs';
+    }
+
+    // 4. Add all 5 new B2B SaaS service pages to the Services dropdown
+    var servicesDd = nav.querySelector('.dd');
+    if(servicesDd){
+      servicesDd.classList.add('services-dd');
+      var servicesMenu = servicesDd.querySelector('.ddm');
+      if(servicesMenu){
+        NEW_SAAS_SERVICES.forEach(function(s){
+          if(!servicesMenu.querySelector('a[href="' + s.url + '"]')){
+            var a = document.createElement('a');
+            a.href = s.url;
+            a.textContent = s.name;
+            servicesMenu.appendChild(a);
+          }
+        });
+      }
+    }
+
+    // 5. Inject "Free Resources" dropdown (Playbooks)
+    if(FREE_RESOURCES.length && !nav.querySelector('.free-resources-dd')){
+      var resDd = document.createElement('div');
+      resDd.className = 'dd free-resources-dd';
+      var resTop = document.createElement('a');
+      resTop.href = '/free-resources/';
+      resTop.innerHTML = 'Free Resources &#9662;';
+      var resMenu = document.createElement('div');
+      resMenu.className = 'ddm';
+      FREE_RESOURCES.forEach(function(r){
+        var a = document.createElement('a');
+        a.href = r.url;
+        a.textContent = r.name;
+        resMenu.appendChild(a);
+      });
+      resDd.appendChild(resTop);
+      resDd.appendChild(resMenu);
+
+      if(blogLink){
+        nav.insertBefore(resDd, blogLink);
+      } else {
+        nav.appendChild(resDd);
+      }
+    }
+
+    // 6. Inject "Free Tools" dropdown
     if(FREE_TOOLS.length && !nav.querySelector('.free-tools-dd')){
       var dd = document.createElement('div');
       dd.className = 'dd free-tools-dd';
@@ -88,14 +163,14 @@ var SOCIALS = [
       dd.appendChild(topLink);
       dd.appendChild(menu);
 
-      var refLink = nav.querySelector('a[href="/blog"]') || nav.querySelector('a[href="/contact/"]');
-      if(refLink){
-        nav.insertBefore(dd, refLink);
+      if(blogLink){
+        nav.insertBefore(dd, blogLink);
       } else {
         nav.appendChild(dd);
       }
     }
 
+    // 7. Add soft-tinted icon badges to all dropdown items
     var tints = [
       { bg: '#eef4ff', fg: '#2563eb', sym: '&#9673;' },
       { bg: '#fff3eb', fg: '#F55F08', sym: '&#9670;' },
@@ -116,6 +191,7 @@ var SOCIALS = [
     });
   }
 
+  // Upgrade Footer with Services, Industries, Locations, Free Resources, Free Tools, Blogs
   var ftr = document.querySelector('footer.ftr');
   if(ftr){
     var stickersHtml = REVIEW_BADGES.map(function(b){
@@ -127,6 +203,14 @@ var SOCIALS = [
 
     var socialsHtml = SOCIALS.map(function(s){
       return '<a class="ftr-soc-btn" href="' + s.url + '" target="_blank" rel="noopener noreferrer" aria-label="' + s.name + '" title="' + s.name + '">' + s.svg + '</a>';
+    }).join('');
+
+    var newSaasLinksHtml = NEW_SAAS_SERVICES.map(function(s){
+      return '<a href="' + s.url + '">' + s.name + '</a>';
+    }).join('');
+
+    var resourcesLinksHtml = FREE_RESOURCES.map(function(r){
+      return '<a href="' + r.url + '">' + r.name + '</a>';
     }).join('');
 
     var toolsLinksHtml = FREE_TOOLS.map(function(t){
@@ -152,26 +236,29 @@ var SOCIALS = [
             '<a href="/services/paid-media-management/">Paid Media Management</a>' +
             '<a href="/services/social-media-marketing/">Social Media Marketing</a>' +
             '<a href="/services/linkedin-strategy-ghostwriting/">LinkedIn Strategy &amp; Executive Ghostwriting</a>' +
+            newSaasLinksHtml +
             '<a href="/services/" style="color:#fff;font-weight:600;">All services &rarr;</a>' +
-            '<div style="margin-top:24px;"><span class="ftr-pill">Free Tools</span></div>' +
-            toolsLinksHtml +
           '</div>' +
           '<div class="ftr-col-div">' +
-            '<span class="ftr-pill">Company</span>' +
+            '<span class="ftr-pill">Free Resources</span>' +
+            resourcesLinksHtml +
+            '<div style="margin-top:22px;"><span class="ftr-pill">Free Tools</span></div>' +
+            toolsLinksHtml +
+            '<div style="margin-top:22px;"><span class="ftr-pill">Explore</span></div>' +
             '<a href="/industries/">Industries</a>' +
             '<a href="/locations/">Locations</a>' +
-            '<a href="/blog">Insights</a>' +
+            '<a href="/blog">Blogs</a>' +
             '<a href="/contact/">Contact</a>' +
             '<a href="/privacy-policy/">Privacy Policy</a>' +
             '<a href="/terms-of-engagement/">Terms of Engagement</a>' +
-            '<div style="margin-top:24px;"><span class="ftr-pill">Offices</span></div>' +
+          '</div>' +
+          '<div class="ftr-col-div">' +
+            '<span class="ftr-pill">Offices</span>' +
             '<a href="/digital-marketing-agency-in-noida/">Noida</a>' +
             '<a href="/digital-marketing-agency-in-varanasi/">Varanasi</a>' +
             '<a href="/digital-marketing-agency-in-ahmedabad/">Ahmedabad</a>' +
             '<a href="/digital-marketing-agency-in-prayagraj/">Prayagraj</a>' +
-          '</div>' +
-          '<div class="ftr-col-div">' +
-            '<span class="ftr-pill">Follow Us</span>' +
+            '<div style="margin-top:22px;"><span class="ftr-pill">Follow Us</span></div>' +
             '<div class="ftr-socials">' + socialsHtml + '</div>' +
             '<p style="font-size:13px;color:#83929a;">10+ years guiding B2B, SaaS, and local market leaders across Google Search and AI answer engines.</p>' +
           '</div>' +
@@ -216,7 +303,7 @@ document.querySelectorAll('.eform').forEach(function(f){
   });
 });
 
-// Recent blog posts on homepage (Live pull of latest 4 published posts)
+// Recent blog posts on homepage & service pages (Live pull of latest 4 published posts)
 var box=document.getElementById('blogs');
 if(box){
   var feeds=['/blog/rss/','/blog/rss.xml','/blog/feed/','/blog/sitemap-posts.xml'];
@@ -247,7 +334,7 @@ if(box){
           a.innerHTML=
             '<div>' +
               '<div class="insight-meta">' +
-                '<span class="insight-tag">Insight 0' + (idx + 1) + '</span>' +
+                '<span class="insight-tag">Blog 0' + (idx + 1) + '</span>' +
                 (dateStr ? '<span class="insight-date">' + dateStr + '</span>' : '') +
               '</div>' +
               '<h3></h3>' +
