@@ -24,7 +24,7 @@ var FREE_TOOLS = [
       var dd = document.createElement('div');
       dd.className = 'dd free-tools-dd';
       var topLink = document.createElement('a');
-      topLink.href = FREE_TOOLS[0].url;
+      topLink.href = '/free-tools/';
       topLink.innerHTML = 'Free Tools &#9662;';
       var menu = document.createElement('div');
       menu.className = 'ddm';
@@ -34,6 +34,12 @@ var FREE_TOOLS = [
         a.textContent = t.name;
         menu.appendChild(a);
       });
+
+      var allLink = document.createElement('a');
+      allLink.href = '/free-tools/';
+      allLink.innerHTML = '<b>All free tools &rarr;</b>';
+      menu.appendChild(allLink);
+
       dd.appendChild(topLink);
       dd.appendChild(menu);
 
