@@ -83,8 +83,19 @@ var FREE_TOOLS = [
   }
 })();
 
-// WhatsApp popup
-try{if(!sessionStorage.getItem('wapop')){setTimeout(function(){var p=document.getElementById('wapop');if(p)p.hidden=false;},4000);}}catch(e){}
+// Compact WhatsApp popup across all pages
+try{
+  var p=document.getElementById('wapop');
+  if(p){
+    var existingLink = p.querySelector('a');
+    var waHref = existingLink ? existingLink.getAttribute('href') : 'https://wa.me/919451300365?text=Hi%20Indian%20Digitals%2C%20I%27d%20like%20to%20grow%20my%20business.';
+    p.innerHTML = '<button aria-label="Close" onclick="this.parentNode.hidden=true;sessionStorage.setItem(\'wapop\',\'1\')">&times;</button><b>Get your brand more business</b><a href="' + waHref + '" target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp.</a>';
+    if(!sessionStorage.getItem('wapop')){
+      setTimeout(function(){p.hidden=false;},4000);
+    }
+  }
+}catch(e){}
+
 // Web3Forms AJAX (same endpoint and access key as the original site)
 document.querySelectorAll('.eform').forEach(function(f){
   f.addEventListener('submit',async function(ev){
@@ -100,6 +111,7 @@ document.querySelectorAll('.eform').forEach(function(f){
     b.disabled=false;b.textContent='Send Enquiry';
   });
 });
+
 // Recent blog posts on homepage (reads the feed of the blog served at /blog)
 var box=document.getElementById('blogs');
 if(box){
