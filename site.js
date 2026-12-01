@@ -5,7 +5,8 @@
 var FREE_TOOLS = [
   { name: 'Google Review QR Code Generator', url: '/free-tools/google-review-qr-code-generator/' },
   { name: 'Website SEO Checker', url: '/free-tools/website-seo-checker/' },
-  { name: 'llms.txt & AI Crawler Generator', url: '/free-tools/llms-txt-generator/' }
+  { name: 'llms.txt & AI Crawler Generator', url: '/free-tools/llms-txt-generator/' },
+  { name: 'LinkedIn Post Formatter & Hook Previewer', url: '/free-tools/linkedin-post-formatter/' }
 ];
 
 // Inject "Free Tools" dropdown into Header & section into Footer on every page
