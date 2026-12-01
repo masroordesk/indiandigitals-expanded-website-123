@@ -1,5 +1,10 @@
 (function(){
 // ============================================================
+// BRAND LOGO PATH (Transparent Orange Logo)
+// ============================================================
+var LOGO_URL = '/Indiandigitals_logo_orange_transparent.png';
+
+// ============================================================
 // FREE TOOLS LIST (Add new tools here in the future!)
 // ============================================================
 var FREE_TOOLS = [
@@ -38,6 +43,13 @@ var SOCIALS = [
 // HEADER & FOOTER ENHANCEMENT ACROSS ALL PAGES
 // ============================================================
 (function(){
+  // Swap Header Logo to Transparent Orange Logo across all pages
+  var hdrLogoImg = document.querySelector('header.hdr .logo img');
+  if(hdrLogoImg){
+    hdrLogoImg.src = LOGO_URL;
+    hdrLogoImg.style.borderRadius = '0';
+  }
+
   var nav = document.querySelector('header.hdr nav.nav');
   if(nav){
     // Remove duplicate plain "Contact" link from header (keep "Let's Talk" button)
@@ -120,7 +132,7 @@ var SOCIALS = [
       '<div class="wrap">' +
         '<div class="fg">' +
           '<div>' +
-            '<p style="color:#d8e2e7;font-size:15px;max-width:310px;">Digital marketing for businesses ready to be found, trusted, and chosen across traditional search, social channels, and AI answer engines.</p>' +
+            '<p style="color:#d8e2e7;font-size:15px;max-width:320px;">Indian Digitals is a digital marketing agency that helps growing businesses get more leads and more revenue. We do it with SEO, content, design, and AI search, so your growth is easy to see and track.</p>' +
             '<p>&#128233; <a href="mailto:contact@indiandigitals.com">contact@indiandigitals.com</a><br>' +
             '&#128222; <a href="tel:+919451300365">+91 9451300365</a><br>' +
             '&#128222; <a href="tel:+919455536550">+91 9455536550</a></p>' +
@@ -161,7 +173,7 @@ var SOCIALS = [
         '</div>' +
         '<div class="ftr-bottom">' +
           '<a class="ftr-brand-lg" href="/" aria-label="Indian Digitals home">' +
-            '<img src="/android-chrome-192x192.png" width="36" height="36" alt="Indian Digitals logo" style="border-radius:8px;">' +
+            '<img src="' + LOGO_URL + '" width="34" height="34" alt="Indian Digitals logo">' +
             '<span>INDIAN<b>DIGITALS</b></span>' +
           '</a>' +
           '<p class="copy">&copy; Indian Digitals 2026. All rights reserved.</p>' +
