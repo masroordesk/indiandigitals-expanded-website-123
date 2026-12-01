@@ -97,4 +97,11 @@ if(box){
           var t=(n.querySelector('title')||{}).textContent||'',l=(n.querySelector('link')||{}).textContent||(n.querySelector('link')||{getAttribute:function(){return''}}).getAttribute('href'),
           ds=((n.querySelector('description,summary')||{}).textContent||'').replace(/<[^>]+>/g,'').slice(0,130);
           var a=document.createElement('a');a.className='card';a.href=l.replace(/^https?:\/\/[^/]+/,'');
-          a.innerHTML='<h3></h3><p></p><span>Read article &rarr;</span>';a.querySelector('h3').textContent=t;a.querySelector('p').
+          a.innerHTML='<h3></h3><p></p><span>Read article &rarr;</span>';a.querySelector('h3').textContent=t;a.querySelector('p').textContent=ds+(ds?'...':'');box.appendChild(a);
+        });
+        return;
+      }catch(e){}
+    }
+  })();
+}
+})();
