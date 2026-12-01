@@ -3,7 +3,8 @@
 // FREE TOOLS LIST (Add new tools here in the future!)
 // ============================================================
 var FREE_TOOLS = [
-  { name: 'Google Review QR Code Generator', url: '/free-tools/google-review-qr-code-generator/' }
+  { name: 'Google Review QR Code Generator', url: '/free-tools/google-review-qr-code-generator/' },
+  { name: 'Website SEO Checker', url: '/free-tools/website-seo-checker/' }
 ];
 
 // Inject "Free Tools" dropdown into Header & section into Footer on every page
@@ -89,18 +90,3 @@ if(box){
     for(var i=0;i<feeds.length;i++){
       try{
         var r=await fetch(feeds[i]);if(!r.ok)continue;
-        var x=new DOMParser().parseFromString(await r.text(),'text/xml'),it=[].slice.call(x.querySelectorAll('item,entry')).slice(0,3);
-        if(!it.length)continue;
-        box.innerHTML='';
-        it.forEach(function(n){
-          var t=(n.querySelector('title')||{}).textContent||'',l=(n.querySelector('link')||{}).textContent||(n.querySelector('link')||{getAttribute:function(){return''}}).getAttribute('href'),
-          ds=((n.querySelector('description,summary')||{}).textContent||'').replace(/<[^>]+>/g,'').slice(0,130);
-          var a=document.createElement('a');a.className='card';a.href=l.replace(/^https?:\/\/[^/]+/,'');
-          a.innerHTML='<h3></h3><p></p><span>Read article &rarr;</span>';a.querySelector('h3').textContent=t;a.querySelector('p').textContent=ds+(ds?'...':'');box.appendChild(a);
-        });
-        return;
-      }catch(e){}
-    }
-  })();
-}
-})();
