@@ -49,7 +49,6 @@ var SOCIALS = [
 // HEADER & FOOTER ENHANCEMENT ACROSS ALL PAGES
 // ============================================================
 (function(){
-  // Swap Header Logo image with inline Transparent Orange Vector SVG
   var hdrLogo = document.querySelector('header.hdr .logo');
   if(hdrLogo){
     var oldImg = hdrLogo.querySelector('img');
@@ -62,13 +61,11 @@ var SOCIALS = [
 
   var nav = document.querySelector('header.hdr nav.nav');
   if(nav){
-    // Remove duplicate plain "Contact" link from header (keep "Let's Talk" button)
     var contactLink = nav.querySelector('a[href="/contact/"]:not(.btn)');
     if(contactLink){
       contactLink.remove();
     }
 
-    // Inject "Free Tools" dropdown if not present
     if(FREE_TOOLS.length && !nav.querySelector('.free-tools-dd')){
       var dd = document.createElement('div');
       dd.className = 'dd free-tools-dd';
@@ -99,7 +96,6 @@ var SOCIALS = [
       }
     }
 
-    // Add SaaStorm-style soft-tinted icon badges to dropdown items
     var tints = [
       { bg: '#eef4ff', fg: '#2563eb', sym: '&#9673;' },
       { bg: '#fff3eb', fg: '#F55F08', sym: '&#9670;' },
@@ -120,7 +116,6 @@ var SOCIALS = [
     });
   }
 
-  // Upgrade Footer to SaaStorm-Style Dark Grid with Stickers & Social Icons
   var ftr = document.querySelector('footer.ftr');
   if(ftr){
     var stickersHtml = REVIEW_BADGES.map(function(b){
@@ -221,7 +216,7 @@ document.querySelectorAll('.eform').forEach(function(f){
   });
 });
 
-// Recent blog posts on homepage
+// Recent blog posts on homepage (Live pull of latest 4 published posts)
 var box=document.getElementById('blogs');
 if(box){
   var feeds=['/blog/rss/','/blog/rss.xml','/blog/feed/','/blog/sitemap-posts.xml'];
@@ -229,14 +224,42 @@ if(box){
     for(var i=0;i<feeds.length;i++){
       try{
         var r=await fetch(feeds[i]);if(!r.ok)continue;
-        var x=new DOMParser().parseFromString(await r.text(),'text/xml'),it=[].slice.call(x.querySelectorAll('item,entry')).slice(0,3);
+        var x=new DOMParser().parseFromString(await r.text(),'text/xml');
+        var it=[].slice.call(x.querySelectorAll('item,entry')).slice(0,4);
         if(!it.length)continue;
         box.innerHTML='';
-        it.forEach(function(n){
-          var t=(n.querySelector('title')||{}).textContent||'',l=(n.querySelector('link')||{}).textContent||(n.querySelector('link')||{getAttribute:function(){return''}}).getAttribute('href'),
-          ds=((n.querySelector('description,summary')||{}).textContent||'').replace(/<[^>]+>/g,'').slice(0,130);
-          var a=document.createElement('a');a.className='card';a.href=l.replace(/^https?:\/\/[^/]+/,'');
-          a.innerHTML='<h3></h3><p></p><span>Read article</span>';a.querySelector('h3').textContent=t;a.querySelector('p').textContent=ds+(ds?'...':'');box.appendChild(a);
+        it.forEach(function(n, idx){
+          var t=(n.querySelector('title')||{}).textContent||'';
+          var l=(n.querySelector('link')||{}).textContent||(n.querySelector('link')||{getAttribute:function(){return''}}).getAttribute('href');
+          var rawDesc=(n.querySelector('description,summary')||{}).textContent||'';
+          var ds=rawDesc.replace(/<[^>]+>/g,'').trim().slice(0,125);
+          var pubRaw=(n.querySelector('pubDate,published,updated')||{}).textContent||'';
+          var dateStr='';
+          if(pubRaw){
+            var dObj=new Date(pubRaw);
+            if(!isNaN(dObj.getTime())){
+              dateStr=dObj.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+            }
+          }
+          var a=document.createElement('a');
+          a.className='insight-card';
+          a.href=l.replace(/^https?:\/\/[^/]+/,'');
+          a.innerHTML=
+            '<div>' +
+              '<div class="insight-meta">' +
+                '<span class="insight-tag">Insight 0' + (idx + 1) + '</span>' +
+                (dateStr ? '<span class="insight-date">' + dateStr + '</span>' : '') +
+              '</div>' +
+              '<h3></h3>' +
+              '<p></p>' +
+            '</div>' +
+            '<div class="insight-foot">' +
+              '<span>Read article</span>' +
+              '<span class="insight-arrow">&rarr;</span>' +
+            '</div>';
+          a.querySelector('h3').textContent=t;
+          a.querySelector('p').textContent=ds+(ds?'...':'');
+          box.appendChild(a);
         });
         return;
       }catch(e){}
