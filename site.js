@@ -10,7 +10,7 @@ var FREE_TOOLS = [
   { name: 'WhatsApp Business Link & QR Generator', url: '/free-tools/whatsapp-link-qr-generator/' }
 ];
 
-// Inject "Free Tools" dropdown into Header & section into Footer on every page
+// Inject "Free Tools" dropdown into Header & section/phone into Footer on every page
 (function(){
   var nav = document.querySelector('header.hdr nav.nav');
   if(nav){
@@ -51,6 +51,25 @@ var FREE_TOOLS = [
         nav.appendChild(dd);
       }
     }
+  }
+
+  // Footer Phone Number Update (shows both +91 94513 00365 and +91 94555 36550 across all pages)
+  var ftrTel = document.querySelector('footer.ftr a[href^="tel:"]');
+  if(ftrTel && ftrTel.parentNode && !ftrTel.parentNode.querySelector('.ftr-tel-added')){
+    var currentHref = ftrTel.getAttribute('href');
+    var secondHref = currentHref === 'tel:+919455536550' ? 'tel:+919451300365' : 'tel:+919455536550';
+    var secondText = currentHref === 'tel:+919455536550' ? '+91 94513 00365' : '+91 94555 36550';
+
+    var sep = document.createElement('span');
+    sep.className = 'ftr-tel-added';
+    sep.innerHTML = ' &bull; ';
+
+    var secondLink = document.createElement('a');
+    secondLink.href = secondHref;
+    secondLink.textContent = secondText;
+
+    ftrTel.parentNode.insertBefore(sep, ftrTel.nextSibling);
+    ftrTel.parentNode.insertBefore(secondLink, sep.nextSibling);
   }
 
   // Footer Section (adds "Free Tools" under the Company column)
