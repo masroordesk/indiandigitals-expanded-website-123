@@ -10,6 +10,11 @@ function getLogoSvg(size){
   '</svg>';
 }
 
+function getBrandWordmarkHtml(accentColor){
+  var accentStyle = accentColor ? ' style="color:' + accentColor + ';"' : '';
+  return '<span style="text-transform:none;letter-spacing:-0.02em;">Indian<b' + accentStyle + '>Digitals</b></span>';
+}
+
 // ============================================================
 // NEW B2B SAAS SERVICES LIST (Injected into Header & Footer)
 // ============================================================
@@ -82,6 +87,12 @@ var SOCIALS = [
       oldImg.outerHTML = getLogoSvg(30);
     } else if(!hdrLogo.querySelector('svg')){
       hdrLogo.insertAdjacentHTML('afterbegin', getLogoSvg(30));
+    }
+    var hdrLabel = hdrLogo.querySelector('span');
+    if(hdrLabel){
+      hdrLabel.outerHTML = getBrandWordmarkHtml('#F55F08');
+    } else {
+      hdrLogo.insertAdjacentHTML('beforeend', getBrandWordmarkHtml('#F55F08'));
     }
   }
 
@@ -304,7 +315,7 @@ var SOCIALS = [
         '<div class="ftr-bottom">' +
           '<a class="ftr-brand-lg" href="/" aria-label="Indian Digitals home">' +
             getLogoSvg(34) +
-            '<span>INDIAN<b>DIGITALS</b></span>' +
+            getBrandWordmarkHtml('#F55F08') +
           '</a>' +
           '<p class="copy">&copy; Indian Digitals 2026. All rights reserved.</p>' +
         '</div>' +
