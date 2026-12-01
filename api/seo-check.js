@@ -1,20 +1,28 @@
-// Vercel serverless function: GET /api/seo-check?url=example.com
-const dns = require('dns').promises, net = require('net');
+import { promises as dns } from 'node:dns';
+import net from 'node:net';
+
 const UA = 'IndianDigitalsSEOChecker/1.0 (+https://indiandigitals.com/free-tools/website-seo-checker/)';
 const hits = new Map();
+
 function priv(ip) {
-  if (net.isIPv6(ip)) { ip = ip.toLowerCase(); return ip === '::1' || ip === '::' || /^(fc|fd|fe80)/.test(ip) || (ip.startsWith('::ffff:') && priv(ip.slice(7))); }
+  if (net.isIPv6(ip)) {
+    ip = ip.toLowerCase();
+    return ip === '::1' || ip === '::' || /^(fc|fd|fe80)/.test(ip) || (ip.startsWith('::ffff:') && priv(ip.slice(7)));
+  }
   const p = ip.split('.').map(Number);
   return p[0] === 10 || p[0] === 127 || p[0] === 0 || (p[0] === 169 && p[1] === 254) || (p[0] === 172 && p[1] >= 16 && p[1] <= 31) || (p[0] === 192 && p[1] === 168) || (p[0] === 100 && p[1] >= 64 && p[1] <= 127) || p[0] >= 224;
 }
+
 async function guard(u) {
   const h = u.hostname;
-  if (!/^https?:$/.test(u.protocol) \vert{}\vert{} h === 'localhost' \vert{}\vert{} /\.(local\vert{}internal)$/.test(h)) throw new Error('blocked');
+  if (!/^https?:$/.test(u.protocol) || h === 'localhost' || /\.(local|internal)$/.test(h)) throw new Error('blocked');
   const ips = net.isIP(h) ? [{ address: h }] : await dns.lookup(h, { all: true });
   if (!ips.length || ips.some(i => priv(i.address))) throw new Error('blocked');
 }
+
 async function get(url, ms) {
-  let u = new URL(url); const t0 = Date.now();
+  let u = new URL(url);
+  const t0 = Date.now();
   for (let i = 0; i < 5; i++) {
     await guard(u);
     const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms);
@@ -27,25 +35,30 @@ async function get(url, ms) {
   }
   throw new Error('redirects');
 }
+
 const attr = (tag, n) => { const m = tag.match(new RegExp(n + '\\s*=\\s*["\']([^"\']*)["\']', 'i')); return m ? m[1].trim() : ''; };
 const metas = html => html.match(/<meta\b[^>]*>/gi) || [];
 const meta = (html, key) => { for (const m of metas(html)) { if (attr(m, 'name').toLowerCase() === key || attr(m, 'property').toLowerCase() === key) return attr(m, 'content'); } return ''; };
 
-module.exports = async (req, res) => {
+export default async function handler(req, res) {
   res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0] || 'x', now = Date.now();
   const arr = (hits.get(ip) || []).filter(t => now - t < 60000); arr.push(now); hits.set(ip, arr);
   if (arr.length > 8) return res.status(429).json({ error: 'Too many checks. Please wait a minute and try again.' });
+
   let raw = String(req.query.url || '').trim();
   if (!raw) return res.status(400).json({ error: 'Enter a website address.' });
   if (!/^https?:\/\//i.test(raw)) raw = 'https://' + raw;
+
   let page;
   try { new URL(raw); page = await get(raw, 8000); }
   catch (e) { return res.status(422).json({ error: 'We could not open that website. Check the address and try again.' }); }
   if (page.status >= 400) return res.status(422).json({ error: 'The website answered with an error (' + page.status + '). Check the address and try again.' });
+
   const html = page.text, final = new URL(page.url), C = [];
   const add = (group, title, status, value, tip) => C.push({ group, title, status, value, tip });
   const [rb, sm] = await Promise.all([get(final.origin + '/robots.txt', 4000).catch(() => null), get(final.origin + '/sitemap.xml', 4000).catch(() => null)]);
+
   const title = ((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').replace(/\s+/g, ' ').trim();
   const desc = meta(html, 'description');
   const body = html.replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, ' ');
@@ -53,8 +66,14 @@ module.exports = async (req, res) => {
   const h2n = (body.match(/<h2\b/gi) || []).length;
   const words = body.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').split(/\s+/).filter(w => /\w/.test(w)).length;
   const imgs = body.match(/<img\b[^>]*>/gi) || [], noAlt = imgs.filter(i => !attr(i, 'alt')).length;
+
   let inL = 0, exL = 0;
-  for (const a of body.match(/<a\b[^>]*>/gi) || []) { const h = attr(a, 'href'); if (!h || /^(#|mailto:|tel:|javascript:)/i.test(h)) continue; try { new URL(h, final).hostname.replace(/^www\./, '') === final.hostname.replace(/^www\./, '') ? inL++ : exL++; } catch (e) {} }
+  for (const a of body.match(/<a\b[^>]*>/gi) || []) {
+    const h = attr(a, 'href');
+    if (!h || /^(#|mailto:|tel:|javascript:)/i.test(h)) continue;
+    try { new URL(h, final).hostname.replace(/^www\./, '') === final.hostname.replace(/^www\./, '') ? inL++ : exL++; } catch (e) {}
+  }
+
   const links = html.match(/<link\b[^>]*>/gi) || [];
   const canon = (links.find(l => attr(l, 'rel').toLowerCase() === 'canonical') || '');
   const hasIcon = links.some(l => /icon/i.test(attr(l, 'rel')));
@@ -82,10 +101,12 @@ module.exports = async (req, res) => {
   add('Technical', 'HTML size', html.length < 300000 ? 'pass' : 'warn', Math.round(html.length / 1024) + ' KB', 'Very large pages load slowly. Remove unused code and inline scripts where you can.');
   add('Sharing', 'Open Graph tags', meta(html, 'og:title') && meta(html, 'og:image') ? 'pass' : meta(html, 'og:title') ? 'warn' : 'fail', meta(html, 'og:title') ? (meta(html, 'og:image') ? 'Title and image found' : 'Title found, image missing') : 'Not found', 'These tags control how your link looks when shared on LinkedIn, Facebook and WhatsApp.');
   add('Sharing', 'X (Twitter) card', meta(html, 'twitter:card') ? 'pass' : 'warn', meta(html, 'twitter:card') || 'Not found', 'Controls how your link looks when shared on X.');
+
   const blocked = okTxt(rb) ? ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'CCBot'].filter(b => new RegExp('user-agent:\\s*' + b + '[^]*?disallow:\\s*/\\s*(\\n|$)', 'i').test(rb.text.split(/\n\s*\n/).find(s => new RegExp('user-agent:\\s*' + b, 'i').test(s)) || '')) : [];
   add('AI search', 'Structured data (schema)', types.length ? 'pass' : 'warn', types.length ? types.slice(0, 5).join(', ') : 'No schema found', 'Schema is code that explains your page to search engines and AI tools. Add types like Organization, Article or LocalBusiness.');
   add('AI search', 'FAQ schema', types.includes('FAQPage') ? 'pass' : 'warn', types.includes('FAQPage') ? 'Found' : 'Not found', 'Clear question and answer content is easy for AI tools to quote. Add an FAQ section and mark it up.');
   add('AI search', 'AI crawlers allowed', blocked.length ? 'warn' : 'pass', blocked.length ? 'Blocked: ' + blocked.join(', ') : 'No AI crawlers blocked', 'If robots.txt blocks AI crawlers, tools like ChatGPT and Perplexity may not see your content.');
+
   const pts = C.reduce((s, c) => s + (c.status === 'pass' ? 1 : c.status === 'warn' ? 0.5 : 0), 0);
   res.status(200).json({ url: page.url, score: Math.round(pts / C.length * 100), checks: C });
-};
+}
