@@ -1,8 +1,14 @@
 (function(){
 // ============================================================
-// BRAND LOGO PATH (Transparent Orange Logo)
+// BRAND LOGO SVG (Exact Transparent Orange Geometric Mark)
 // ============================================================
-var LOGO_URL = '/Indiandigitals_logo_orange_transparent.png';
+function getLogoSvg(size){
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;display:block;">' +
+    '<polygon points="3.6,96.2 7.0,66.2 23.1,61.9 14.9,96.2" fill="#F55F08"/>' +
+    '<polygon points="21.5,96.2 31.3,49.0 52.0,43.5 36.8,96.2" fill="#F55F08"/>' +
+    '<polygon points="24.0,40.8 29.7,18.7 78.3,3.8 96.4,3.8 70.6,95.4 50.4,96.2 75.0,29.4 72.7,28.5" fill="#F55F08"/>' +
+  '</svg>';
+}
 
 // ============================================================
 // FREE TOOLS LIST (Add new tools here in the future!)
@@ -43,11 +49,15 @@ var SOCIALS = [
 // HEADER & FOOTER ENHANCEMENT ACROSS ALL PAGES
 // ============================================================
 (function(){
-  // Swap Header Logo to Transparent Orange Logo across all pages
-  var hdrLogoImg = document.querySelector('header.hdr .logo img');
-  if(hdrLogoImg){
-    hdrLogoImg.src = LOGO_URL;
-    hdrLogoImg.style.borderRadius = '0';
+  // Swap Header Logo image with inline Transparent Orange Vector SVG
+  var hdrLogo = document.querySelector('header.hdr .logo');
+  if(hdrLogo){
+    var oldImg = hdrLogo.querySelector('img');
+    if(oldImg){
+      oldImg.outerHTML = getLogoSvg(30);
+    } else if(!hdrLogo.querySelector('svg')){
+      hdrLogo.insertAdjacentHTML('afterbegin', getLogoSvg(30));
+    }
   }
 
   var nav = document.querySelector('header.hdr nav.nav');
@@ -173,7 +183,7 @@ var SOCIALS = [
         '</div>' +
         '<div class="ftr-bottom">' +
           '<a class="ftr-brand-lg" href="/" aria-label="Indian Digitals home">' +
-            '<img src="' + LOGO_URL + '" width="34" height="34" alt="Indian Digitals logo">' +
+            getLogoSvg(34) +
             '<span>INDIAN<b>DIGITALS</b></span>' +
           '</a>' +
           '<p class="copy">&copy; Indian Digitals 2026. All rights reserved.</p>' +
