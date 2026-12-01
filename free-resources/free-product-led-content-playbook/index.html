@@ -1,1 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The SaaS Product-Led Content (PLC) Playbook | Free Guide | Indian Digitals</title>
+  <meta name="description" content="A practical system by Indian Digitals to turn passive SaaS blog traffic into qualified pipeline, faster product adoption, and AI search visibility across ChatGPT, Perplexity, and Google.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://indiandigitals.com/free-resources/free-product-led-content-playbook/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The SaaS Product-Led Content (PLC) Playbook | Indian Digitals">
+  <meta property="og:description" content="A practical system to turn passive traffic into pipeline, product adoption, and AI search visibility. Free playbook by Indian Digitals.">
+  <meta property="og:url" content="https://indiandigitals.com/free-resources/free-product-led-content-playbook/">
+  <meta property="og:site_name" content="Indian Digitals">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indiandigitals.com/"},
+      {"@type": "ListItem", "position": 2, "name": "Free Resources", "item": "https://indiandigitals.com/free-resources/"},
+      {"@type": "ListItem", "position": 3, "name": "The SaaS Product-Led Content (PLC) Playbook", "item": "https://indiandigitals.com/free-resources/free-product-led-content-playbook/"}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "The SaaS Product-Led Content (PLC) Playbook: A Practical System to Turn Passive Traffic into Pipeline, Product Adoption, and AI Search Visibility",
+    "description": "A practical 5-chapter playbook by Indian Digitals covering Brand vs. Product-Led Content, the 7 non-negotiables of PLC, the Onion Peel Framework, intent-based content clusters, and LLM search visibility.",
+    "author": {
+      "@type": "Organization",
+      "name": "Indian Digitals",
+      "url": "https://indiandigitals.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Indian Digitals",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://indiandigitals.com/indian-digitals-logo-digital-marketing.png"
+      }
+    },
+    "mainEntityOfPage": "https://indiandigitals.com/free-resources/free-product-led-content-playbook/"
+  }
+  </script>
+  <!-- PASTE GOOGLE SEARCH CONSOLE / ANALYTICS TAGS HERE (also in build.py head template) -->
+  <style>
+    /* ==========================================================================
+       ARCHITECTURAL PLAYBOOK SYSTEM — SAAS PRODUCT-LED CONTENT (PLC) PLAYBOOK
+       ========================================================================== */
+    .bg-grid-light {
+      background-color: #fbfbfa;
+      background-image:
+        linear-gradient(to right, rgba(19, 27, 30, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(19, 27, 30, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
 
+    /* Architectural CTA Button */
+    .btn-engine {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--dark);
+      color: #ffffff !important;
+      padding: 7px 7px 7px 20px;
+      border-radius: 12px;
+      font: 600 14.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 24px rgba(17, 24, 28, 0.14);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .btn-engine:hover {
+      background: #1a242a;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(17, 24, 28, 0.2);
+    }
+    .btn-engine-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--o);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .btn-engine:hover .btn-engine-arrow {
+      background: var(--oh);
+      transform: translateX(2px);
+    }
+    .btn-engine.light {
+      background: #ffffff;
+      color: var(--dark) !important;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .btn-engine.light:hover {
+      background: #f8f9fa;
+    }
+
+    /* Playbook Hero */
+    .pb-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 84% 22%, rgba(245, 95, 8, 0.12), transparent 46%),
+        radial-gradient(circle at 12% 86%, rgba(245, 95, 8, 0.05), transparent 42%),
+        linear-gradient(180deg, #faf9f7 0%, #ffffff 100%);
+      padding: 28px 0 64px;
+      border-bottom: 1px solid var(--b);
+    }
+    .pb-crumbs {
+      font-size: 13px;
+      color: var(--m);
+      margin-bottom: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pb-crumbs a { color: var(--m); }
+    .pb-crumbs a:hover { color: var(--o); }
+    .pb-hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (max-width: 960px) {
+      .pb-hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    }
+    .pb-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid rgba(245, 95, 8, 0.28);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font: 700 11.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dark);
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .pb-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--o);
+    }
+    .pb-hero h1 {
+      font-size: clamp(2.15rem, 4.4vw, 3.45rem);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.035em;
+      color: var(--dark);
+      margin-bottom: 18px;
+    }
+    .pb-hero .lead {
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: var(--m);
+      max-width: 580px;
+      margin-bottom: 24px;
+    }
+    .pb-author-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid var(--b);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      color: var(--m);
+    }
+    .pb-author-strip strong {
+      color: var(--dark);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    /* Playbook Cover Visual Card */
+    .pb-cover-card {
+      background-color: #11181c;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 26px;
+      color: #ffffff;
+      box-shadow: 0 22px 48px rgba(17, 24, 28, 0.16);
+    }
+    .pbc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font: 700 11px 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9aa8af;
+    }
+    .pbc-tag {
+      background: rgba(245, 95, 8, 0.22);
+      color: #ff8c47;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .pbc-chapters {
+      display: grid;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+    .pbc-ch {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #e4e8eb;
+    }
+    .pbc-ch b {
+      color: var(--o);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 11.5px;
+    }
+    .pbc-foot {
+      background: #ffffff;
+      color: var(--dark);
+      border-radius: 12px;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+    .pbc-foot strong {
+      font: 800 13px 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .pbc-foot span {
+      color: var(--o);
+      font-weight: 700;
+    }
+
+    /* Two-Column Reading Layout (Sticky TOC + Playbook Chapters) */
+    .pb-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .pb-layout { grid-template-columns: 1fr; gap: 32px; }
+    }
+    .pb-toc {
+      position: sticky;
+      top: 94px;
+      background: #ffffff;
+      border: 1px solid var(--b);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(17, 24, 28, 0.04);
+    }
+    @media (max-width: 980px) {
+      .pb-toc { position: static; }
+    }
+    .pb-toc-title {
+      font: 700 11px 'Plus Jakarta Sans', system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--o);
+      margin-bottom: 12px;
+    }
+    .pb-toc nav {
+      display: grid;
+      gap: 4px;
+    }
+    .pb-toc a {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--m);
+      padding: 7px 10px;
+      border-radius: 8px;
+      line-height: 1.35;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .pb-toc a:hover {
+      background: #fff3eb;
+      color: var(--o);
+    }
+    .pb-toc-cta {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--b);
+    }
+
+    /* Chapter Cards & Editorial Blocks */
+    .pb-content {
+      display: grid;
+      gap: 36px;
+      min-width: 0;
+    }
+    .chapter-card {
+      background: #ffffff;
+      border: 1px solid var(--b);
+      border-radius: 22px;
+      padding: 36px 34px;
+      box-shadow: 0 10px 30px rgba(17, 24, 28, 0.03);
+      scroll-margin-top: 96px;
+    }
+    @media (max-width: 640px) {
+      .chapter-card { padding: 24px 20px; }
+    }
+    .chapter-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font: 700 11px 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--o);
+      background: #fff3eb;
+      padding: 5px 11px;
+      border-radius: 7px;
+      margin-bottom: 14px;
+    }
+    .chapter-card h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: var(--dark);
+    }
+    .chapter-card h3 {
+      font-size: 1.18rem;
+      margin: 26px 0 10px;
+      color: var(--dark);
+    }
+    .chapter-card p {
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: #364147;
+      margin-bottom: 16px;
+    }
+    .pb-callout {
+      background: #fff8f3;
+      border-left: 4px solid var(--o);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 20px 0;
+      font-size: 15px;
+      color: var(--dark);
+    }
+    .pb-checklist-ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+    .pb-checklist-ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #2c363b;
+    }
+    .pb-bullet-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #fff3eb;
+      color: var(--o);
+      font-weight: 800;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Responsive Comparison & Cluster Tables */
+    .pb-table-wrap {
+      overflow-x: auto;
+      margin: 22px 0;
+      border: 1px solid var(--b);
+      border-radius: 16px;
+    }
+    .pb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+      background: #ffffff;
+    }
+    .pb-table th {
+      background: #11181c;
+      color: #ffffff;
+      font: 700 12px 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 14px 16px;
+    }
+    .pb-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--b);
+      color: #364147;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .pb-table tr:last-child td { border-bottom: 0; }
+    .pb-table tr:nth-child(even) td { background: #fafbfa; }
+
+    /* Readiness Split Box */
+    .ready-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    @media (max-width: 720px) {
+      .ready-grid { grid-template-columns: 1fr; }
+    }
+    .ready-box {
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .ready-box.go {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+    }
+    .ready-box.wait {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+    }
+    .ready-box h4 {
+      font: 700 14.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+    .ready-box ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      color: #2c363b;
+      line-height: 1.5;
+    }
+
+    /* 7 Non-Negotiables Numbered Grid */
+    .rules-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .rule-item {
+      background: #fafbfa;
+      border: 1px solid var(--b);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .rule-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--o);
+      color: #ffffff;
+      font: 800 13px 'Plus Jakarta Sans', system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .rule-item strong {
+      display: block;
+      font: 700 15px 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+    .rule-item span {
+      font-size: 14.2px;
+      color: var(--m);
+      line-height: 1.55;
+    }
+
+    /* Onion Peel Layer Stack */
+    .onion-stack {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0 22px;
+    }
+    .onion-layer {
+      border: 1px solid var(--b);
+      border-left: 4px solid #9aa8af;
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fafbfa;
+      font-size: 14.2px;
+      line-height: 1.55;
+    }
+    .onion-layer.product {
+      border-left-color: var(--o);
+      background: #fff8f3;
+    }
+    .onion-layer.trust {
+      border-left-color: #059669;
+      background: #ecfdf5;
+    }
+
+    /* Prompt Examples Box */
+    .prompt-grid {
+      display: grid;
+      gap: 10px;
+      margin: 14px 0 20px;
+    }
+    .prompt-row {
+      background: #11181c;
+      color: #e4e8eb;
+      border-radius: 11px;
+      padding: 12px 15px;
+      font-size: 13.8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .prompt-stage {
+      font: 700 10.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #ff8c47;
+      background: rgba(245, 95, 8, 0.18);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    /* Interactive Pre-Publish PLC Checklist */
+    .chk-box {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #fafbfa;
+      border: 1px solid var(--b);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .chk-item:hover {
+      border-color: var(--o);
+      background: #fff8f3;
+    }
+    .chk-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--o);
+      margin-top: 3px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .chk-item span {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--dark);
+    }
+
+    /* Dark Bottom Playbook CTA */
+    .pb-dark-cta {
+      background-color: #11181c;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+      border-radius: 22px;
+      padding: 40px 36px;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 42px rgba(17, 24, 28, 0.14);
+    }
+    .pb-dark-cta h2 {
+      color: #ffffff;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 12px;
+    }
+    .pb-dark-cta p {
+      color: #b4c0c6;
+      font-size: 15px;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .pb-cta-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">New Search Architecture Ready: Google AI Overviews, Perplexity &amp; ChatGPT Optimization &nbsp;&bull;&nbsp; 10+ Years Active &nbsp;&bull;&nbsp; 100+ Clients Guided</div>
+
+  <header class="hdr">
+    <div class="wrap hdr-in">
+      <a class="logo" href="/" aria-label="Indian Digitals home">
+        <img src="/android-chrome-192x192.png" width="36" height="36" alt="Indian Digitals logo">
+        <span>INDIAN<b>DIGITALS</b></span>
+      </a>
+      <button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+      <nav class="nav">
+        <div class="dd">
+          <a href="/services/">Services &#9662;</a>
+          <div class="ddm">
+            <a href="/services/website-development/">Website Development</a>
+            <a href="/services/seo-services/">Search Engine Optimization (SEO)</a>
+            <a href="/services/local-seo-google-business-profile/">Local SEO &amp; Google Business Profile</a>
+            <a href="/services/ai-search-optimization/">AI Search Optimization (GEO, AEO, LLMO)</a>
+            <a href="/services/paid-media-management/">Paid Media Management</a>
+            <a href="/services/social-media-marketing/">Social Media Marketing</a>
+            <a href="/services/linkedin-strategy-ghostwriting/">LinkedIn Strategy &amp; Executive Ghostwriting</a>
+            <a href="/services/content-strategy/">Content Strategy &amp; Editorial Planning</a>
+            <a href="/services/content-writing-blog-production/">Content Writing &amp; Blog Production</a>
+            <a href="/services/b2b-business-writing/">B2B Business Writing &amp; Sales Enablement</a>
+            <a href="/services/email-marketing/">Email Marketing &amp; Lifecycle Automation</a>
+            <a href="/services/graphic-design/">Graphic Design &amp; Creative Production</a>
+            <a href="/services/complete-digital-marketing/">Complete Digital Marketing Management</a>
+          </div>
+        </div>
+        <a href="/services/ai-search-optimization/">AI Search</a>
+        <div class="dd">
+          <a href="/industries/">Industries &#9662;</a>
+          <div class="ddm">
+            <a href="/industries/b2b-professional-services/">B2B &amp; Professional Services</a>
+            <a href="/industries/saas-technology/">SaaS &amp; Technology</a>
+            <a href="/industries/manufacturing/">Manufacturing &amp; Heavy Industry</a>
+            <a href="/industries/healthcare-diagnostics/">Healthcare &amp; Diagnostics</a>
+            <a href="/industries/real-estate/">Real Estate &amp; Developments</a>
+            <a href="/industries/financial-services/">Financial Services</a>
+            <a href="/industries/ecommerce-retail/">E-commerce &amp; Retail Brands</a>
+            <a href="/industries/education-edtech/">Education &amp; EdTech</a>
+            <a href="/industries/logistics-supply-chain/">Logistics &amp; Supply Chain</a>
+            <a href="/industries/consulting-advisory/">Consulting &amp; Advisory</a>
+            <a href="/industries/local-multi-unit-businesses/">Local Multi-Unit Businesses</a>
+            <a href="/industries/startups-scaleups/">Funded Startups &amp; Scaleups</a>
+          </div>
+        </div>
+        <div class="dd">
+          <a href="/locations/">Locations &#9662;</a>
+          <div class="ddm">
+            <a href="/digital-marketing-agency-in-noida/">Noida</a>
+            <a href="/digital-marketing-agency-in-varanasi/">Varanasi</a>
+            <a href="/digital-marketing-agency-in-ahmedabad/">Ahmedabad</a>
+            <a href="/digital-marketing-agency-in-prayagraj/">Prayagraj</a>
+            <a href="/locations/"><b>All locations &rarr;</b></a>
+          </div>
+        </div>
+        <a href="/blog">Insights</a>
+        <a href="/contact/">Contact</a>
+        <a class="btn sm" href="/contact/">Let's Talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="pb-hero">
+      <div class="wrap">
+        <nav class="pb-crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span>&rsaquo;</span>
+          <a href="/free-resources/">Free Resources</a> <span>&rsaquo;</span>
+          <span>The SaaS Product-Led Content (PLC) Playbook</span>
+        </nav>
+
+        <div class="pb-hero-grid">
+          <div>
+            <div class="pb-badge">
+              <span class="pb-badge-dot"></span>
+              <span>Free Resource &bull; B2B SaaS Growth Playbook</span>
+            </div>
+            <h1>The SaaS <em>Product-Led Content (PLC)</em> Playbook</h1>
+            <p class="lead">A Practical System to Turn Passive Traffic into Pipeline, Product Adoption, and AI Search Visibility</p>
+            <div class="pb-author-strip">
+              <span>By <strong>Indian Digitals</strong> &nbsp;&bull;&nbsp; 5 Chapters + Pre-Publish PLC Checklist</span>
+            </div>
+          </div>
+
+          <!-- Playbook Table of Contents Preview Card -->
+          <div class="pb-cover-card" aria-hidden="true">
+            <div class="pbc-top">
+              <span>Inside This Playbook</span>
+              <span class="pbc-tag">Free Edition</span>
+            </div>
+            <div class="pbc-chapters">
+              <div class="pbc-ch"><b>00</b><span>Executive Summary: The Passive Reader Problem</span></div>
+              <div class="pbc-ch"><b>01</b><span>Brand Content vs. Product-Led Content</span></div>
+              <div class="pbc-ch"><b>02</b><span>The 7 Non-Negotiables of High-Converting PLC</span></div>
+              <div class="pbc-ch"><b>03</b><span>The Onion Peel Framework &amp; Non-Salesy Tactics</span></div>
+              <div class="pbc-ch"><b>04</b><span>6 Intent-Based PLC Library Clusters</span></div>
+              <div class="pbc-ch"><b>05</b><span>The 5-Step LLM &amp; AI Search Visibility Playbook</span></div>
+            </div>
+            <div class="pbc-foot">
+              <strong>Built for SaaS Founders &amp; Marketers</strong>
+              <span>No Sign-Up Required</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYBOOK READING WORKSPACE -->
+    <section class="sec bg-grid-light">
+      <div class="wrap pb-layout">
+        <!-- Sticky Table of Contents -->
+        <aside class="pb-toc" aria-label="Table of contents">
+          <div class="pb-toc-title">Playbook Contents</div>
+          <nav>
+            <a href="#exec-summary">Executive Summary</a>
+            <a href="#chapter-1">Ch 1: Brand vs. PLC</a>
+            <a href="#chapter-2">Ch 2: 7 Non-Negotiables</a>
+            <a href="#chapter-3">Ch 3: Non-Salesy Tactics</a>
+            <a href="#chapter-4">Ch 4: 6 Content Clusters</a>
+            <a href="#chapter-5">Ch 5: AI Search &amp; LLMs</a>
+            <a href="#plc-checklist">Pre-Publish PLC Checklist</a>
+          </nav>
+          <div class="pb-toc-cta">
+            <p style="font-size:12.5px;color:var(--m);margin-bottom:10px;line-height:1.45;">Want our senior SaaS writers to build your PLC library?</p>
+            <a class="btn sm" href="/services/content-production-for-b2b-saas/" style="width:100%;text-align:center;">See SaaS PLC Services</a>
+          </div>
+        </aside>
+
+        <!-- Playbook Chapters -->
+        <div class="pb-content">
+
+          <!-- EXECUTIVE SUMMARY -->
+          <article class="chapter-card" id="exec-summary">
+            <span class="chapter-kicker">Executive Summary</span>
+            <h2>Why Most SaaS Content Fails to Convert</h2>
+            <p>Many B2B SaaS teams celebrate hitting 30,000+ monthly blog visits—only to realize none of that traffic signs up, activates, or books a demo.</p>
+            <p>This is <strong>The Passive Reader Problem</strong>. Traditional top-of-funnel ("what-is") content attracts people looking for definitions, not software. Worse, buyers now get basic definitions directly from ChatGPT, Perplexity, and Google AI Overviews. When readers do land on your site, generic content teaches the topic, not the tool.</p>
+            <div class="pb-callout">
+              <strong>Product-Led Content (PLC) fixes this gap.</strong> It is educational content that naturally bridges the space between your buyer's real-world pain point and the solution your product offers. Done right, PLC does not feel like a sales pitch—it feels like clarity.
+            </div>
+            <p>When you build a true PLC library, your content:</p>
+            <ul class="pb-checklist-ul">
+              <li><span class="pb-bullet-dot">&#10003;</span><span>Drives qualified sign-ups and shortens time-to-value ("aha" moment).</span></li>
+              <li><span class="pb-bullet-dot">&#10003;</span><span>Lowers Customer Acquisition Cost (CAC) by educating self-serve buyers before sales ever steps in.</span></li>
+              <li><span class="pb-bullet-dot">&#10003;</span><span>Trains Large Language Models (LLMs) to recommend your product when buyers ask AI for software comparisons.</span></li>
+              <li><span class="pb-bullet-dot">&#10003;</span><span>Increases retention and Lifetime Value (LTV) by turning new users into power users.</span></li>
+            </ul>
+          </article>
+
+          <!-- CHAPTER 1 -->
+          <article class="chapter-card" id="chapter-1">
+            <span class="chapter-kicker">Chapter 01</span>
+            <h2>Brand Content vs. Product-Led Content (And When to Invest)</h2>
+            <p>You do not have to choose between brand content and product-led content. Instead, treat them as a two-part engine:</p>
+            <ul class="pb-checklist-ul">
+              <li><span class="pb-bullet-dot">1</span><span><strong>Brand Content</strong> creates the noise that gets you noticed, builds reputation, and wins mental real estate.</span></li>
+              <li><span class="pb-bullet-dot">2</span><span><strong>Product-Led Content</strong> turns that noise into buying signals that move people to act.</span></li>
+            </ul>
+
+            <div class="pb-table-wrap">
+              <table class="pb-table">
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th>Brand Content</th>
+                    <th>Product-Led Content (PLC)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Core Objective</strong></td>
+                    <td>Reputation building, market awareness, and trust</td>
+                    <td>Product education, buyer confidence, and conversion</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Primary Formats</strong></td>
+                    <td>Video campaigns, podcasts, founder/executive thought leadership, original industry research</td>
+                    <td>Use-case guides, product comparisons, alternative pages, workflow tutorials, ROI/buy-in kits</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Best Stage to Invest</strong></td>
+                    <td>Early stage (to establish visibility) and ongoing</td>
+                    <td>Post-Product-Market Fit (once your ICP and core messaging are stable)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Risk of Over-Indexing</strong></td>
+                    <td>High traffic with zero pipeline ("passive readers")</td>
+                    <td>Low trust or weak AI citations if you lack domain authority</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Are You Ready for Product-Led Content?</h3>
+            <p>PLC is not a quick fix for a product that is still figuring out what it is.</p>
+            <div class="ready-grid">
+              <div class="ready-box go">
+                <h4>&#9989; Invest heavily in PLC when:</h4>
+                <ul>
+                  <li>You have established baseline brand awareness and market positioning.</li>
+                  <li>You know exactly who your ideal buyer and end-user are.</li>
+                  <li>You have a buyer-first mindset focused on solving problems rather than pushing demos.</li>
+                </ul>
+              </div>
+              <div class="ready-box wait">
+                <h4>&#9940; Hold off on scaling PLC if:</h4>
+                <ul>
+                  <li>Your product features and positioning shift every month (outdated product content hurts both buyer trust and AI search accuracy).</li>
+                  <li>You have zero brand authority or social proof to back up your claims.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- CHAPTER 2 -->
+          <article class="chapter-card" id="chapter-2">
+            <span class="chapter-kicker">Chapter 02</span>
+            <h2>The 7 Non-Negotiables of High-Converting PLC</h2>
+            <p>To turn readers into users, anchor your editorial strategy in seven core rules:</p>
+            <div class="rules-grid">
+              <div class="rule-item">
+                <span class="rule-num">1</span>
+                <div>
+                  <strong>Optimize for trust, not just traffic.</strong>
+                  <span>Visibility means nothing if buyers do not believe you once they arrive. In a trust-deficient market, honest, transparent answers beat aggressive marketing.</span>
+                </div>
+              </div>
+              <div class="rule-item">
+                <span class="rule-num">2</span>
+                <div>
+                  <strong>Never publish without buyer context.</strong>
+                  <span>If you cannot answer "What job is the buyer trying to get done (JTBD)?" and "What does their daily workflow look like?"—the piece is not ready.</span>
+                </div>
+              </div>
+              <div class="rule-item">
+                <span class="rule-num">3</span>
+                <div>
+                  <strong>Be buyer-centric, not product-centric.</strong>
+                  <span>PLC starts with the buyer's problem, not a feature walkthrough. Show your product in context, never on a pedestal.</span>
+                </div>
+              </div>
+              <div class="rule-item">
+                <span class="rule-num">4</span>
+                <div>
+                  <strong>Write for AI search (LLMs) alongside human readers.</strong>
+                  <span>Over 89% of B2B buyers use AI tools to research and compare software. Your content is the training data that teaches LLMs who you serve.</span>
+                </div>
+              </div>
+              <div class="rule-item">
+                <span class="rule-num">5</span>
+                <div>
+                  <strong>Do not leave product education to sales.</strong>
+                  <span>Roughly 70% of the buying journey happens before a prospect speaks to a rep. Your content is the initial sales conversation.</span>
+                </div>
+              </div>
+              <div class="rule-item">
+                <span class="rule-num">6</span>
+                <div>
+                  <strong>Collaborate with customer-facing teams.</strong>
+                  <span>Your best content angles live inside sales call recordings, customer support tickets, and community Slack threads—not keyword tools.</span>
+                </div>
+              </div>
+              <div class="rule-item">
+                <span class="rule-num">7</span>
+                <div>
+                  <strong>Help the buyer decide; do not decide for them.</strong>
+                  <span>Stop declaring your tool "the #1 all-in-one solution." Give buyers the facts, pricing clarity, and proof they need to make a confident choice.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CHAPTER 3 -->
+          <article class="chapter-card" id="chapter-3">
+            <span class="chapter-kicker">Chapter 03</span>
+            <h2>How to Talk About Your Product Without Sounding Salesy</h2>
+            <p>Buyers can spot a disguised sales pitch in seconds. When they feel pushed, they bounce. Use these four tactics to weave your product naturally into educational content.</p>
+
+            <h3>1. The Onion Peel Framework (For Top-of-Funnel Content)</h3>
+            <p>Instead of jumping straight to your software, walk readers through the natural evolution of solutions—showing how each status-quo fix falls short until your product becomes the logical next step.</p>
+            <div class="onion-stack">
+              <div class="onion-layer">
+                <strong>Layer 1 (Status Quo Fix #1):</strong> Introduce a common way people solve the problem today (e.g., using sticky notes to manage tasks). Acknowledge what works, then highlight the friction (they get lost and lack visibility).
+              </div>
+              <div class="onion-layer">
+                <strong>Layer 2 (Status Quo Fix #2):</strong> Introduce a better alternative (using a physical notebook). Praise the added structure, then open a new loop by exposing its limitation (impossible to share or collaborate with a remote team).
+              </div>
+              <div class="onion-layer product">
+                <strong>Layer 3 (Your Product):</strong> Introduce your software as the solution built specifically to resolve Layer 2's bottleneck (a cloud workspace where teams organize tasks and track progress together).
+              </div>
+              <div class="onion-layer trust">
+                <strong>Layer 4 (The Trust Multiplier):</strong> State when your product is the right fit—and when it isn't.
+              </div>
+            </div>
+
+            <h3>2. Three Unspoken Moves That Build Instant Credibility</h3>
+            <ul class="pb-checklist-ul">
+              <li><span class="pb-bullet-dot">&#10003;</span><span><strong>Explicitly state who your product is NOT for:</strong> Casting a wide net only creates bad-fit sign-ups and future churn. Defining boundaries proves confidence and attracts high-retention users.</span></li>
+              <li><span class="pb-bullet-dot">&#10003;</span><span><strong>Own your shortcomings:</strong> If you lack a native mobile app or an enterprise compliance feature, say so upfront. Buyers will discover limitations via Google or Reddit anyway; owning them first earns massive trust.</span></li>
+              <li><span class="pb-bullet-dot">&#10003;</span><span><strong>Frame competitor weaknesses using user reviews:</strong> Never badmouth competitors directly. Instead, mine third-party review sites (like G2) and Reddit threads to surface common complaints about legacy methods or alternative tools, then show how your workflow resolves them.</span></li>
+            </ul>
+
+            <h3>3. Use "Call-to-Value" Instead of Constant "Book a Demo" CTAs</h3>
+            <p>Eight out of ten readers are not ready to book a sales call on their first visit. Replace aggressive sign-up banners with logical next steps: interactive templates, ROI calculators, workflow checklists, or a related deep-dive guide.</p>
+
+            <h3>4. Make Screenshots Readable and Purposeful</h3>
+            <p>Tiny, cluttered screenshots ruin readability. Use zoomed-in, annotated UI visuals that show how a specific pain point gets solved, helping buyers visualize themselves using the product.</p>
+          </article>
+
+          <!-- CHAPTER 4 -->
+          <article class="chapter-card" id="chapter-4">
+            <span class="chapter-kicker">Chapter 04</span>
+            <h2>The Intent-Based PLC Library Architecture</h2>
+            <p>Modern B2B buying is non-linear. Buyers bounce between tabs, read half a guide, ask an LLM for comparisons, and share links internally. Instead of rigid TOFU/MOFU/BOFU funnels, build six interconnected content clusters mapped to buyer intent:</p>
+
+            <div class="pb-table-wrap">
+              <table class="pb-table">
+                <thead>
+                  <tr>
+                    <th>Content Cluster</th>
+                    <th>Target Buyer Mindset</th>
+                    <th>Core Goal &amp; Format</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Category-Building Content</strong></td>
+                    <td>Problem-unaware or exploring early symptoms</td>
+                    <td>Reframe how the buyer views the problem so your category becomes the obvious answer.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Point-of-View (POV) Content</strong></td>
+                    <td>Problem-aware, seeking a trusted voice</td>
+                    <td>Share your contrarian take, origin story, and philosophy on why the status quo is broken.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Use-Case &amp; Workflow Content</strong></td>
+                    <td>Solution-aware, evaluating approaches</td>
+                    <td>Bring specific jobs-to-be-done to life using real workflows, zoomed-in UI visuals, and customer wins—not feature dumps.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Decision &amp; Comparison Content</strong></td>
+                    <td>Actively comparing vendors</td>
+                    <td>Deliver objective "Tool A vs. Tool B" breakdowns, alternative guides, pricing clarity, and honest fit criteria.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5. Internal Buy-In &amp; Defensibility Kits</strong></td>
+                    <td>Ready to buy, needs team/CFO approval</td>
+                    <td>Equip champions with ROI proof, security/tech-stack fit, and business-case templates to defend the purchase to their buying committee.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>6. Retention &amp; Expansion Content</strong></td>
+                    <td>New and existing customers</td>
+                    <td>Share advanced playbooks, templates, and power-user workflows that shorten time-to-value and prevent churn.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="pb-callout">
+              <strong>Architecture Rule:</strong> Build 4–5 foundational pieces per cluster and interlink them tightly. Every article should give the reader a clear path to deepen their understanding or validate their buying decision.
+            </div>
+          </article>
+
+          <!-- CHAPTER 5 -->
+          <article class="chapter-card" id="chapter-5">
+            <span class="chapter-kicker">Chapter 05</span>
+            <h2>How to Optimize Your Content for AI Search &amp; LLMs</h2>
+            <p>LLMs like ChatGPT, Perplexity, and Google AI Overviews do not crawl and rank pages the exact same way traditional search engines do—they generalize patterns from repeated associations across authoritative sources.</p>
+
+            <h3>The 5-Step LLM Visibility Playbook</h3>
+            <div class="rules-grid">
+              <div class="rule-item">
+                <span class="rule-num">1</span>
+                <div>
+                  <strong>Lock in consistent positioning:</strong>
+                  <span>Define a clear core statement ("We help [Target ICP] solve [Specific Problem] by [Unique Mechanism]") and use that exact phrasing across your homepage, blog headers, comparison pages, and software directories. Conflicting descriptions cause AI models to skip your brand.</span>
+                </div>
+              </div>
+              <div class="rule-item">
+                <span class="rule-num">2</span>
+                <div>
+                  <strong>Build semantic proximity:</strong>
+                  <span>Never separate the problem and your solution into distant sections. Mention your product early alongside the specific buyer pain point so AI models associate your brand name with that problem.</span>
+                </div>
+              </div>
+              <div class="rule-item">
+                <span class="rule-num">3</span>
+                <div>
+                  <strong>Map content to conversational buyer prompts:</strong>
+                  <span>Plan articles around the exact questions buyers type into AI tools across every stage:</span>
+                  <div class="prompt-grid">
+                    <div class="prompt-row"><span>"Why do SaaS projects consistently go over budget?"</span><span class="prompt-stage">Pain Recognition</span></div>
+                    <div class="prompt-row"><span>"Types of software that automate project capacity forecasting"</span><span class="prompt-stage">Category Discovery</span></div>
+                    <div class="prompt-row"><span>"Is [Tool A] or [Tool B] better for a Series A team?"</span><span class="prompt-stage">Comparison</span></div>
+                    <div class="prompt-row"><span>"Cost-benefit of [Tool A] vs. manual spreadsheets"</span><span class="prompt-stage">Justification</span></div>
+                    <div class="prompt-row"><span>"How to run sprint capacity planning in [Tool A]"</span><span class="prompt-stage">Product How-To</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="rule-item">
+                <span class="rule-num">4</span>
+                <div>
+                  <strong>Structure pages for effortless AI parsing:</strong>
+                  <span>Dedicate one clear idea per section or block; use question-and-answer subheadings (H2/H3) followed immediately by concise, scannable summary sentences; prioritize plain-English clarity over clever metaphors; and include structured FAQ blocks at the bottom of key pages. (Need an <code>llms.txt</code> file? Try our free <a href="/free-tools/llms-txt-generator/">llms.txt &amp; AI Crawler Generator</a>.)</span>
+                </div>
+              </div>
+              <div class="rule-item">
+                <span class="rule-num">5</span>
+                <div>
+                  <strong>Reinforce off-site entity authority:</strong>
+                  <span>Cross-link your blog posts, help docs, and feature pages internally, while maintaining consistent brand profiles and authentic discussions across high-weight platforms like LinkedIn, Reddit, and review directories.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRE-PUBLISH PLC CHECKLIST -->
+          <article class="chapter-card" id="plc-checklist">
+            <span class="chapter-kicker">Actionable QA Tool</span>
+            <h2>Pre-Publish PLC Checklist</h2>
+            <p>Before hitting publish on any product-led asset, verify it passes these seven checks (click each item as you review your draft):</p>
+
+            <div class="chk-box">
+              <label class="chk-item">
+                <input type="checkbox">
+                <span><strong>Job-to-be-Done:</strong> Does this solve a real, specific task or pain point for our ideal buyer?</span>
+              </label>
+              <label class="chk-item">
+                <input type="checkbox">
+                <span><strong>The Spine (Product + Proof + POV):</strong> Does it combine clear product education, real customer proof/data, and an original point of view?</span>
+              </label>
+              <label class="chk-item">
+                <input type="checkbox">
+                <span><strong>Honesty Filter:</strong> Have we clearly stated who this is for, who it isn't for, and any trade-offs?</span>
+              </label>
+              <label class="chk-item">
+                <input type="checkbox">
+                <span><strong>Defensibility:</strong> Does this give a buyer data or logic they can use to justify the tool to their boss or team?</span>
+              </label>
+              <label class="chk-item">
+                <input type="checkbox">
+                <span><strong>Visual Clarity:</strong> Are product screenshots zoomed-in, clean, and easy to read on desktop and mobile?</span>
+              </label>
+              <label class="chk-item">
+                <input type="checkbox">
+                <span><strong>LLM Readiness:</strong> Are key questions answered directly in clear, repeatable phrasing?</span>
+              </label>
+              <label class="chk-item">
+                <input type="checkbox">
+                <span><strong>Next Step:</strong> Does the CTA offer a natural next step rather than a forced sales pitch?</span>
+              </label>
+            </div>
+          </article>
+
+          <!-- PLAYBOOK CLOSING CTA -->
+          <div class="pb-dark-cta">
+            <h2>Ready to Turn Your SaaS Content into a Growth Engine?</h2>
+            <p>Building a content library that ranks on Google, gets cited by ChatGPT, and equips buyers to choose your product takes more than publishing weekly blog posts—it requires connecting search intent, product positioning, and buyer psychology.</p>
+            <p>At Indian Digitals, we help B2B and SaaS brands design and execute full-funnel content strategies, product-led blog libraries, sales enablement assets, and AI Search Optimization (GEO/LLMO).</p>
+            <div class="pb-cta-links">
+              <a class="btn-engine light" href="/contact/">
+                <span>Start a Conversation with Indian Digitals</span>
+                <span class="btn-engine-arrow">&rarr;</span>
+              </a>
+              <a class="btn ghost" href="/services/content-production-for-b2b-saas/" style="margin:0;padding:12px 20px;">Explore B2B SaaS Content Services</a>
+              <a class="btn ghost" href="/services/ai-search-optimization/" style="margin:0;padding:12px 20px;">Explore AI Search (GEO/LLMO)</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <div class="wrap fg">
+      <div>
+        <a class="logo" href="/"><img src="/android-chrome-192x192.png" width="32" height="32" alt="Indian Digitals"><span>INDIAN<b>DIGITALS</b></span></a>
+        <p>Digital marketing for businesses ready to be found, trusted, and chosen across traditional search, social channels, and AI answer engines.</p>
+        <p><a href="mailto:contact@indiandigitals.com">contact@indiandigitals.com</a><br><a href="tel:+919451300365">+91 94513 00365</a></p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="/services/website-development/">Website Development</a>
+        <a href="/services/seo-services/">Search Engine Optimization (SEO)</a>
+        <a href="/services/local-seo-google-business-profile/">Local SEO &amp; Google Business Profile</a>
+        <a href="/services/ai-search-optimization/">AI Search Optimization (GEO, AEO, LLMO)</a>
+        <a href="/services/paid-media-management/">Paid Media Management</a>
+        <a href="/services/social-media-marketing/">Social Media Marketing</a>
+        <a href="/services/linkedin-strategy-ghostwriting/">LinkedIn Strategy &amp; Executive Ghostwriting</a>
+        <a href="/services/">All services</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="/industries/">Industries</a>
+        <a href="/locations/">Locations</a>
+        <a href="/blog">Insights</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms-of-engagement/">Terms of Engagement</a>
+      </div>
+      <div>
+        <h4>Offices</h4>
+        <a href="/digital-marketing-agency-in-noida/">Noida</a>
+        <a href="/digital-marketing-agency-in-varanasi/">Varanasi</a>
+        <a href="/digital-marketing-agency-in-ahmedabad/">Ahmedabad</a>
+        <a href="/digital-marketing-agency-in-prayagraj/">Prayagraj</a>
+        <h4 style="margin-top:18px">Connect</h4>
+        <a href="https://www.linkedin.com/company/indian-digitals/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+        <a href="https://x.com/IndianDigitals_" target="_blank" rel="noopener noreferrer">X &#8599;</a>
+        <a href="https://in.pinterest.com/indiandigitalshq/" target="_blank" rel="noopener noreferrer">Pinterest &#8599;</a>
+        <a href="https://www.facebook.com/indiandigitalshq/" target="_blank" rel="noopener noreferrer">Facebook &#8599;</a>
+        <a href="https://www.instagram.com/indiandigitalshq/" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a>
+        <a href="https://www.youtube.com/@IndianDigitalshq" target="_blank" rel="noopener noreferrer">YouTube &#8599;</a>
+      </div>
+    </div>
+    <div class="wrap copy">&copy; Indian Digitals. All rights reserved.</div>
+  </footer>
+
+  <a class="wa" href="https://wa.me/919451300365?text=Hi%20Indian%20Digitals%2C%20I%27d%20like%20to%20grow%20my%20business." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" fill="#fff"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.800 1.500 5.600 1.500 6.900 0 12.600-5.600 12.600-12.500S22.900 3 16 3zm0 22.800c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.400 1.200 1.200-4.300-.3-.4a10.200 10.200 0 0 1-1.600-5.500C5.500 9.900 10.200 5.300 16 5.300s10.500 4.600 10.500 10.300S21.800 25.800 16 25.800zm5.800-7.600c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.100-.7l.5-.6c.1-.2.200-.3.300-.5.100-.2 0-.4 0-.6l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400-.3.300-1.200 1.200-1.200 2.900s1.200 3.400 1.400 3.600c.2.200 2.400 3.700 5.800 5.100.8.400 1.500.6 2 .7.8.3 1.600.2 2.200.1.700-.1 1.900-.8 2.200-1.500.3-.7.300-1.400.2-1.500-.1-.2-.3-.3-.6-.4z"/></svg></a>
+  <div class="wapop" id="wapop" hidden><button aria-label="Close" onclick="this.parentNode.hidden=true;sessionStorage.setItem('wapop','1')">&times;</button><b>Get your brand more business today</b><span>Chat with our team on WhatsApp.</span><a href="https://wa.me/919451300365?text=Hi%20Indian%20Digitals%2C%20I%27d%20like%20to%20grow%20my%20business." target="_blank" rel="noopener noreferrer">Start chat &rarr;</a></div>
+  <script src="/site.js" defer></script>
+</body>
+</html>
