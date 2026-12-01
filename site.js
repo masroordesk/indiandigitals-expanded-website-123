@@ -41,6 +41,13 @@ var FREE_TOOLS = [
 ];
 
 // ============================================================
+// ABOUT PAGES LIST (Add future About pages here as they go live!)
+// ============================================================
+var ABOUT_PAGES = [
+  { name: 'How We Write', url: '/about/how-we-write/' }
+];
+
+// ============================================================
 // VERIFIED REVIEW & DIRECTORY STICKERS
 // ============================================================
 var REVIEW_BADGES = [
@@ -170,7 +177,32 @@ var SOCIALS = [
       }
     }
 
-    // 7. Add soft-tinted icon badges to all dropdown items
+    // 7. Inject "About" dropdown right between Free Tools and Blogs
+    if(ABOUT_PAGES.length && !nav.querySelector('.about-dd')){
+      var aboutDd = document.createElement('div');
+      aboutDd.className = 'dd about-dd';
+      var aboutTop = document.createElement('a');
+      aboutTop.href = ABOUT_PAGES[0].url;
+      aboutTop.innerHTML = 'About &#9662;';
+      var aboutMenu = document.createElement('div');
+      aboutMenu.className = 'ddm';
+      ABOUT_PAGES.forEach(function(item){
+        var a = document.createElement('a');
+        a.href = item.url;
+        a.textContent = item.name;
+        aboutMenu.appendChild(a);
+      });
+      aboutDd.appendChild(aboutTop);
+      aboutDd.appendChild(aboutMenu);
+
+      if(blogLink){
+        nav.insertBefore(aboutDd, blogLink);
+      } else {
+        nav.appendChild(aboutDd);
+      }
+    }
+
+    // 8. Add soft-tinted icon badges to all dropdown items
     var tints = [
       { bg: '#eef4ff', fg: '#2563eb', sym: '&#9673;' },
       { bg: '#fff3eb', fg: '#F55F08', sym: '&#9670;' },
@@ -191,7 +223,7 @@ var SOCIALS = [
     });
   }
 
-  // Upgrade Footer with Services, Industries, Locations, Free Resources, Free Tools, Blogs
+  // Upgrade Footer with Services, Industries, Locations, Free Resources, Free Tools, About, Blogs
   var ftr = document.querySelector('footer.ftr');
   if(ftr){
     var stickersHtml = REVIEW_BADGES.map(function(b){
@@ -216,6 +248,10 @@ var SOCIALS = [
     var toolsLinksHtml = FREE_TOOLS.map(function(t){
       return '<a href="' + t.url + '">' + t.name + '</a>';
     }).join('') + '<a href="/free-tools/" style="color:#fff;font-weight:600;">All free tools &rarr;</a>';
+
+    var aboutLinksHtml = ABOUT_PAGES.map(function(item){
+      return '<a href="' + item.url + '">' + item.name + '</a>';
+    }).join('');
 
     ftr.innerHTML =
       '<div class="wrap">' +
@@ -245,6 +281,8 @@ var SOCIALS = [
             '<div style="margin-top:22px;"><span class="ftr-pill">Free Tools</span></div>' +
             toolsLinksHtml +
             '<div style="margin-top:22px;"><span class="ftr-pill">Explore</span></div>' +
+            '<a href="' + ABOUT_PAGES[0].url + '">About</a>' +
+            aboutLinksHtml +
             '<a href="/industries/">Industries</a>' +
             '<a href="/locations/">Locations</a>' +
             '<a href="/blog">Blogs</a>' +
