@@ -90,3 +90,11 @@ if(box){
     for(var i=0;i<feeds.length;i++){
       try{
         var r=await fetch(feeds[i]);if(!r.ok)continue;
+        var x=new DOMParser().parseFromString(await r.text(),'text/xml'),it=[].slice.call(x.querySelectorAll('item,entry')).slice(0,3);
+        if(!it.length)continue;
+        box.innerHTML='';
+        it.forEach(function(n){
+          var t=(n.querySelector('title')||{}).textContent||'',l=(n.querySelector('link')||{}).textContent||(n.querySelector('link')||{getAttribute:function(){return''}}).getAttribute('href'),
+          ds=((n.querySelector('description,summary')||{}).textContent||'').replace(/<[^>]+>/g,'').slice(0,130);
+          var a=document.createElement('a');a.className='card';a.href=l.replace(/^https?:\/\/[^/]+/,'');
+          a.innerHTML='<h3></h3><p></p><span>Read article &rarr;</span>';a.querySelector('h3').textContent=t;a.querySelector('p').
