@@ -10,7 +10,33 @@ var FREE_TOOLS = [
   { name: 'WhatsApp Business Link & QR Generator', url: '/free-tools/whatsapp-link-qr-generator/' }
 ];
 
-// Inject "Free Tools" dropdown into Header & section/contact info into Footer on every page
+// ============================================================
+// VERIFIED REVIEW & DIRECTORY STICKERS
+// ============================================================
+var REVIEW_BADGES = [
+  { name: 'Clutch', sub: '5.0 Rating ★', url: 'https://clutch.co/profile/indian-digitals', bg: '#1e293b', fg: '#ff3d2e', mark: 'C' },
+  { name: 'G2', sub: 'Verified Reviews', url: 'https://www.g2.com/products/indian-digitals/reviews', bg: '#ff492c', fg: '#ffffff', mark: 'G2' },
+  { name: 'Trustpilot', sub: 'Customer Rated', url: 'https://www.trustpilot.com/review/indiandigitals.com', bg: '#00b67a', fg: '#ffffff', mark: '★' },
+  { name: 'Crunchbase', sub: 'Company Profile', url: 'https://www.crunchbase.com/organization/indian-digitals', bg: '#0288d1', fg: '#ffffff', mark: 'cb' },
+  { name: 'DesignRush', sub: 'Top Agency', url: 'https://www.designrush.com/agency/profile/indian-digitals', bg: '#1d4ed8', fg: '#ffffff', mark: 'DR' },
+  { name: 'TechBehemoths', sub: 'Verified Partner', url: 'https://techbehemoths.com/company/indian-digitals', bg: '#0f172a', fg: '#38bdf8', mark: 'TB' }
+];
+
+// ============================================================
+// SOCIAL MEDIA ICONS
+// ============================================================
+var SOCIALS = [
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/company/indian-digitals/', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>' },
+  { name: 'X', url: 'https://x.com/IndianDigitals_', svg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>' },
+  { name: 'Pinterest', url: 'https://in.pinterest.com/indiandigitalshq/', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.18-5.01 1.18-5.01s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.41 0 .86-.55 2.15-.83 3.34-.24 1 .5 1.81 1.48 1.81 1.78 0 3.14-1.87 3.14-4.58 0-2.39-1.72-4.07-4.18-4.07-2.85 0-4.52 2.14-4.52 4.35 0 .86.33 1.78.75 2.28.08.1.09.19.07.29-.08.32-.25 1-.28 1.14-.04.18-.15.22-.34.13-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.62-6.06 3.48 0 6.18 2.48 6.18 5.79 0 3.45-2.18 6.23-5.2 6.23-1.02 0-1.97-.53-2.3-1.15l-.63 2.39c-.23.87-.84 1.96-1.25 2.63.94.29 1.94.45 2.98.45 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>' },
+  { name: 'Facebook', url: 'https://www.facebook.com/indiandigitalshq/', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>' },
+  { name: 'Instagram', url: 'https://www.instagram.com/indiandigitalshq/', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>' },
+  { name: 'YouTube', url: 'https://www.youtube.com/@IndianDigitalshq', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>' }
+];
+
+// ============================================================
+// HEADER & FOOTER ENHANCEMENT ACROSS ALL PAGES
+// ============================================================
 (function(){
   var nav = document.querySelector('header.hdr nav.nav');
   if(nav){
@@ -20,6 +46,7 @@ var FREE_TOOLS = [
       contactLink.remove();
     }
 
+    // Inject "Free Tools" dropdown if not present
     if(FREE_TOOLS.length && !nav.querySelector('.free-tools-dd')){
       var dd = document.createElement('div');
       dd.className = 'dd free-tools-dd';
@@ -34,7 +61,6 @@ var FREE_TOOLS = [
         a.textContent = t.name;
         menu.appendChild(a);
       });
-
       var allLink = document.createElement('a');
       allLink.href = '/free-tools/';
       allLink.innerHTML = '<b>All free tools &rarr;</b>';
@@ -43,7 +69,6 @@ var FREE_TOOLS = [
       dd.appendChild(topLink);
       dd.appendChild(menu);
 
-      // Insert right before "Insights" or "Let's Talk"
       var refLink = nav.querySelector('a[href="/blog"]') || nav.querySelector('a[href="/contact/"]');
       if(refLink){
         nav.insertBefore(dd, refLink);
@@ -51,35 +76,97 @@ var FREE_TOOLS = [
         nav.appendChild(dd);
       }
     }
+
+    // Add SaaStorm-style soft-tinted icon badges to dropdown items
+    var tints = [
+      { bg: '#eef4ff', fg: '#2563eb', sym: '&#9673;' },
+      { bg: '#fff3eb', fg: '#F55F08', sym: '&#9670;' },
+      { bg: '#ecfdf5', fg: '#059669', sym: '&#9672;' },
+      { bg: '#f5f3ff', fg: '#7c3aed', sym: '&#10022;' },
+      { bg: '#fef2f2', fg: '#dc2626', sym: '&#9656;' }
+    ];
+    nav.querySelectorAll('.ddm a').forEach(function(link, idx){
+      if(!link.querySelector('.dd-ico')){
+        var t = tints[idx % tints.length];
+        var ico = document.createElement('span');
+        ico.className = 'dd-ico';
+        ico.style.background = t.bg;
+        ico.style.color = t.fg;
+        ico.innerHTML = t.sym;
+        link.insertBefore(ico, link.firstChild);
+      }
+    });
   }
 
-  // Footer Contact Block (Email + stacked phone numbers with emojis across all pages)
-  var ftrMail = document.querySelector('footer.ftr a[href^="mailto:"]');
-  if(ftrMail && ftrMail.parentNode){
-    ftrMail.parentNode.innerHTML = 
-      '&#128233; <a href="mailto:contact@indiandigitals.com">contact@indiandigitals.com</a><br>' +
-      '&#128222; <a href="tel:+919451300365">+91 9451300365</a><br>' +
-      '&#128222; <a href="tel:+919455536550">+91 9455536550</a>';
-  }
+  // Upgrade Footer to SaaStorm-Style Dark Grid with Stickers & Social Icons
+  var ftr = document.querySelector('footer.ftr');
+  if(ftr){
+    var stickersHtml = REVIEW_BADGES.map(function(b){
+      return '<a class="ftr-sticker" href="' + b.url + '" target="_blank" rel="noopener noreferrer" aria-label="' + b.name + '">' +
+        '<span class="ftr-sticker-badge" style="background:' + b.bg + ';color:' + b.fg + ';">' + b.mark + '</span>' +
+        '<span class="ftr-sticker-meta"><span class="ftr-sticker-name">' + b.name + '</span><span class="ftr-sticker-sub">' + b.sub + '</span></span>' +
+      '</a>';
+    }).join('');
 
-  // Footer Section (adds "Free Tools" under the Company column)
-  var ftrGrid = document.querySelector('footer.ftr .fg');
-  if(FREE_TOOLS.length && ftrGrid && !ftrGrid.querySelector('.free-tools-ftr')){
-    var cols = ftrGrid.children;
-    var targetCol = cols.length >= 3 ? cols[2] : cols[cols.length - 1];
-    if(targetCol){
-      var h4 = document.createElement('h4');
-      h4.className = 'free-tools-ftr';
-      h4.style.marginTop = '18px';
-      h4.textContent = 'Free Tools';
-      targetCol.appendChild(h4);
-      FREE_TOOLS.forEach(function(t){
-        var a = document.createElement('a');
-        a.href = t.url;
-        a.textContent = t.name;
-        targetCol.appendChild(a);
-      });
-    }
+    var socialsHtml = SOCIALS.map(function(s){
+      return '<a class="ftr-soc-btn" href="' + s.url + '" target="_blank" rel="noopener noreferrer" aria-label="' + s.name + '" title="' + s.name + '">' + s.svg + '</a>';
+    }).join('');
+
+    var toolsLinksHtml = FREE_TOOLS.map(function(t){
+      return '<a href="' + t.url + '">' + t.name + '</a>';
+    }).join('') + '<a href="/free-tools/" style="color:#fff;font-weight:600;">All free tools &rarr;</a>';
+
+    ftr.innerHTML =
+      '<div class="wrap">' +
+        '<div class="fg">' +
+          '<div>' +
+            '<p style="color:#d8e2e7;font-size:15px;max-width:310px;">Digital marketing for businesses ready to be found, trusted, and chosen across traditional search, social channels, and AI answer engines.</p>' +
+            '<p>&#128233; <a href="mailto:contact@indiandigitals.com">contact@indiandigitals.com</a><br>' +
+            '&#128222; <a href="tel:+919451300365">+91 9451300365</a><br>' +
+            '&#128222; <a href="tel:+919455536550">+91 9455536550</a></p>' +
+            '<div class="ftr-stickers">' + stickersHtml + '</div>' +
+          '</div>' +
+          '<div class="ftr-col-div">' +
+            '<span class="ftr-pill">Services</span>' +
+            '<a href="/services/website-development/">Website Development</a>' +
+            '<a href="/services/seo-services/">Search Engine Optimization (SEO)</a>' +
+            '<a href="/services/local-seo-google-business-profile/">Local SEO &amp; Google Business Profile</a>' +
+            '<a href="/services/ai-search-optimization/">AI Search Optimization (GEO, AEO, LLMO)</a>' +
+            '<a href="/services/paid-media-management/">Paid Media Management</a>' +
+            '<a href="/services/social-media-marketing/">Social Media Marketing</a>' +
+            '<a href="/services/linkedin-strategy-ghostwriting/">LinkedIn Strategy &amp; Executive Ghostwriting</a>' +
+            '<a href="/services/" style="color:#fff;font-weight:600;">All services &rarr;</a>' +
+            '<div style="margin-top:24px;"><span class="ftr-pill">Free Tools</span></div>' +
+            toolsLinksHtml +
+          '</div>' +
+          '<div class="ftr-col-div">' +
+            '<span class="ftr-pill">Company</span>' +
+            '<a href="/industries/">Industries</a>' +
+            '<a href="/locations/">Locations</a>' +
+            '<a href="/blog">Insights</a>' +
+            '<a href="/contact/">Contact</a>' +
+            '<a href="/privacy-policy/">Privacy Policy</a>' +
+            '<a href="/terms-of-engagement/">Terms of Engagement</a>' +
+            '<div style="margin-top:24px;"><span class="ftr-pill">Offices</span></div>' +
+            '<a href="/digital-marketing-agency-in-noida/">Noida</a>' +
+            '<a href="/digital-marketing-agency-in-varanasi/">Varanasi</a>' +
+            '<a href="/digital-marketing-agency-in-ahmedabad/">Ahmedabad</a>' +
+            '<a href="/digital-marketing-agency-in-prayagraj/">Prayagraj</a>' +
+          '</div>' +
+          '<div class="ftr-col-div">' +
+            '<span class="ftr-pill">Follow Us</span>' +
+            '<div class="ftr-socials">' + socialsHtml + '</div>' +
+            '<p style="font-size:13px;color:#83929a;">10+ years guiding B2B, SaaS, and local market leaders across Google Search and AI answer engines.</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ftr-bottom">' +
+          '<a class="ftr-brand-lg" href="/" aria-label="Indian Digitals home">' +
+            '<img src="/android-chrome-192x192.png" width="36" height="36" alt="Indian Digitals logo" style="border-radius:8px;">' +
+            '<span>INDIAN<b>DIGITALS</b></span>' +
+          '</a>' +
+          '<p class="copy">&copy; Indian Digitals 2026. All rights reserved.</p>' +
+        '</div>' +
+      '</div>';
   }
 })();
 
@@ -96,7 +183,7 @@ try{
   }
 }catch(e){}
 
-// Web3Forms AJAX (same endpoint and access key as the original site)
+// Web3Forms AJAX
 document.querySelectorAll('.eform').forEach(function(f){
   f.addEventListener('submit',async function(ev){
     ev.preventDefault();
@@ -112,7 +199,7 @@ document.querySelectorAll('.eform').forEach(function(f){
   });
 });
 
-// Recent blog posts on homepage (reads the feed of the blog served at /blog)
+// Recent blog posts on homepage
 var box=document.getElementById('blogs');
 if(box){
   var feeds=['/blog/rss/','/blog/rss.xml','/blog/feed/','/blog/sitemap-posts.xml'];
@@ -127,7 +214,7 @@ if(box){
           var t=(n.querySelector('title')||{}).textContent||'',l=(n.querySelector('link')||{}).textContent||(n.querySelector('link')||{getAttribute:function(){return''}}).getAttribute('href'),
           ds=((n.querySelector('description,summary')||{}).textContent||'').replace(/<[^>]+>/g,'').slice(0,130);
           var a=document.createElement('a');a.className='card';a.href=l.replace(/^https?:\/\/[^/]+/,'');
-          a.innerHTML='<h3></h3><p></p><span>Read article &rarr;</span>';a.querySelector('h3').textContent=t;a.querySelector('p').textContent=ds+(ds?'...':'');box.appendChild(a);
+          a.innerHTML='<h3></h3><p></p><span>Read article</span>';a.querySelector('h3').textContent=t;a.querySelector('p').textContent=ds+(ds?'...':'');box.appendChild(a);
         });
         return;
       }catch(e){}
