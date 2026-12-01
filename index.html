@@ -57,6 +57,7 @@
       font: 600 14.5px 'Plus Jakarta Sans', system-ui, sans-serif;
       border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 0 10px 24px rgba(17, 24, 28, 0.14);
+      cursor: pointer;
       transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
     .btn-engine:hover {
@@ -216,43 +217,74 @@
       display: block;
     }
 
-    /* Metric Strip */
+    /* REWORKED: Architectural Dark Telemetry Metric Strip */
     .arch-metrics {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      background: #ffffff;
-      border: 1px solid var(--b);
-      border-radius: 16px;
-      margin-top: 52px;
+      background-color: #11181c;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 28px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      margin-top: 54px;
       overflow: hidden;
-      box-shadow: 0 12px 32px rgba(17, 24, 28, 0.04);
+      box-shadow: 0 20px 44px rgba(17, 24, 28, 0.14);
     }
     .arch-metric {
-      padding: 22px 24px;
-      border-right: 1px dashed var(--b);
+      position: relative;
+      padding: 26px 26px 24px;
+      border-right: 1px dashed rgba(255, 255, 255, 0.14);
+      transition: background 0.2s ease;
+    }
+    .arch-metric:hover {
+      background: rgba(255, 255, 255, 0.03);
     }
     .arch-metric:last-child { border-right: 0; }
+    .arch-metric-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font: 700 10.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9aa8af;
+      margin-bottom: 10px;
+    }
+    .arch-metric-kicker::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--o);
+    }
     .arch-metric strong {
       display: block;
-      font: 800 1.7rem 'Plus Jakarta Sans', system-ui, sans-serif;
-      letter-spacing: -0.025em;
-      color: var(--o);
-      margin-bottom: 4px;
+      font: 800 1.85rem 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .arch-metric strong em {
+      font-style: normal;
+      color: #ff8c47;
     }
     .arch-metric span {
       display: block;
       font-size: 13.5px;
-      color: var(--m);
+      color: #b4c0c6;
       line-height: 1.45;
     }
     @media (max-width: 900px) {
       .arch-metrics { grid-template-columns: repeat(2, 1fr); }
       .arch-metric:nth-child(2) { border-right: 0; }
-      .arch-metric:nth-child(1), .arch-metric:nth-child(2) { border-bottom: 1px dashed var(--b); }
+      .arch-metric:nth-child(1), .arch-metric:nth-child(2) { border-bottom: 1px dashed rgba(255, 255, 255, 0.14); }
     }
     @media (max-width: 520px) {
       .arch-metrics { grid-template-columns: 1fr; }
-      .arch-metric { border-right: 0; border-bottom: 1px dashed var(--b); }
+      .arch-metric { border-right: 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.14); }
       .arch-metric:last-child { border-bottom: 0; }
     }
 
@@ -268,7 +300,6 @@
       line-height: 1.1;
       letter-spacing: -0.03em;
     }
-    /* Central Hub Chip & Dashed Circuit Connectors */
     .circuit-hub-wrap {
       position: relative;
       max-width: 960px;
@@ -302,7 +333,6 @@
       .circuit-hub-wrap { height: 72px; }
     }
 
-    /* Capabilities Architectural Cards with Pastel Tinted Icons & Corner Arrow Button */
     .arch-cap-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
@@ -380,7 +410,7 @@
       color: #ffffff;
     }
 
-    /* 3. SEARCH PARADIGM SHIFT ("SEO ISN'T DEAD. IT HAS A NEW LAYER.") */
+    /* 3. SEARCH PARADIGM SHIFT */
     .layer-split {
       display: grid;
       grid-template-columns: 0.95fr 1.05fr;
@@ -483,7 +513,7 @@
       line-height: 1.48;
     }
 
-    /* 4. PRACTICAL DIFFERENTIATORS (DARK BLUEPRINT BOARDS + VERTICAL TIMELINE) */
+    /* 4. PRACTICAL DIFFERENTIATORS */
     .delivery-split {
       display: grid;
       grid-template-columns: 1.02fr 0.98fr;
@@ -576,7 +606,6 @@
       font-weight: 700;
     }
 
-    /* Right-side Vertical Tracked Differentiators */
     .diff-timeline {
       position: relative;
       padding-left: 28px;
@@ -712,7 +741,7 @@
       .wf-pillar:last-child { border-bottom: 0; }
     }
 
-    /* 6. WHO WE PARTNER WITH (DARK ARCHITECTURAL COLUMN MATRIX FOR INDUSTRIES) */
+    /* 6. WHO WE PARTNER WITH */
     .partner-band {
       background-color: #11181c;
       background-image:
@@ -866,67 +895,139 @@
       line-height: 1.5;
     }
 
-    /* 8. OFFICES 2x2 GRID */
+    /* 8. REWORKED: ARCHITECTURAL OFFICES & LOCAL MARKETING HUBS */
     .office-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-      margin-top: 24px;
+      gap: 20px;
+      margin-top: 28px;
     }
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       .office-grid { grid-template-columns: 1fr; }
     }
     .office-card {
       background: #ffffff;
       border: 1px solid var(--b);
-      border-radius: 18px;
-      padding: 24px 26px;
+      border-radius: 20px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 24px rgba(17, 24, 28, 0.03);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .office-card:hover {
+      transform: translateY(-3px);
       border-color: var(--o);
-      box-shadow: 0 10px 26px rgba(17, 24, 28, 0.05);
+      box-shadow: 0 16px 36px rgba(17, 24, 28, 0.08);
     }
-    .office-head {
+    .office-top-bar {
+      background-color: #11181c;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      padding: 16px 24px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .office-city-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .office-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--o);
+      box-shadow: 0 0 0 3px rgba(245, 95, 8, 0.25);
+    }
+    .office-top-bar h3 {
+      color: #ffffff;
+      font-size: 1.15rem;
+      margin: 0;
+    }
+    .office-region-pill {
+      font: 700 10.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #d8e2e7;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .office-body {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 18px;
+    }
+    .office-address-row {
+      display: flex;
       align-items: flex-start;
       gap: 12px;
     }
     .office-pin {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       background: #fff3eb;
       color: var(--o);
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      margin-top: 2px;
     }
-    .office-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 6px;
-    }
-    .office-card p {
+    .office-body p {
       color: var(--m);
-      font-size: 14.5px;
+      font-size: 14.2px;
+      line-height: 1.55;
       margin: 0;
     }
     .office-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
-      font-size: 13.5px;
-      font-weight: 700;
-      padding-top: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
       border-top: 1px dashed var(--b);
     }
+    .office-primary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font: 700 13.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--dark);
+      transition: color 0.15s ease;
+    }
+    .office-primary-link:hover {
+      color: var(--o);
+    }
+    .office-map-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font: 600 12px 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--o);
+      background: #fff3eb;
+      border: 1px solid rgba(245, 95, 8, 0.22);
+      padding: 5px 11px;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .office-map-pill:hover {
+      background: var(--o);
+      color: #ffffff;
+    }
 
-    /* 9. EDITORIAL PERSPECTIVE (DARK CONTRAST BAND) */
+    /* 9. EDITORIAL PERSPECTIVE (Dark Contrast Grid Band) */
     .editorial-band {
       background-color: #11181c;
       background-image:
@@ -971,7 +1072,101 @@
       margin: 0;
     }
 
-    /* 10. DARK FUNNEL CTA BANNER */
+    /* 10. REWORKED: RECENT INSIGHTS 4-COLUMN ARCHITECTURAL GRID */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 1040px) {
+      .insights-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 580px) {
+      .insights-grid { grid-template-columns: 1fr; }
+    }
+    .insight-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid var(--b);
+      border-radius: 18px;
+      padding: 22px;
+      color: var(--t);
+      min-height: 270px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .insight-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--o);
+      box-shadow: 0 14px 32px rgba(17, 24, 28, 0.07);
+      color: var(--t);
+    }
+    .insight-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .insight-tag {
+      font: 700 10.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--o);
+      background: #fff3eb;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+    .insight-date {
+      font-size: 11.5px;
+      color: var(--m);
+      font-weight: 500;
+    }
+    .insight-card h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--dark);
+      margin-bottom: 10px;
+      transition: color 0.15s ease;
+    }
+    .insight-card:hover h3 {
+      color: var(--o);
+    }
+    .insight-card p {
+      font-size: 13.5px;
+      color: var(--m);
+      line-height: 1.55;
+      margin: 0 0 18px;
+    }
+    .insight-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px dashed var(--b);
+      margin-top: auto;
+      font: 700 13px 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--dark);
+    }
+    .insight-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #f3f5f7;
+      color: var(--dark);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .insight-card:hover .insight-arrow {
+      background: var(--o);
+      color: #ffffff;
+    }
+
+    /* 11. DARK FUNNEL CTA BANNER + SPLIT-COLUMN FAQ */
     .funnel-cta-box {
       position: relative;
       overflow: hidden;
@@ -1009,7 +1204,6 @@
       margin-bottom: 26px;
     }
 
-    /* 11. SPLIT-COLUMN FAQ (MATCHING REFERENCE LAYOUT) */
     .faq-split {
       display: grid;
       grid-template-columns: 0.72fr 1.28fr;
@@ -1043,6 +1237,154 @@
       line-height: 1.6;
     }
 
+    /* 12. REWORKED: ARCHITECTURAL CONTACT / LET'S TALK SECTION */
+    .contact-arch-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 40px;
+      align-items: stretch;
+    }
+    @media (max-width: 960px) {
+      .contact-arch-grid { grid-template-columns: 1fr; }
+    }
+    .contact-dark-panel {
+      background-color: #11181c;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 38px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 18px 42px rgba(17, 24, 28, 0.14);
+    }
+    .contact-dark-panel .kick {
+      color: #ff8c47;
+    }
+    .contact-dark-panel h2 {
+      color: #ffffff;
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .contact-dark-panel > div > p {
+      color: #b4c0c6;
+      font-size: 15px;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+    .contact-channels {
+      display: grid;
+      gap: 12px;
+    }
+    .contact-channel-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: #ffffff !important;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+    .contact-channel-tile:hover {
+      border-color: var(--o);
+      background: rgba(255, 255, 255, 0.09);
+      transform: translateY(-2px);
+    }
+    .cc-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .cc-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: rgba(245, 95, 8, 0.18);
+      color: #ff8c47;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .cc-meta small {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #9aa8af;
+      font-weight: 700;
+    }
+    .cc-meta strong {
+      font: 700 14.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: #ffffff;
+    }
+    .cc-arrow {
+      color: #ff8c47;
+      font-weight: 700;
+    }
+    .contact-trust-foot {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.15);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12.5px;
+      color: #9aa8af;
+    }
+    .contact-trust-foot span b {
+      color: #ff8c47;
+    }
+
+    .contact-form-panel {
+      background: #ffffff;
+      border: 1px solid var(--b);
+      border-radius: 22px;
+      padding: 34px;
+      box-shadow: 0 14px 36px rgba(17, 24, 28, 0.05);
+    }
+    @media (max-width: 600px) {
+      .contact-form-panel, .contact-dark-panel { padding: 24px 20px; }
+    }
+    .form-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px dashed var(--b);
+    }
+    .form-panel-head h3 {
+      font-size: 1.15rem;
+      margin: 0;
+    }
+    .form-response-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font: 700 11px 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: #059669;
+      background: #ecfdf5;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .form-response-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #059669;
+    }
+
     /* Section Head Helper */
     .sec-head {
       display: flex;
@@ -1054,11 +1396,6 @@
     }
     .sec-head h2 { margin-bottom: 8px; }
     .sec-head .sub { margin-bottom: 0; }
-    #blogs .card span {
-      display: inline-block;
-      color: var(--o);
-      margin-top: 12px;
-    }
   </style>
 </head>
 <body>
@@ -1126,7 +1463,7 @@
   </header>
 
   <main>
-    <!-- 1. HERO SECTION (Updated Headline, Subheader & Layered 3D Outcome Plaques) -->
+    <!-- 1. HERO SECTION -->
     <section class="hero-arch">
       <div class="wrap">
         <div class="hero-arch-grid">
@@ -1195,29 +1532,33 @@
           </div>
         </div>
 
-        <!-- Unified Metric Strip -->
+        <!-- REWORKED: Architectural Dark Telemetry Metric Strip -->
         <div class="arch-metrics">
           <div class="arch-metric">
-            <strong>10+</strong>
+            <span class="arch-metric-kicker">Track Record</span>
+            <strong>10<em>+</em></strong>
             <span>Years of experience guiding digital transitions</span>
           </div>
           <div class="arch-metric">
-            <strong>100+</strong>
+            <span class="arch-metric-kicker">Client Roster</span>
+            <strong>100<em>+</em></strong>
             <span>Clients served, from B2B leaders to local brands</span>
           </div>
           <div class="arch-metric">
-            <strong>Full-Funnel</strong>
+            <span class="arch-metric-kicker">Execution</span>
+            <strong>Full-<em>Funnel</em></strong>
             <span>Search, content, paid media &amp; websites unified</span>
           </div>
           <div class="arch-metric">
-            <strong>SEO + AI</strong>
+            <span class="arch-metric-kicker">Visibility</span>
+            <strong>SEO <em>+ AI</em></strong>
             <span>Rank on Google. Get cited by ChatGPT and Perplexity</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. COMPREHENSIVE CAPABILITIES (Node-Connected Engine Layout) -->
+    <!-- 2. COMPREHENSIVE CAPABILITIES -->
     <section class="sec bg-grid-light">
       <div class="wrap">
         <div class="engine-center-head">
@@ -1226,7 +1567,6 @@
           <p class="sub" style="margin:12px auto 0;">From getting discovered in search to turning attention into qualified demand, we build the digital systems businesses need to grow.</p>
         </div>
 
-        <!-- Central Hub Chip with Dashed Circuit Lines -->
         <div class="circuit-hub-wrap" aria-hidden="true">
           <svg class="circuit-svg" viewBox="0 0 960 86" fill="none" preserveAspectRatio="none">
             <path d="M440 43 H70 Q45 43 45 68 V86" stroke="#F55F08" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.55"/>
@@ -1411,7 +1751,7 @@
       </div>
     </section>
 
-    <!-- 3. THE SEARCH PARADIGM SHIFT ("SEO isn't dead. It has a new layer.") -->
+    <!-- 3. THE SEARCH PARADIGM SHIFT -->
     <section class="sec" style="border-top:1px solid var(--b);border-bottom:1px solid var(--b);">
       <div class="wrap layer-split">
         <div>
@@ -1427,7 +1767,6 @@
           </div>
         </div>
 
-        <!-- Visual Multi-Engine AI Synthesis Diagram -->
         <div class="layer-visual-board">
           <div class="ai-engines-row" aria-hidden="true">
             <div class="ai-engine-chip">
@@ -1481,14 +1820,13 @@
       </div>
     </section>
 
-    <!-- 4. PRACTICAL DIFFERENTIATORS (Blueprint Boards + Tracked Vertical Timeline) -->
+    <!-- 4. PRACTICAL DIFFERENTIATORS -->
     <section class="sec bg-grid-light">
       <div class="wrap">
         <p class="kick">How we differ</p>
         <h2>Practical differentiators. Not marketing platitudes.</h2>
 
         <div class="delivery-split">
-          <!-- Left: Dark Architectural System Blueprint Boards -->
           <div class="blueprint-stack" aria-hidden="true">
             <div class="blueprint-board">
               <div class="bp-header">
@@ -1526,7 +1864,6 @@
             </div>
           </div>
 
-          <!-- Right: Vertical Tracked Differentiators -->
           <div class="diff-timeline">
             <div class="diff-node">
               <h3>Strategy before execution</h3>
@@ -1557,7 +1894,7 @@
       </div>
     </section>
 
-    <!-- 5. SYSTEMATIC DELIVERY (Connected 5-Step Workflow Diagram) -->
+    <!-- 5. SYSTEMATIC DELIVERY -->
     <section class="sec" style="border-top:1px solid var(--b);">
       <div class="wrap">
         <div class="workflow-board">
@@ -1635,7 +1972,7 @@
       </div>
     </section>
 
-    <!-- 6. SECTOR VERSATILITY (Dark Architectural Directory Matrix) -->
+    <!-- 6. SECTOR VERSATILITY -->
     <section class="partner-band">
       <div class="wrap">
         <p class="kick" style="color:#ff8c47;">Sector versatility</p>
@@ -1754,84 +2091,109 @@
       </div>
     </section>
 
-    <!-- 8. OFFICES AND LOCAL MARKETING HUBS -->
+    <!-- 8. REWORKED: OFFICES AND LOCAL MARKETING HUBS -->
     <section class="sec" style="border-top:1px solid var(--b);">
       <div class="wrap">
         <div class="sec-head">
           <div>
             <p class="kick">Where we operate</p>
             <h2>Offices and local marketing hubs</h2>
+            <p class="sub">Regional strategy hubs supporting local market leaders and global B2B teams.</p>
           </div>
           <a class="btn ghost sm" href="/locations/">Browse all locations</a>
         </div>
 
         <div class="office-grid">
           <div class="office-card">
-            <div class="office-head">
-              <div>
+            <div class="office-top-bar">
+              <div class="office-city-wrap">
+                <span class="office-live-dot"></span>
                 <h3>Noida</h3>
+              </div>
+              <span class="office-region-pill">Delhi NCR Hub</span>
+            </div>
+            <div class="office-body">
+              <div class="office-address-row">
+                <div class="office-pin" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
                 <p>Metro Gate no 1, Sector 18, Atta Market, Noida, Uttar Pradesh 201301</p>
               </div>
-              <div class="office-pin" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div class="office-links">
+                <a class="office-primary-link" href="/digital-marketing-agency-in-noida/">Noida digital marketing &rarr;</a>
+                <a class="office-map-pill" href="https://maps.app.goo.gl/vKYkhtMiiaC8UGoX9" target="_blank" rel="noopener noreferrer">Google Maps &#8599;</a>
               </div>
-            </div>
-            <div class="office-links">
-              <a href="/digital-marketing-agency-in-noida/">Noida digital marketing</a>
-              <a href="https://maps.app.goo.gl/vKYkhtMiiaC8UGoX9" target="_blank" rel="noopener noreferrer">View on Google Maps &#8599;</a>
             </div>
           </div>
 
           <div class="office-card">
-            <div class="office-head">
-              <div>
+            <div class="office-top-bar">
+              <div class="office-city-wrap">
+                <span class="office-live-dot"></span>
                 <h3>Varanasi</h3>
+              </div>
+              <span class="office-region-pill">Eastern UP Hub</span>
+            </div>
+            <div class="office-body">
+              <div class="office-address-row">
+                <div class="office-pin" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
                 <p>C-19/18 Baadshah Bagh Colony, Fatman Hazrat Abbas Road, Varanasi 221002</p>
               </div>
-              <div class="office-pin" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div class="office-links">
+                <a class="office-primary-link" href="/digital-marketing-agency-in-varanasi/">Varanasi digital marketing &rarr;</a>
+                <a class="office-map-pill" href="https://maps.app.goo.gl/d8zG4ZkNNfaY4KFY6" target="_blank" rel="noopener noreferrer">Google Maps &#8599;</a>
               </div>
-            </div>
-            <div class="office-links">
-              <a href="/digital-marketing-agency-in-varanasi/">Varanasi digital marketing</a>
-              <a href="https://maps.app.goo.gl/d8zG4ZkNNfaY4KFY6" target="_blank" rel="noopener noreferrer">View on Google Maps &#8599;</a>
             </div>
           </div>
 
           <div class="office-card">
-            <div class="office-head">
-              <div>
+            <div class="office-top-bar">
+              <div class="office-city-wrap">
+                <span class="office-live-dot"></span>
                 <h3>Ahmedabad</h3>
+              </div>
+              <span class="office-region-pill">Gujarat Hub</span>
+            </div>
+            <div class="office-body">
+              <div class="office-address-row">
+                <div class="office-pin" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
                 <p>Baghbaan Residency, near Old Anant Mill, near Ajit Mill Cross Road, Rakhial, Ahmedabad, Gujarat 380023</p>
               </div>
-              <div class="office-pin" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div class="office-links">
+                <a class="office-primary-link" href="/digital-marketing-agency-in-ahmedabad/">Ahmedabad digital marketing &rarr;</a>
               </div>
-            </div>
-            <div class="office-links">
-              <a href="/digital-marketing-agency-in-ahmedabad/">Ahmedabad digital marketing</a>
             </div>
           </div>
 
           <div class="office-card">
-            <div class="office-head">
-              <div>
+            <div class="office-top-bar">
+              <div class="office-city-wrap">
+                <span class="office-live-dot"></span>
                 <h3>Prayagraj</h3>
+              </div>
+              <span class="office-region-pill">Central UP Hub</span>
+            </div>
+            <div class="office-body">
+              <div class="office-address-row">
+                <div class="office-pin" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
                 <p>Civil Lines area, Prayagraj</p>
               </div>
-              <div class="office-pin" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div class="office-links">
+                <a class="office-primary-link" href="/digital-marketing-agency-in-prayagraj/">Prayagraj digital marketing &rarr;</a>
               </div>
-            </div>
-            <div class="office-links">
-              <a href="/digital-marketing-agency-in-prayagraj/">Prayagraj digital marketing</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 9. EDITORIAL PERSPECTIVE (Dark Contrast Grid Band) -->
+    <!-- 9. EDITORIAL PERSPECTIVE -->
     <section class="editorial-band">
       <div class="wrap">
         <p class="kick">Editorial perspective</p>
@@ -1865,20 +2227,30 @@
       </div>
     </section>
 
-    <!-- 10. RECENT INSIGHTS -->
-    <section class="sec alt">
+    <!-- 10. REWORKED: RECENT INSIGHTS (4-Post Live Feed Grid) -->
+    <section class="sec bg-grid-light" style="border-bottom:1px solid var(--b);">
       <div class="wrap">
         <div class="sec-head">
           <div>
             <p class="kick">Thinking &amp; essays</p>
             <h2>Recent insights</h2>
+            <p class="sub">Latest field guides on SEO, AI search visibility, and B2B revenue growth.</p>
           </div>
-          <a class="btn ghost sm" href="/blog">Visit the blog</a>
+          <a class="btn ghost sm" href="/blog">Visit the blog &rarr;</a>
         </div>
-        <div class="grid" id="blogs">
-          <a class="card" href="/blog">
-            <h3>Read the Indian Digitals blog</h3>
-            <p>Articles on SEO, AI search, content and B2B growth.</p>
+        <div class="insights-grid" id="blogs">
+          <a class="insight-card" href="/blog">
+            <div>
+              <div class="insight-meta">
+                <span class="insight-tag">Insights</span>
+              </div>
+              <h3>Read the Indian Digitals blog</h3>
+              <p>Articles on SEO, AI search, content and B2B growth.</p>
+            </div>
+            <div class="insight-foot">
+              <span>Read article</span>
+              <span class="insight-arrow">&rarr;</span>
+            </div>
           </a>
         </div>
       </div>
@@ -1887,7 +2259,6 @@
     <!-- 11. GROWTH PLAN CTA BANNER + SPLIT-COLUMN FAQ -->
     <section class="sec bg-grid-light">
       <div class="wrap">
-        <!-- Dark Funnel CTA Banner -->
         <div class="funnel-cta-box">
           <div>
             <h2>Want an <em>organic growth plan</em> you can execute?</h2>
@@ -1914,7 +2285,6 @@
           </div>
         </div>
 
-        <!-- Split-Column FAQ -->
         <div class="faq-split">
           <div class="faq-split-left">
             <p class="kick">Clear answers</p>
@@ -1959,19 +2329,65 @@
       </div>
     </section>
 
-    <!-- 12. CONTACT / LET'S TALK SECTION -->
+    <!-- 12. REWORKED: ARCHITECTURAL CONTACT / LET'S TALK SECTION -->
     <section class="sec alt" id="contact" style="border-top:1px solid var(--b);">
-      <div class="wrap two-col">
-        <div>
-          <p class="kick">Start a conversation</p>
-          <h2>Let's talk.</h2>
-          <p>We respond promptly to commercial inquiries. No aggressive sales pressure, just an honest evaluation of your market presence.</p>
-          <p style="line-height:1.9;">
-            <b>Email:</b> <a href="mailto:contact@indiandigitals.com">contact@indiandigitals.com</a><br>
-            <b>WhatsApp / Call:</b> <a href="tel:+919451300365">+91 94513 00365</a> &nbsp;/&nbsp; <a href="tel:+919455536550">+91 94555 36550</a>
-          </p>
+      <div class="wrap contact-arch-grid">
+        <div class="contact-dark-panel">
+          <div>
+            <p class="kick">Start a conversation</p>
+            <h2>Let's talk.</h2>
+            <p>We respond promptly to commercial inquiries. No aggressive sales pressure, just an honest evaluation of your market presence.</p>
+
+            <div class="contact-channels">
+              <a class="contact-channel-tile" href="mailto:contact@indiandigitals.com">
+                <div class="cc-left">
+                  <span class="cc-ico">&#9993;</span>
+                  <div class="cc-meta">
+                    <small>Email Us</small>
+                    <strong>contact@indiandigitals.com</strong>
+                  </div>
+                </div>
+                <span class="cc-arrow">&rarr;</span>
+              </a>
+
+              <a class="contact-channel-tile" href="tel:+919451300365">
+                <div class="cc-left">
+                  <span class="cc-ico">&#9742;</span>
+                  <div class="cc-meta">
+                    <small>WhatsApp / Call (Primary)</small>
+                    <strong>+91 94513 00365</strong>
+                  </div>
+                </div>
+                <span class="cc-arrow">&rarr;</span>
+              </a>
+
+              <a class="contact-channel-tile" href="tel:+919455536550">
+                <div class="cc-left">
+                  <span class="cc-ico">&#9742;</span>
+                  <div class="cc-meta">
+                    <small>Direct Line</small>
+                    <strong>+91 94555 36550</strong>
+                  </div>
+                </div>
+                <span class="cc-arrow">&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-trust-foot">
+            <span><b>10+</b> Years Active</span>
+            <span>&bull;</span>
+            <span><b>100+</b> Clients Guided</span>
+            <span>&bull;</span>
+            <span><b>30-Min</b> Discovery Call</span>
+          </div>
         </div>
-        <div class="card static">
+
+        <div class="contact-form-panel">
+          <div class="form-panel-head">
+            <h3>Tell us about your growth goals</h3>
+            <span class="form-response-pill">Replies within 1 business day</span>
+          </div>
           <form class="eform" action="https://api.web3forms.com/submit" method="POST" novalidate>
             <input type="hidden" name="access_key" value="a9f3af33-4e1b-4e7b-a1e0-bb67837f6786">
             <input type="hidden" name="subject" value="New Website Enquiry from Indian Digitals">
@@ -2002,7 +2418,10 @@
               </label>
             </div>
             <label>Message / Current Challenges *<textarea name="message" rows="4" required placeholder="Briefly tell us about your goals, timeline, or key bottlenecks..."></textarea></label>
-            <button class="btn" type="submit">Send Enquiry</button>
+            <button class="btn-engine" type="submit" style="width:100%;justify-content:space-between;margin-top:4px;">
+              <span>Send Enquiry</span>
+              <span class="btn-engine-arrow">&rarr;</span>
+            </button>
             <p class="fmsg" role="status"></p>
           </form>
         </div>
