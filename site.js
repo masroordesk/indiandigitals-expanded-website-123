@@ -49,7 +49,8 @@ var FREE_TOOLS = [
 // ABOUT PAGES LIST (Add future About pages here as they go live!)
 // ============================================================
 var ABOUT_PAGES = [
-  { name: 'How We Write', url: '/about/how-we-write/' }
+  { name: 'How We Write', url: '/about/how-we-write/' },
+  { name: 'In the News', url: '/about/in-the-news/' }
 ];
 
 // ============================================================
@@ -61,7 +62,9 @@ var REVIEW_BADGES = [
   { name: 'Trustpilot', sub: 'Customer Rated', url: 'https://www.trustpilot.com/review/indiandigitals.com', bg: '#00b67a', fg: '#ffffff', mark: '★' },
   { name: 'Crunchbase', sub: 'Company Profile', url: 'https://www.crunchbase.com/organization/indian-digitals', bg: '#0288d1', fg: '#ffffff', mark: 'cb' },
   { name: 'DesignRush', sub: 'Top Agency', url: 'https://www.designrush.com/agency/profile/indian-digitals', bg: '#1d4ed8', fg: '#ffffff', mark: 'DR' },
-  { name: 'TechBehemoths', sub: 'Verified Partner', url: 'https://techbehemoths.com/company/indian-digitals', bg: '#0f172a', fg: '#38bdf8', mark: 'TB' }
+  { name: 'TechBehemoths', sub: 'Verified Partner', url: 'https://techbehemoths.com/company/indian-digitals', bg: '#0f172a', fg: '#38bdf8', mark: 'TB' },
+  { name: 'Google (Noida)', sub: 'Write a Review ★', url: 'https://maps.app.goo.gl/61HaWbgc4TwRTyhP9', bg: '#ffffff', fg: '#4285F4', mark: 'G' },
+  { name: 'Google (Varanasi)', sub: 'Write a Review ★', url: 'https://maps.app.goo.gl/JNgmXMjXbp7ZfMLm7', bg: '#ffffff', fg: '#34A853', mark: 'G' }
 ];
 
 // ============================================================
