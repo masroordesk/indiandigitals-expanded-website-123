@@ -170,83 +170,82 @@
       margin-bottom: 26px;
     }
 
-    /* Dark Press Desk Card */
-    .press-desk-card {
-      background-color: #11181c;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 28px 28px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    /* Clean Brand-Aligned Hero Coverage Box */
+    .coverage-box {
+      background: #ffffff;
+      border: 1px solid var(--b);
       border-radius: 22px;
-      padding: 24px;
-      color: #ffffff;
-      box-shadow: 0 22px 48px rgba(17, 24, 28, 0.16);
+      padding: 26px;
+      box-shadow: 0 16px 40px rgba(17, 24, 28, 0.06);
     }
-    .pdc-head {
+    .cov-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-      font: 700 11px 'Plus Jakarta Sans', system-ui, sans-serif;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #9aa8af;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--b);
     }
-    .pdc-badge {
-      background: rgba(245, 95, 8, 0.2);
-      color: #ff8c47;
-      padding: 3px 10px;
+    .cov-head span.cov-title {
+      font: 700 11.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--m);
+    }
+    .cov-head span.cov-tag {
+      background: #fff3eb;
+      color: var(--o);
+      font: 700 11px 'Plus Jakarta Sans', system-ui, sans-serif;
+      padding: 4px 10px;
       border-radius: 999px;
     }
-    .pdc-rows {
+    .cov-list {
       display: grid;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
-    .pdc-row {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
+    .cov-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
       padding: 12px 14px;
+      border-radius: 12px;
+      background: #fbfbfa;
+      border: 1px solid var(--b);
+    }
+    .cov-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--o);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .cov-item strong {
+      display: block;
+      font: 700 14px 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--dark);
+      margin-bottom: 2px;
+    }
+    .cov-item span {
+      display: block;
+      font-size: 12.8px;
+      color: var(--m);
+      line-height: 1.45;
+    }
+    .cov-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-    }
-    .pdc-row strong {
-      display: block;
-      font: 700 13.5px 'Plus Jakarta Sans', system-ui, sans-serif;
-      color: #ffffff;
-    }
-    .pdc-row span {
-      font-size: 12px;
-      color: #9aa8af;
-    }
-    .pdc-chip {
-      font: 700 10.5px 'Plus Jakarta Sans', system-ui, sans-serif;
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.14);
-      padding: 4px 9px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-    .pdc-foot {
-      background: #ffffff;
-      color: var(--dark);
+      padding: 12px 14px;
       border-radius: 12px;
-      padding: 13px 15px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 12.5px;
-    }
-    .pdc-foot strong {
-      font: 800 13px 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #fff8f3;
+      border: 1px solid rgba(245, 95, 8, 0.22);
+      font-size: 13px;
       color: var(--dark);
     }
-    .pdc-foot a {
+    .cov-foot a {
       color: var(--o);
       font-weight: 700;
     }
@@ -565,46 +564,47 @@
               <span>Press Releases &bull; Media &bull; Research</span>
             </div>
             <h1>Indian Digitals <em>in the news</em></h1>
-            <p class="lead">Official press announcements, regional hub expansions, and archived research records covering our work across SEO, AI search optimization, and local business growth.</p>
+            <p class="lead">Official press announcements, regional hub expansions, guest publications, and archived research records covering our work across SEO, AI search optimization, and digital growth.</p>
             <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
               <a class="btn-engine" href="#releases">
-                <span>Browse press releases</span>
+                <span>Browse coverage</span>
                 <span class="btn-engine-arrow">&rarr;</span>
               </a>
               <a class="btn ghost" href="/contact/" style="margin:0;padding:12px 22px;">Media &amp; PR inquiries</a>
             </div>
           </div>
 
-          <div class="press-desk-card" aria-hidden="true">
-            <div class="pdc-head">
-              <span>Newsroom Index</span>
-              <span class="pdc-badge">4 Verified Entries</span>
+          <!-- Clean Brand-Matching Newsroom Box -->
+          <div class="coverage-box">
+            <div class="cov-head">
+              <span class="cov-title">Newsroom &amp; Media Tracks</span>
+              <span class="cov-tag">Updated Regularly</span>
             </div>
-            <div class="pdc-rows">
-              <div class="pdc-row">
+            <div class="cov-list">
+              <div class="cov-item">
+                <span class="cov-dot"></span>
                 <div>
-                  <strong>Prayagraj Marketing Hub</strong>
-                  <span>openPR &bull; Nov 23, 2026</span>
+                  <strong>Press Releases &amp; Expansions</strong>
+                  <span>Official announcements on new regional hubs and search capabilities</span>
                 </div>
-                <span class="pdc-chip">Press Release</span>
               </div>
-              <div class="pdc-row">
+              <div class="cov-item">
+                <span class="cov-dot"></span>
                 <div>
-                  <strong>Varanasi (Banaras / Kashi) Expansion</strong>
-                  <span>IssueWire &amp; PRLog</span>
+                  <strong>Guest Posts &amp; External Bylines</strong>
+                  <span>Contributed articles on B2B SaaS content, SEO, and AI discovery</span>
                 </div>
-                <span class="pdc-chip">Press Release</span>
               </div>
-              <div class="pdc-row">
+              <div class="cov-item">
+                <span class="cov-dot"></span>
                 <div>
-                  <strong>Research &amp; Citation Record</strong>
-                  <span>Zenodo Repository</span>
+                  <strong>Research &amp; Open Archives</strong>
+                  <span>Indexed repository records and documented growth frameworks</span>
                 </div>
-                <span class="pdc-chip">Archive</span>
               </div>
             </div>
-            <div class="pdc-foot">
-              <strong>Press Contact: Hena Mahfooz</strong>
+            <div class="cov-foot">
+              <span><strong>Media Desk:</strong></span>
               <a href="mailto:contact@indiandigitals.com">contact@indiandigitals.com</a>
             </div>
           </div>
@@ -628,7 +628,7 @@
         </div>
 
         <div class="pr-grid">
-          <!-- 1. openPR (Confirmed via search) -->
+          <!-- 1. openPR -->
           <article class="pr-card" data-category="press">
             <div>
               <div class="pr-top">
@@ -636,7 +636,7 @@
                 <span class="pr-meta">openPR &bull; Nov 23, 2026</span>
               </div>
               <h3>Indian Digitals Brings SEO and AI Search Optimization to Businesses in Prayagraj (Allahabad)</h3>
-              <p>Announces a new local marketing hub in Civil Lines, Prayagraj, helping local and regional businesses strengthen visibility across Google search as well as AI answer engines like ChatGPT, Perplexity, Gemini, and Google AI Overviews.</p>
+              <p>Announces a new local marketing hub in Prayagraj, helping local and regional businesses strengthen visibility across Google search as well as AI answer engines like ChatGPT, Perplexity, Gemini, and Google AI Overviews.</p>
               <div class="pr-links-inline">
                 <a href="/digital-marketing-agency-in-prayagraj/">Prayagraj Hub</a>
                 <a href="/services/ai-search-optimization/">AI Search Optimization</a>
