@@ -80,9 +80,116 @@ var SOCIALS = [
 ];
 
 // ============================================================
+// CONTEXTUAL LINE-ART SVG ICONS FOR DROPDOWN ITEMS
+// ============================================================
+var ICON_SVGS = {
+  search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  chart: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-3"/><path d="M12 16V9"/><path d="M17 16V5"/></svg>',
+  doc: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>',
+  aiDoc: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m12 11 1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z"/></svg>',
+  globe: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>',
+  pin: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+  megaphone: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
+  share: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg>',
+  pen: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  mail: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+  layers: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+  building: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>',
+  book: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+  wrench: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+  news: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>'
+};
+
+function getContextualIcon(text, href, isLocation){
+  var t = (text + ' ' + href).toLowerCase();
+  if(isLocation) return ICON_SVGS.pin;
+  if(t.indexOf('seo') !== -1 && t.indexOf('local') === -1) return ICON_SVGS.search;
+  if(t.indexOf('local') !== -1 || t.indexOf('google business') !== -1) return ICON_SVGS.pin;
+  if(t.indexOf('ai search') !== -1 || t.indexOf('aeo') !== -1 || t.indexOf('geo') !== -1 || t.indexOf('llms') !== -1) return ICON_SVGS.aiDoc;
+  if(t.indexOf('paid') !== -1 || t.indexOf('ads') !== -1) return ICON_SVGS.megaphone;
+  if(t.indexOf('social') !== -1 || t.indexOf('whatsapp') !== -1) return ICON_SVGS.share;
+  if(t.indexOf('linkedin') !== -1 || t.indexOf('ghostwriting') !== -1 || t.indexOf('copy') !== -1) return ICON_SVGS.pen;
+  if(t.indexOf('email') !== -1) return ICON_SVGS.mail;
+  if(t.indexOf('website') !== -1 || t.indexOf('development') !== -1) return ICON_SVGS.globe;
+  if(t.indexOf('playbook') !== -1 || t.indexOf('case stud') !== -1 || t.indexOf('how we write') !== -1) return ICON_SVGS.book;
+  if(t.indexOf('news') !== -1) return ICON_SVGS.news;
+  if(t.indexOf('tool') !== -1 || t.indexOf('generator') !== -1 || t.indexOf('checker') !== -1 || t.indexOf('formatter') !== -1) return ICON_SVGS.wrench;
+  if(t.indexOf('content') !== -1 || t.indexOf('writing') !== -1 || t.indexOf('blog') !== -1 || t.indexOf('refresh') !== -1) return ICON_SVGS.doc;
+  if(t.indexOf('saas') !== -1 || t.indexOf('tech') !== -1 || t.indexOf('analytics') !== -1) return ICON_SVGS.chart;
+  if(t.indexOf('industries') !== -1 || t.indexOf('manufacturing') !== -1 || t.indexOf('real estate') !== -1 || t.indexOf('financial') !== -1 || t.indexOf('healthcare') !== -1 || t.indexOf('b2b') !== -1) return ICON_SVGS.building;
+  return ICON_SVGS.layers;
+}
+
+// ============================================================
+// INJECT HORIZONTAL MEGA-DROPDOWN STYLES
+// ============================================================
+function injectDropdownStyles(){
+  if(document.getElementById('id-mega-dd-styles')) return;
+  var style = document.createElement('style');
+  style.id = 'id-mega-dd-styles';
+  style.textContent =
+    '@media (min-width: 961px) {' +
+      'header.hdr, header.hdr .wrap, header.hdr nav.nav { overflow: visible !important; }' +
+      'header.hdr nav.nav .dd.mega-dd { position: static !important; }' +
+      'header.hdr nav.nav .dd.mega-dd > .ddm {' +
+        'position: fixed !important;' +
+        'top: 74px !important;' +
+        'left: 50% !important;' +
+        'right: auto !important;' +
+        'transform: translateX(-50%) !important;' +
+        'width: min(1060px, calc(100vw - 32px)) !important;' +
+        'max-width: min(1060px, calc(100vw - 32px)) !important;' +
+        'max-height: calc(100vh - 96px) !important;' +
+        'overflow-y: auto !important;' +
+        'grid-template-columns: repeat(3, minmax(0, 1fr)) !important;' +
+        'gap: 8px 14px !important;' +
+        'padding: 20px 22px !important;' +
+        'border-radius: 16px !important;' +
+        'box-shadow: 0 20px 48px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.05) !important;' +
+        'background: #ffffff !important;' +
+        'z-index: 9999 !important;' +
+      '}' +
+      'header.hdr nav.nav .dd.mega-dd:hover > .ddm,' +
+      'header.hdr nav.nav .dd.mega-dd:focus-within > .ddm {' +
+        'display: grid !important;' +
+      '}' +
+      'header.hdr nav.nav .dd.mega-dd.cols-4 > .ddm {' +
+        'grid-template-columns: repeat(4, minmax(0, 1fr)) !important;' +
+      '}' +
+      'header.hdr nav.nav .ddm a {' +
+        'display: flex !important;' +
+        'align-items: center !important;' +
+        'gap: 11px !important;' +
+        'padding: 9px 11px !important;' +
+        'border-radius: 10px !important;' +
+        'line-height: 1.32 !important;' +
+        'font-size: 13.5px !important;' +
+        'white-space: normal !important;' +
+        'transition: background 0.16s ease, color 0.16s ease !important;' +
+      '}' +
+      'header.hdr nav.nav .ddm a:hover {' +
+        'background: #f8fafc !important;' +
+      '}' +
+      'header.hdr nav.nav .ddm a .dd-ico {' +
+        'width: 34px !important;' +
+        'height: 34px !important;' +
+        'min-width: 34px !important;' +
+        'border-radius: 9px !important;' +
+        'display: inline-flex !important;' +
+        'align-items: center !important;' +
+        'justify-content: center !important;' +
+        'flex-shrink: 0 !important;' +
+      '}' +
+    '}';
+  document.head.appendChild(style);
+}
+
+// ============================================================
 // HEADER & FOOTER ENHANCEMENT ACROSS ALL PAGES
 // ============================================================
 (function(){
+  injectDropdownStyles();
+
   var hdrLogo = document.querySelector('header.hdr .logo');
   if(hdrLogo){
     var oldImg = hdrLogo.querySelector('img');
@@ -216,24 +323,50 @@ var SOCIALS = [
       }
     }
 
-    // 8. Add soft-tinted icon badges to all dropdown items
+    // 8. Convert tall dropdowns (Services, Industries, Locations, Free Tools) into horizontal mega-menus & add line-art icons
     var tints = [
-      { bg: '#eef4ff', fg: '#2563eb', sym: '&#9673;' },
-      { bg: '#fff3eb', fg: '#F55F08', sym: '&#9670;' },
-      { bg: '#ecfdf5', fg: '#059669', sym: '&#9672;' },
-      { bg: '#f5f3ff', fg: '#7c3aed', sym: '&#10022;' },
-      { bg: '#fef2f2', fg: '#dc2626', sym: '&#9656;' }
+      { bg: '#e8f1fb', fg: '#3b82f6' },
+      { bg: '#f6ebe7', fg: '#b45349' },
+      { bg: '#eaf5e4', fg: '#4d9a48' },
+      { bg: '#eeeafc', fg: '#7c5cc4' },
+      { bg: '#fff3eb', fg: '#F55F08' }
     ];
-    nav.querySelectorAll('.ddm a').forEach(function(link, idx){
-      if(!link.querySelector('.dd-ico')){
-        var t = tints[idx % tints.length];
-        var ico = document.createElement('span');
-        ico.className = 'dd-ico';
-        ico.style.background = t.bg;
-        ico.style.color = t.fg;
-        ico.innerHTML = t.sym;
-        link.insertBefore(ico, link.firstChild);
+
+    nav.querySelectorAll('.dd').forEach(function(ddEl){
+      var ddm = ddEl.querySelector('.ddm');
+      if(!ddm) return;
+      var topText = (ddEl.querySelector(':scope > a') || {}).textContent || '';
+      var isLocationDd = topText.toLowerCase().indexOf('location') !== -1;
+      var links = ddm.querySelectorAll('a');
+
+      // Enable horizontal multi-column layout for any dropdown with 6+ links
+      if(links.length >= 6){
+        ddEl.classList.add('mega-dd');
+        if(links.length >= 13){
+          ddEl.classList.add('cols-4');
+        }
       }
+
+      links.forEach(function(link, idx){
+        var existingIco = link.querySelector('.dd-ico');
+        var t = tints[idx % tints.length];
+        var labelText = link.textContent.trim();
+        var hrefAttr = link.getAttribute('href') || '';
+        var svgMarkup = getContextualIcon(labelText, hrefAttr, isLocationDd);
+
+        if(existingIco){
+          existingIco.style.background = t.bg;
+          existingIco.style.color = t.fg;
+          existingIco.innerHTML = svgMarkup;
+        } else {
+          var ico = document.createElement('span');
+          ico.className = 'dd-ico';
+          ico.style.background = t.bg;
+          ico.style.color = t.fg;
+          ico.innerHTML = svgMarkup;
+          link.insertBefore(ico, link.firstChild);
+        }
+      });
     });
   }
 
