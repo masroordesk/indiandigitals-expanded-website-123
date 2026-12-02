@@ -121,6 +121,87 @@ function getContextualIcon(text, href, isLocation){
 }
 
 // ============================================================
+// ENSURE TOPBAR + HEADER WRAPPER EXIST ON EVERY PAGE AUTOMATICALLY
+// ============================================================
+function ensureGlobalHeaderShell(){
+  var hdr = document.querySelector('header.hdr');
+  if(!hdr) return;
+
+  if(!document.querySelector('.topbar')){
+    var topbar = document.createElement('div');
+    topbar.className = 'topbar';
+    topbar.innerHTML = 'New Search Architecture Ready: Google AI Overviews, Perplexity &amp; ChatGPT Optimization &nbsp;&bull;&nbsp; 10+ Years Active &nbsp;&bull;&nbsp; 100+ Clients Guided';
+    hdr.parentNode.insertBefore(topbar, hdr);
+  }
+
+  var wrap = hdr.querySelector('.wrap');
+  if(!wrap){
+    wrap = document.createElement('div');
+    wrap.className = 'wrap hdr-in';
+    while(hdr.firstChild){
+      wrap.appendChild(hdr.firstChild);
+    }
+    hdr.appendChild(wrap);
+  } else {
+    wrap.classList.add('hdr-in');
+  }
+
+  if(!wrap.querySelector('.logo')){
+    var logoA = document.createElement('a');
+    logoA.className = 'logo';
+    logoA.href = '/';
+    logoA.setAttribute('aria-label', 'Indian Digitals home');
+    logoA.innerHTML = '<span>IndianDigitals</span>';
+    wrap.insertBefore(logoA, wrap.firstChild);
+  }
+
+  if(!wrap.querySelector('nav.nav')){
+    var navEl = document.createElement('nav');
+    navEl.className = 'nav';
+    navEl.innerHTML =
+      '<div class="dd"><a href="/services/">Services &#9662;</a><div class="ddm">' +
+        '<a href="/services/website-development/">Website Development</a>' +
+        '<a href="/services/seo-services/">Search Engine Optimization (SEO)</a>' +
+        '<a href="/services/local-seo-google-business-profile/">Local SEO &amp; Google Business Profile</a>' +
+        '<a href="/services/ai-search-optimization/">AI Search Optimization (GEO, AEO, LLMO)</a>' +
+        '<a href="/services/paid-media-management/">Paid Media Management</a>' +
+        '<a href="/services/social-media-marketing/">Social Media Marketing</a>' +
+        '<a href="/services/linkedin-strategy-ghostwriting/">LinkedIn Strategy &amp; Executive Ghostwriting</a>' +
+        '<a href="/services/content-strategy/">Content Strategy &amp; Editorial Planning</a>' +
+        '<a href="/services/content-writing-blog-production/">Content Writing &amp; Blog Production</a>' +
+        '<a href="/services/b2b-business-writing/">B2B Business Writing &amp; Sales Enablement</a>' +
+        '<a href="/services/email-marketing/">Email Marketing &amp; Lifecycle Automation</a>' +
+        '<a href="/services/graphic-design/">Graphic Design &amp; Creative Production</a>' +
+        '<a href="/services/complete-digital-marketing/">Complete Digital Marketing Management</a>' +
+      '</div></div>' +
+      '<div class="dd"><a href="/industries/">Industries &#9662;</a><div class="ddm">' +
+        '<a href="/industries/b2b-professional-services/">B2B &amp; Professional Services</a>' +
+        '<a href="/industries/saas-technology/">SaaS &amp; Technology</a>' +
+        '<a href="/industries/manufacturing/">Manufacturing &amp; Heavy Industry</a>' +
+        '<a href="/industries/healthcare-diagnostics/">Healthcare &amp; Diagnostics</a>' +
+        '<a href="/industries/real-estate/">Real Estate &amp; Developments</a>' +
+        '<a href="/industries/financial-services/">Financial Services</a>' +
+        '<a href="/industries/ecommerce-retail/">E-commerce &amp; Retail Brands</a>' +
+        '<a href="/industries/education-edtech/">Education &amp; EdTech</a>' +
+        '<a href="/industries/logistics-supply-chain/">Logistics &amp; Supply Chain</a>' +
+        '<a href="/industries/consulting-advisory/">Consulting &amp; Advisory</a>' +
+        '<a href="/industries/local-multi-unit-businesses/">Local Multi-Unit Businesses</a>' +
+        '<a href="/industries/startups-scaleups/">Funded Startups &amp; Scaleups</a>' +
+      '</div></div>' +
+      '<div class="dd"><a href="/locations/">Locations &#9662;</a><div class="ddm">' +
+        '<a href="/digital-marketing-agency-in-noida/">Noida</a>' +
+        '<a href="/digital-marketing-agency-in-varanasi/">Varanasi</a>' +
+        '<a href="/digital-marketing-agency-in-ahmedabad/">Ahmedabad</a>' +
+        '<a href="/digital-marketing-agency-in-prayagraj/">Prayagraj</a>' +
+        '<a href="/locations/"><b>All locations &rarr;</b></a>' +
+      '</div></div>' +
+      '<a href="/blog">Blogs</a>' +
+      '<a class="btn" href="/contact/">Let\'s Talk</a>';
+    wrap.appendChild(navEl);
+  }
+}
+
+// ============================================================
 // INJECT CENTERED PILL-BAR HEADER + MEGA-DROPDOWN + FOOTER STYLES
 // ============================================================
 function injectDropdownStyles(){
@@ -374,6 +455,7 @@ function injectDropdownStyles(){
 // HEADER & FOOTER ENHANCEMENT ACROSS ALL PAGES
 // ============================================================
 (function(){
+  ensureGlobalHeaderShell();
   injectDropdownStyles();
 
   var hdr = document.querySelector('header.hdr');
