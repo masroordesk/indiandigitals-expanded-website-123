@@ -121,7 +121,7 @@ function getContextualIcon(text, href, isLocation){
 }
 
 // ============================================================
-// INJECT CENTERED PILL-BAR HEADER + MEGA-DROPDOWN + MOBILE STYLES
+// INJECT CENTERED PILL-BAR HEADER + MEGA-DROPDOWN + FOOTER STYLES
 // ============================================================
 function injectDropdownStyles(){
   if(document.getElementById('id-mega-dd-styles')) return;
@@ -149,6 +149,52 @@ function injectDropdownStyles(){
       'align-items: center !important;' +
       'justify-content: center !important;' +
       'flex-shrink: 0 !important;' +
+    '}' +
+
+    /* Footer left logo below review stickers, centered copyright, and huge bottom wordmark */
+    'footer.ftr { overflow: hidden !important; }' +
+    'footer.ftr .ftr-left-logo {' +
+      'display: inline-flex !important;' +
+      'align-items: center !important;' +
+      'gap: 10px !important;' +
+      'margin-top: 20px !important;' +
+      'text-decoration: none !important;' +
+      'font-size: 20px !important;' +
+      'font-weight: 700 !important;' +
+      'color: #ffffff !important;' +
+    '}' +
+    'footer.ftr .ftr-copy-center {' +
+      'text-align: center !important;' +
+      'color: #9aa8b2 !important;' +
+      'font-size: 13.5px !important;' +
+      'margin: 44px 0 18px 0 !important;' +
+      'padding-top: 24px !important;' +
+      'border-top: 1px solid rgba(255, 255, 255, 0.08) !important;' +
+    '}' +
+    'footer.ftr .ftr-giant-wordmark {' +
+      'display: block !important;' +
+      'width: 100% !important;' +
+      'text-align: center !important;' +
+      'font-size: clamp(56px, 13.2vw, 196px) !important;' +
+      'font-weight: 800 !important;' +
+      'line-height: 0.9 !important;' +
+      'letter-spacing: -0.04em !important;' +
+      'text-transform: none !important;' +
+      'user-select: none !important;' +
+      'pointer-events: none !important;' +
+      'margin-top: 4px !important;' +
+      'margin-bottom: -10px !important;' +
+      'background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.05) 95%) !important;' +
+      '-webkit-background-clip: text !important;' +
+      'background-clip: text !important;' +
+      'color: transparent !important;' +
+    '}' +
+    'footer.ftr .ftr-giant-wordmark b {' +
+      'font-weight: 800 !important;' +
+      'background: linear-gradient(180deg, rgba(245, 95, 8, 0.42) 0%, rgba(245, 95, 8, 0.08) 95%) !important;' +
+      '-webkit-background-clip: text !important;' +
+      'background-clip: text !important;' +
+      'color: transparent !important;' +
     '}' +
 
     /* Desktop Split Header: Left Logo | Centered Pill Nav | Right CTA Pill */
@@ -378,13 +424,11 @@ function injectDropdownStyles(){
     if(ctaBtn && hdrWrap && !hdrWrap.querySelector('.hdr-cta-btn')){
       var rightCta = ctaBtn.cloneNode(true);
       rightCta.className = 'hdr-cta-btn';
-      // Insert right after nav (before any mobile hamburger button if present)
       if(nav.nextSibling){
         hdrWrap.insertBefore(rightCta, nav.nextSibling);
       } else {
         hdrWrap.appendChild(rightCta);
       }
-      // Keep original CTA visible only inside mobile drawer
       ctaBtn.classList.add('mob-only-cta');
       var mobCtaStyle = document.createElement('style');
       mobCtaStyle.textContent = '@media (min-width: 961px) { header.hdr nav.nav .mob-only-cta { display: none !important; } }';
@@ -514,7 +558,6 @@ function injectDropdownStyles(){
       var isLocationDd = topText.toLowerCase().indexOf('location') !== -1;
       var links = ddm.querySelectorAll('a');
 
-      // Enable horizontal multi-column layout for any dropdown with 6+ links
       if(links.length >= 6){
         ddEl.classList.add('mega-dd');
         if(links.length >= 13){
@@ -543,7 +586,6 @@ function injectDropdownStyles(){
         }
       });
 
-      // Desktop hover grace timer so moving diagonally into the panel never closes it
       var closeTimer = null;
       ddEl.addEventListener('mouseenter', function(){
         if(window.innerWidth <= 960) return;
@@ -562,7 +604,6 @@ function injectDropdownStyles(){
         }, 220);
       });
 
-      // Mobile sidebar accordion toggle: first tap opens sub-pages, second tap navigates
       topAnchor.addEventListener('click', function(ev){
         if(window.innerWidth <= 960){
           if(!ddEl.classList.contains('mob-open')){
@@ -619,6 +660,10 @@ function injectDropdownStyles(){
             '&#128222; <a href="tel:+919451300365">+91 9451300365</a><br>' +
             '&#128222; <a href="tel:+919455536550">+91 9455536550</a></p>' +
             '<div class="ftr-stickers">' + stickersHtml + '</div>' +
+            '<a class="ftr-left-logo" href="/" aria-label="Indian Digitals home">' +
+              getLogoSvg(30) +
+              getBrandWordmarkHtml('#F55F08') +
+            '</a>' +
           '</div>' +
           '<div class="ftr-col-div">' +
             '<span class="ftr-pill">Services</span>' +
@@ -658,13 +703,8 @@ function injectDropdownStyles(){
             '<p style="font-size:13px;color:#83929a;">10+ years guiding B2B, SaaS, and local market leaders across Google Search and AI answer engines.</p>' +
           '</div>' +
         '</div>' +
-        '<div class="ftr-bottom">' +
-          '<a class="ftr-brand-lg" href="/" aria-label="Indian Digitals home">' +
-            getLogoSvg(34) +
-            getBrandWordmarkHtml('#F55F08') +
-          '</a>' +
-          '<p class="copy">&copy; Indian Digitals 2026. All rights reserved.</p>' +
-        '</div>' +
+        '<p class="ftr-copy-center">&copy; Indian Digitals 2026. All rights reserved.</p>' +
+        '<span class="ftr-giant-wordmark" aria-hidden="true">Indian<b>Digitals</b></span>' +
       '</div>';
   }
 })();
