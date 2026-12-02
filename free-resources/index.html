@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Resources | Playbooks for Product-Led &amp; BOFU Content | Indian Digitals</title>
+  <meta name="description" content="Free playbooks from Indian Digitals covering product-led content strategy and bottom-of-funnel (BOFU) content creation for B2B SaaS and growing brands.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://indiandigitals.com/free-resources/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Resources | Indian Digitals">
+  <meta property="og:description" content="Practical playbooks on product-led content and BOFU content creation built for search, AI discovery, and high-intent conversions.">
+  <meta property="og:url" content="https://indiandigitals.com/free-resources/">
+  <meta property="og:site_name" content="Indian Digitals">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indiandigitals.com/"},
+      {"@type": "ListItem", "position": 2, "name": "Free Resources", "item": "https://indiandigitals.com/free-resources/"}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Free Resources — Indian Digitals",
+    "url": "https://indiandigitals.com/free-resources/",
+    "description": "Free playbooks on product-led content and BOFU content creation from Indian Digitals.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Indian Digitals",
+      "url": "https://indiandigitals.com"
+    }
+  }
+  </script>
+  <style>
+    /* ==========================================================================
+       ARCHITECTURAL PLAYBOOK LIBRARY — FREE RESOURCES
+       ========================================================================== */
+    .bg-grid-light {
+      background-color: #fbfbfa;
+      background-image:
+        linear-gradient(to right, rgba(19, 27, 30, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(19, 27, 30, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    .btn-engine {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--dark);
+      color: #ffffff !important;
+      padding: 7px 7px 7px 20px;
+      border-radius: 12px;
+      font: 600 14.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 24px rgba(17, 24, 28, 0.14);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .btn-engine:hover {
+      background: #1a242a;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(17, 24, 28, 0.2);
+    }
+    .btn-engine-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--o);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .btn-engine:hover .btn-engine-arrow {
+      background: var(--oh);
+      transform: translateX(2px);
+    }
+    .btn-engine.light {
+      background: #ffffff;
+      color: var(--dark) !important;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .btn-engine.light:hover {
+      background: #f8f9fa;
+    }
+
+    /* Hero */
+    .res-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 24%, rgba(245, 95, 8, 0.11), transparent 46%),
+        radial-gradient(circle at 14% 84%, rgba(245, 95, 8, 0.05), transparent 42%),
+        linear-gradient(180deg, #faf9f7 0%, #ffffff 100%);
+      padding: 28px 0 64px;
+      border-bottom: 1px solid var(--b);
+    }
+    .res-crumbs {
+      font-size: 13px;
+      color: var(--m);
+      margin-bottom: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .res-crumbs a { color: var(--m); }
+    .res-crumbs a:hover { color: var(--o); }
+    .res-hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    @media (max-width: 960px) {
+      .res-hero-grid { grid-template-columns: 1fr; gap: 34px; }
+    }
+    .res-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid rgba(245, 95, 8, 0.25);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font: 700 11.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dark);
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .res-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--o);
+    }
+    .res-hero h1 {
+      font-size: clamp(2.1rem, 4.3vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: var(--dark);
+      margin-bottom: 18px;
+    }
+    .res-hero .lead {
+      font-size: 1.06rem;
+      line-height: 1.65;
+      color: var(--m);
+      max-width: 570px;
+      margin-bottom: 26px;
+    }
+
+    /* Hero Quick Playbook Box */
+    .res-quick-box {
+      background: #ffffff;
+      border: 1px solid var(--b);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 16px 40px rgba(17, 24, 28, 0.06);
+    }
+    .rqb-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--b);
+    }
+    .rqb-title {
+      font: 700 11.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--m);
+    }
+    .rqb-badge {
+      background: #fff3eb;
+      color: var(--o);
+      font: 700 11px 'Plus Jakarta Sans', system-ui, sans-serif;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .rqb-list {
+      display: grid;
+      gap: 12px;
+    }
+    .rqb-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #fbfbfa;
+      border: 1px solid var(--b);
+      color: var(--dark);
+      transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    }
+    .rqb-link:hover {
+      border-color: var(--o);
+      background: #fff8f3;
+      transform: translateX(3px);
+    }
+    .rqb-link strong {
+      display: block;
+      font: 700 14.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--dark);
+      margin-bottom: 2px;
+    }
+    .rqb-link span {
+      display: block;
+      font-size: 12.8px;
+      color: var(--m);
+    }
+    .rqb-arrow {
+      font-weight: 800;
+      color: var(--o);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Playbooks Grid */
+    .pb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 820px) {
+      .pb-grid { grid-template-columns: 1fr; }
+    }
+    .pb-card {
+      background: #ffffff;
+      border: 1px solid var(--b);
+      border-radius: 20px;
+      padding: 30px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 28px rgba(17, 24, 28, 0.04);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pb-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--o);
+      box-shadow: 0 16px 36px rgba(17, 24, 28, 0.08);
+    }
+    .pb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .pb-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      font: 800 13.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+    }
+    .tint-orange { background: #fff3eb; color: #F55F08; }
+    .tint-blue { background: #eef4ff; color: #2563eb; }
+    .pb-tag {
+      font: 700 11px 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--m);
+      background: #f4f6f8;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .pb-card h3 {
+      font-size: 1.32rem;
+      line-height: 1.25;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+    .pb-card p {
+      font-size: 14.5px;
+      color: var(--m);
+      line-height: 1.62;
+      margin: 0 0 18px;
+    }
+    .pb-points {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin: 0 0 22px;
+      padding: 0;
+    }
+    .pb-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13.8px;
+      color: var(--dark);
+      line-height: 1.48;
+    }
+    .pb-check {
+      color: var(--o);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .pb-foot {
+      padding-top: 16px;
+      border-top: 1px dashed var(--b);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pb-rel {
+      font-size: 12.8px;
+      color: var(--m);
+    }
+    .pb-rel a {
+      color: var(--dark);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: rgba(245, 95, 8, 0.4);
+      text-underline-offset: 3px;
+    }
+    .pb-rel a:hover { color: var(--o); }
+
+    /* Dark CTA Banner */
+    .dark-cta-banner {
+      background-color: #11181c;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+      border-radius: 22px;
+      padding: 40px 42px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 42px rgba(17, 24, 28, 0.14);
+    }
+    @media (max-width: 640px) {
+      .dark-cta-banner { padding: 28px 22px; }
+    }
+    .dark-cta-banner h3 {
+      color: #ffffff;
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      margin-bottom: 6px;
+    }
+    .dark-cta-banner p {
+      color: #b4c0c6;
+      margin: 0;
+      font-size: 15px;
+    }
+
+    /* FAQ Split */
+    .faq-split {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 48px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .faq-split { grid-template-columns: 1fr; gap: 28px; }
+    }
+    .faq-split .faq {
+      border: 1px solid var(--b);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+    .faq-split .faq summary {
+      padding: 18px 22px;
+      font: 700 15.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--dark);
+    }
+    .faq-split .faq p {
+      padding: 0 22px 18px;
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label="Indian Digitals home">
+        <span>IndianDigitals</span>
+      </a>
+      <nav class="nav">
+        <div class="dd">
+          <a href="/services/">Services &#9662;</a>
+          <div class="ddm">
+            <a href="/services/website-development/">Website Development</a>
+            <a href="/services/seo-services/">Search Engine Optimization (SEO)</a>
+            <a href="/services/local-seo-google-business-profile/">Local SEO &amp; Google Business Profile</a>
+            <a href="/services/ai-search-optimization/">AI Search Optimization (GEO, AEO, LLMO)</a>
+            <a href="/services/paid-media-management/">Paid Media Management</a>
+            <a href="/services/social-media-marketing/">Social Media Marketing</a>
+            <a href="/services/linkedin-strategy-ghostwriting/">LinkedIn Strategy &amp; Executive Ghostwriting</a>
+            <a href="/services/content-strategy/">Content Strategy &amp; Editorial Planning</a>
+            <a href="/services/content-writing-blog-production/">Content Writing &amp; Blog Production</a>
+            <a href="/services/b2b-business-writing/">B2B Business Writing &amp; Sales Enablement</a>
+            <a href="/services/email-marketing/">Email Marketing &amp; Lifecycle Automation</a>
+            <a href="/services/graphic-design/">Graphic Design &amp; Creative Production</a>
+            <a href="/services/complete-digital-marketing/">Complete Digital Marketing Management</a>
+          </div>
+        </div>
+        <div class="dd">
+          <a href="/industries/">Industries &#9662;</a>
+          <div class="ddm">
+            <a href="/industries/b2b-professional-services/">B2B &amp; Professional Services</a>
+            <a href="/industries/saas-technology/">SaaS &amp; Technology</a>
+            <a href="/industries/manufacturing/">Manufacturing &amp; Heavy Industry</a>
+            <a href="/industries/healthcare-diagnostics/">Healthcare &amp; Diagnostics</a>
+            <a href="/industries/real-estate/">Real Estate &amp; Developments</a>
+            <a href="/industries/financial-services/">Financial Services</a>
+            <a href="/industries/ecommerce-retail/">E-commerce &amp; Retail Brands</a>
+            <a href="/industries/education-edtech/">Education &amp; EdTech</a>
+            <a href="/industries/logistics-supply-chain/">Logistics &amp; Supply Chain</a>
+            <a href="/industries/consulting-advisory/">Consulting &amp; Advisory</a>
+            <a href="/industries/local-multi-unit-businesses/">Local Multi-Unit Businesses</a>
+            <a href="/industries/startups-scaleups/">Funded Startups &amp; Scaleups</a>
+          </div>
+        </div>
+        <div class="dd">
+          <a href="/locations/">Locations &#9662;</a>
+          <div class="ddm">
+            <a href="/digital-marketing-agency-in-noida/">Noida</a>
+            <a href="/digital-marketing-agency-in-varanasi/">Varanasi</a>
+            <a href="/digital-marketing-agency-in-ahmedabad/">Ahmedabad</a>
+            <a href="/digital-marketing-agency-in-prayagraj/">Prayagraj</a>
+            <a href="/locations/"><b>All locations &rarr;</b></a>
+          </div>
+        </div>
+        <a href="/blog">Blogs</a>
+        <a class="btn" href="/contact/">Let's Talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="res-hero">
+      <div class="wrap">
+        <nav class="res-crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span>&rsaquo;</span>
+          <span>Free Resources</span>
+        </nav>
+
+        <div class="res-hero-grid">
+          <div>
+            <div class="res-pill">
+              <span class="res-pill-dot"></span>
+              <span>Free Playbooks &bull; Practical Guides</span>
+            </div>
+            <h1>Free <em>resources</em> &amp; playbooks</h1>
+            <p class="lead">Actionable playbooks built from real campaign and content workflows—covering product-led content strategy and bottom-of-funnel (BOFU) content creation.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+              <a class="btn-engine" href="#playbooks">
+                <span>View free playbooks</span>
+                <span class="btn-engine-arrow">&rarr;</span>
+              </a>
+              <a class="btn ghost" href="/free-tools/" style="margin:0;padding:12px 22px;">Try free tools</a>
+            </div>
+          </div>
+
+          <div class="res-quick-box">
+            <div class="rqb-head">
+              <span class="rqb-title">Available Playbooks</span>
+              <span class="rqb-badge">2 Guides</span>
+            </div>
+            <div class="rqb-list">
+              <a class="rqb-link" href="/free-resources/free-product-led-content-playbook/">
+                <div>
+                  <strong>Free Product-Led Content Playbook</strong>
+                  <span>Connecting product workflows, use cases, and buyer value</span>
+                </div>
+                <span class="rqb-arrow">&rarr;</span>
+              </a>
+              <a class="rqb-link" href="/free-resources/bofu-content-creation-free-playbook/">
+                <div>
+                  <strong>BOFU Content Creation Free Playbook</strong>
+                  <span>Turning high-intent comparisons, alternatives, and evaluation pages into pipeline</span>
+                </div>
+                <span class="rqb-arrow">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PLAYBOOKS GRID -->
+    <section class="sec bg-grid-light" id="playbooks">
+      <div class="wrap">
+        <div style="max-width:720px;margin-bottom:28px;">
+          <p class="kick">Playbook library</p>
+          <h2>Start with our two core playbooks</h2>
+          <p class="sub">Both guides are designed for founders, marketers, and content teams building content that educates buyers and supports conversion.</p>
+        </div>
+
+        <div class="pb-grid">
+          <!-- Playbook 1 -->
+          <article class="pb-card">
+            <div>
+              <div class="pb-top">
+                <span class="pb-num tint-orange">01</span>
+                <span class="pb-tag">Product-Led Growth</span>
+              </div>
+              <h3>Free Product-Led Content Playbook</h3>
+              <p>Learn how to ground content in your actual product workflows so prospects see how your solution solves real problems before they ever book a demo or sign up.</p>
+              <ul class="pb-points">
+                <li><span class="pb-check">&#10003;</span><span>Connect buyer jobs-to-be-done directly to product capabilities</span></li>
+                <li><span class="pb-check">&#10003;</span><span>Structure use-case, feature, and walkthrough content around activation</span></li>
+                <li><span class="pb-check">&#10003;</span><span>Align editorial output with modern search and AI discovery</span></li>
+              </ul>
+            </div>
+            <div class="pb-foot">
+              <a class="btn-engine" href="/free-resources/free-product-led-content-playbook/">
+                <span>Open playbook</span>
+                <span class="btn-engine-arrow">&rarr;</span>
+              </a>
+              <span class="pb-rel">Related: <a href="/services/content-production-for-b2b-saas/">B2B SaaS Content Production</a></span>
+            </div>
+          </article>
+
+          <!-- Playbook 2 -->
+          <article class="pb-card">
+            <div>
+              <div class="pb-top">
+                <span class="pb-num tint-blue">02</span>
+                <span class="pb-tag">High-Intent Conversion</span>
+              </div>
+              <h3>BOFU Content Creation Free Playbook</h3>
+              <p>A practical guide to creating bottom-of-funnel assets—such as comparisons, alternatives, and decision-stage pages—that help buyers evaluate and choose your brand.</p>
+              <ul class="pb-points">
+                <li><span class="pb-check">&#10003;</span><span>Map high-intent evaluation queries and buyer objections</span></li>
+                <li><span class="pb-check">&#10003;</span><span>Build clear comparison and alternative frameworks without fluff</span></li>
+                <li><span class="pb-check">&#10003;</span><span>Pair search intent with AI answer-engine clarity</span></li>
+              </ul>
+            </div>
+            <div class="pb-foot">
+              <a class="btn-engine" href="/free-resources/bofu-content-creation-free-playbook/">
+                <span>Open playbook</span>
+                <span class="btn-engine-arrow">&rarr;</span>
+              </a>
+              <span class="pb-rel">Related: <a href="/services/b2b-saas-content-writing-agency/">SaaS Content Writing</a></span>
+            </div>
+          </article>
+        </div>
+
+        <div class="dark-cta-banner" style="margin-top:44px;">
+          <div>
+            <h3>Want help implementing these playbooks?</h3>
+            <p>See how we write in <a href="/about/how-we-write/" style="color:#ff8c47;text-decoration:underline;">How We Write</a> or reach out to our team to build your content roadmap.</p>
+          </div>
+          <a class="btn-engine light" href="/contact/">
+            <span>Talk to us</span>
+            <span class="btn-engine-arrow">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FAQ -->
+    <section class="sec" style="border-top:1px solid var(--b);">
+      <div class="wrap faq-split">
+        <div>
+          <p class="kick">Resource guide FAQ</p>
+          <h2>Common questions</h2>
+          <p class="sub">How these playbooks fit into your content workflow and where to find related tools and services.</p>
+        </div>
+
+        <div>
+          <details class="faq">
+            <summary>Are the playbooks free to read and use?</summary>
+            <p>Yes. Both the <a href="/free-resources/free-product-led-content-playbook/">Free Product-Led Content Playbook</a> and the <a href="/free-resources/bofu-content-creation-free-playbook/">BOFU Content Creation Free Playbook</a> are available directly on the site.</p>
+          </details>
+
+          <details class="faq">
+            <summary>How do product-led content and BOFU content work together?</summary>
+            <p>Product-led content shows how your product fits real workflows and delivers value, while BOFU content supports late-stage evaluation when buyers compare options before purchasing.</p>
+          </details>
+
+          <details class="faq">
+            <summary>Where can I find browser-based utilities and SEO/AI checks?</summary>
+            <p>Check out our <a href="/free-tools/">Free Tools</a> hub for utilities like our Website SEO Checker, llms.txt &amp; AI Crawler Generator, and Google Review QR Code Generator, or browse our <a href="/blog">Blogs</a> for ongoing articles.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr"></footer>
+
+  <div class="wapop" id="wapop" hidden></div>
+  <script src="/site.js" defer></script>
+</body>
+</html>
