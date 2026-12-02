@@ -121,64 +121,141 @@ function getContextualIcon(text, href, isLocation){
 }
 
 // ============================================================
-// INJECT HORIZONTAL MEGA-DROPDOWN STYLES
+// INJECT DESKTOP MEGA-DROPDOWN + MOBILE ACCORDION STYLES
 // ============================================================
 function injectDropdownStyles(){
   if(document.getElementById('id-mega-dd-styles')) return;
   var style = document.createElement('style');
   style.id = 'id-mega-dd-styles';
   style.textContent =
+    /* Shared icon badge styling */
+    'header.hdr nav.nav .ddm a {' +
+      'display: flex !important;' +
+      'align-items: center !important;' +
+      'gap: 11px !important;' +
+      'padding: 9px 11px !important;' +
+      'border-radius: 10px !important;' +
+      'line-height: 1.32 !important;' +
+      'font-size: 13.5px !important;' +
+      'white-space: normal !important;' +
+      'transition: background 0.16s ease, color 0.16s ease !important;' +
+    '}' +
+    'header.hdr nav.nav .ddm a .dd-ico {' +
+      'width: 34px !important;' +
+      'height: 34px !important;' +
+      'min-width: 34px !important;' +
+      'border-radius: 9px !important;' +
+      'display: inline-flex !important;' +
+      'align-items: center !important;' +
+      'justify-content: center !important;' +
+      'flex-shrink: 0 !important;' +
+    '}' +
+
+    /* Desktop Mega-Menu & Hover Bridge */
     '@media (min-width: 961px) {' +
       'header.hdr, header.hdr .wrap, header.hdr nav.nav { overflow: visible !important; }' +
+      'header.hdr nav.nav .dd { position: relative !important; }' +
+      'header.hdr nav.nav .dd::after {' +
+        'content: "" !important;' +
+        'position: absolute !important;' +
+        'left: -16px !important;' +
+        'right: -16px !important;' +
+        'top: 100% !important;' +
+        'height: 28px !important;' +
+        'background: transparent !important;' +
+        'display: none !important;' +
+        'z-index: 9998 !important;' +
+      '}' +
+      'header.hdr nav.nav .dd:hover::after,' +
+      'header.hdr nav.nav .dd.dd-open::after {' +
+        'display: block !important;' +
+      '}' +
+      'header.hdr nav.nav .dd:not(.mega-dd) > .ddm {' +
+        'margin-top: 6px !important;' +
+        'z-index: 9999 !important;' +
+      '}' +
+      'header.hdr nav.nav .dd:not(.mega-dd):hover > .ddm,' +
+      'header.hdr nav.nav .dd:not(.mega-dd).dd-open > .ddm {' +
+        'display: block !important;' +
+      '}' +
       'header.hdr nav.nav .dd.mega-dd { position: static !important; }' +
       'header.hdr nav.nav .dd.mega-dd > .ddm {' +
         'position: fixed !important;' +
-        'top: 74px !important;' +
+        'top: var(--id-hdr-bottom, 68px) !important;' +
         'left: 50% !important;' +
         'right: auto !important;' +
         'transform: translateX(-50%) !important;' +
         'width: min(1060px, calc(100vw - 32px)) !important;' +
         'max-width: min(1060px, calc(100vw - 32px)) !important;' +
-        'max-height: calc(100vh - 96px) !important;' +
+        'max-height: calc(100vh - 88px) !important;' +
         'overflow-y: auto !important;' +
         'grid-template-columns: repeat(3, minmax(0, 1fr)) !important;' +
         'gap: 8px 14px !important;' +
         'padding: 20px 22px !important;' +
+        'margin-top: 0 !important;' +
         'border-radius: 16px !important;' +
         'box-shadow: 0 20px 48px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.05) !important;' +
         'background: #ffffff !important;' +
         'z-index: 9999 !important;' +
       '}' +
+      /* Invisible top bridge inside fixed panel so moving diagonally never drops hover */
+      'header.hdr nav.nav .dd.mega-dd > .ddm::before {' +
+        'content: "" !important;' +
+        'position: fixed !important;' +
+        'top: calc(var(--id-hdr-bottom, 68px) - 24px) !important;' +
+        'left: 0 !important;' +
+        'right: 0 !important;' +
+        'height: 28px !important;' +
+        'background: transparent !important;' +
+      '}' +
       'header.hdr nav.nav .dd.mega-dd:hover > .ddm,' +
+      'header.hdr nav.nav .dd.mega-dd.dd-open > .ddm,' +
       'header.hdr nav.nav .dd.mega-dd:focus-within > .ddm {' +
         'display: grid !important;' +
       '}' +
       'header.hdr nav.nav .dd.mega-dd.cols-4 > .ddm {' +
         'grid-template-columns: repeat(4, minmax(0, 1fr)) !important;' +
       '}' +
-      'header.hdr nav.nav .ddm a {' +
-        'display: flex !important;' +
-        'align-items: center !important;' +
-        'gap: 11px !important;' +
-        'padding: 9px 11px !important;' +
-        'border-radius: 10px !important;' +
-        'line-height: 1.32 !important;' +
-        'font-size: 13.5px !important;' +
-        'white-space: normal !important;' +
-        'transition: background 0.16s ease, color 0.16s ease !important;' +
-      '}' +
       'header.hdr nav.nav .ddm a:hover {' +
         'background: #f8fafc !important;' +
       '}' +
-      'header.hdr nav.nav .ddm a .dd-ico {' +
-        'width: 34px !important;' +
-        'height: 34px !important;' +
-        'min-width: 34px !important;' +
-        'border-radius: 9px !important;' +
-        'display: inline-flex !important;' +
+    '}' +
+
+    /* Mobile Sidebar Accordion */
+    '@media (max-width: 960px) {' +
+      'header.hdr nav.nav .dd {' +
+        'width: 100% !important;' +
+        'display: block !important;' +
+      '}' +
+      'header.hdr nav.nav .dd > a {' +
+        'display: flex !important;' +
         'align-items: center !important;' +
-        'justify-content: center !important;' +
-        'flex-shrink: 0 !important;' +
+        'justify-content: space-between !important;' +
+        'width: 100% !important;' +
+        'cursor: pointer !important;' +
+      '}' +
+      'header.hdr nav.nav .dd > .ddm {' +
+        'position: static !important;' +
+        'transform: none !important;' +
+        'width: 100% !important;' +
+        'max-width: 100% !important;' +
+        'max-height: none !important;' +
+        'box-shadow: none !important;' +
+        'border: none !important;' +
+        'background: #f8fafc !important;' +
+        'border-radius: 10px !important;' +
+        'padding: 6px 8px !important;' +
+        'margin: 4px 0 8px 0 !important;' +
+        'display: none !important;' +
+      '}' +
+      'header.hdr nav.nav .dd.mob-open > .ddm {' +
+        'display: flex !important;' +
+        'flex-direction: column !important;' +
+        'gap: 2px !important;' +
+      '}' +
+      'header.hdr nav.nav .dd > .ddm a {' +
+        'padding: 8px 10px !important;' +
+        'font-size: 13.5px !important;' +
       '}' +
     '}';
   document.head.appendChild(style);
@@ -189,6 +266,17 @@ function injectDropdownStyles(){
 // ============================================================
 (function(){
   injectDropdownStyles();
+
+  var hdr = document.querySelector('header.hdr');
+  function syncHeaderBottom(){
+    if(!hdr) return;
+    var rect = hdr.getBoundingClientRect();
+    var bottomPx = Math.max(54, Math.round(rect.bottom));
+    document.documentElement.style.setProperty('--id-hdr-bottom', bottomPx + 'px');
+  }
+  syncHeaderBottom();
+  window.addEventListener('resize', syncHeaderBottom);
+  window.addEventListener('scroll', syncHeaderBottom, { passive: true });
 
   var hdrLogo = document.querySelector('header.hdr .logo');
   if(hdrLogo){
@@ -323,7 +411,7 @@ function injectDropdownStyles(){
       }
     }
 
-    // 8. Convert tall dropdowns (Services, Industries, Locations, Free Tools) into horizontal mega-menus & add line-art icons
+    // 8. Convert tall dropdowns into horizontal mega-menus, add icons, & wire hover/mobile behavior
     var tints = [
       { bg: '#e8f1fb', fg: '#3b82f6' },
       { bg: '#f6ebe7', fg: '#b45349' },
@@ -332,10 +420,14 @@ function injectDropdownStyles(){
       { bg: '#fff3eb', fg: '#F55F08' }
     ];
 
-    nav.querySelectorAll('.dd').forEach(function(ddEl){
+    var allDropdowns = [].slice.call(nav.querySelectorAll('.dd'));
+
+    allDropdowns.forEach(function(ddEl){
       var ddm = ddEl.querySelector('.ddm');
-      if(!ddm) return;
-      var topText = (ddEl.querySelector(':scope > a') || {}).textContent || '';
+      var topAnchor = ddEl.querySelector(':scope > a');
+      if(!ddm || !topAnchor) return;
+
+      var topText = topAnchor.textContent || '';
       var isLocationDd = topText.toLowerCase().indexOf('location') !== -1;
       var links = ddm.querySelectorAll('a');
 
@@ -365,6 +457,39 @@ function injectDropdownStyles(){
           ico.style.color = t.fg;
           ico.innerHTML = svgMarkup;
           link.insertBefore(ico, link.firstChild);
+        }
+      });
+
+      // Desktop hover grace timer so moving diagonally into the panel never closes it
+      var closeTimer = null;
+      ddEl.addEventListener('mouseenter', function(){
+        if(window.innerWidth <= 960) return;
+        syncHeaderBottom();
+        if(closeTimer){ clearTimeout(closeTimer); closeTimer = null; }
+        allDropdowns.forEach(function(other){
+          if(other !== ddEl) other.classList.remove('dd-open');
+        });
+        ddEl.classList.add('dd-open');
+      });
+
+      ddEl.addEventListener('mouseleave', function(){
+        if(window.innerWidth <= 960) return;
+        closeTimer = setTimeout(function(){
+          ddEl.classList.remove('dd-open');
+        }, 220);
+      });
+
+      // Mobile sidebar accordion toggle: first tap opens sub-pages, second tap navigates
+      topAnchor.addEventListener('click', function(ev){
+        if(window.innerWidth <= 960){
+          if(!ddEl.classList.contains('mob-open')){
+            ev.preventDefault();
+            ev.stopPropagation();
+            allDropdowns.forEach(function(other){
+              if(other !== ddEl) other.classList.remove('mob-open');
+            });
+            ddEl.classList.add('mob-open');
+          }
         }
       });
     });
