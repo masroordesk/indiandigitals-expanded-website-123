@@ -295,7 +295,7 @@ function injectDropdownStyles(){
         'display: flex !important;' +
         'align-items: center !important;' +
         'justify-content: space-between !important;' +
-        'gap: 16px !important;' +
+        'gap: 12px !important;' +
       '}' +
       'header.hdr .logo {' +
         'flex-shrink: 0 !important;' +
@@ -304,8 +304,8 @@ function injectDropdownStyles(){
         'display: inline-flex !important;' +
         'align-items: center !important;' +
         'justify-content: center !important;' +
-        'gap: 4px !important;' +
-        'padding: 6px 14px !important;' +
+        'gap: 2px !important;' +
+        'padding: 5px 10px !important;' +
         'border-radius: 999px !important;' +
         'background: #ffffff !important;' +
         'border: 1px solid #e2e8f0 !important;' +
@@ -314,12 +314,12 @@ function injectDropdownStyles(){
       '}' +
       'header.hdr nav.nav > a,' +
       'header.hdr nav.nav > .dd > a {' +
-        'padding: 9px 14px !important;' +
+        'padding: 7px 10px !important;' +
         'border-radius: 999px !important;' +
-        'font-size: 15px !important;' +
+        'font-size: 12px !important;' +
         'font-weight: 700 !important;' +
         'text-transform: uppercase !important;' +
-        'letter-spacing: 0.04em !important;' +
+        'letter-spacing: 0.05em !important;' +
         'white-space: nowrap !important;' +
         'border: none !important;' +
         'transition: background 0.16s ease, color 0.16s ease !important;' +
@@ -334,14 +334,14 @@ function injectDropdownStyles(){
         'display: inline-flex !important;' +
         'align-items: center !important;' +
         'justify-content: center !important;' +
-        'padding: 12px 24px !important;' +
+        'padding: 10px 20px !important;' +
         'border-radius: 999px !important;' +
         'background: #F55F08 !important;' +
         'color: #ffffff !important;' +
-        'font-size: 15px !important;' +
+        'font-size: 12px !important;' +
         'font-weight: 700 !important;' +
         'text-transform: uppercase !important;' +
-        'letter-spacing: 0.04em !important;' +
+        'letter-spacing: 0.05em !important;' +
         'white-space: nowrap !important;' +
         'text-decoration: none !important;' +
         'border: 1px solid #F55F08 !important;' +
@@ -430,10 +430,10 @@ function injectDropdownStyles(){
         'align-items: center !important;' +
         'justify-content: space-between !important;' +
         'width: 100% !important;' +
-        'font-size: 15px !important;' +
+        'font-size: 13px !important;' +
         'font-weight: 700 !important;' +
         'text-transform: uppercase !important;' +
-        'letter-spacing: 0.04em !important;' +
+        'letter-spacing: 0.05em !important;' +
         'cursor: pointer !important;' +
       '}' +
       'header.hdr nav.nav .dd > .ddm {' +
