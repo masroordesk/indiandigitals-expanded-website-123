@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Digital Marketing &amp; B2B SaaS Content Services | SEO, AI Search &amp; Growth | Indian Digitals</title>
-  <meta name="description" content="Explore 18 focused digital marketing and B2B SaaS content services: SEO, AI search optimization (GEO, AEO, LLMO), B2B SaaS content production, landing page copy, case studies, paid media, and web development.">
+  <title>Digital Marketing Services | SEO, AI Search, Paid Media &amp; Content | Indian Digitals</title>
+  <meta name="description" content="Explore 18 focused digital marketing services: SEO, local SEO, AI search optimization (GEO, AEO, LLMO), paid media, social media, LinkedIn, B2B SaaS content, email, design, and website development.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://indiandigitals.com/services/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Digital Marketing &amp; B2B SaaS Content Services | Indian Digitals">
-  <meta property="og:description" content="Eighteen specialized services across SEO, AI answer engines, B2B SaaS content writing, paid media, LinkedIn ghostwriting, and web development.">
+  <meta property="og:title" content="Digital Marketing Services | Indian Digitals">
+  <meta property="og:description" content="Eighteen specialized digital marketing services across SEO, AI answer engines, paid media, social, content, and web development for growing businesses.">
   <meta property="og:url" content="https://indiandigitals.com/services/">
   <meta property="og:site_name" content="Indian Digitals">
   <meta name="twitter:card" content="summary_large_image">
@@ -101,7 +101,7 @@
       color: #ffffff;
     }
 
-    /* Clean Architectural Button (No Text Arrows) */
+    /* Clean Architectural Buttons (Homepage Style) */
     .btn-arch {
       display: inline-flex;
       align-items: center;
@@ -112,18 +112,21 @@
       border-radius: 12px;
       font: 700 14.5px 'Plus Jakarta Sans', system-ui, sans-serif;
       text-decoration: none;
-      border: 1px solid rgba(17, 24, 28, 0.1);
-      box-shadow: 0 10px 26px rgba(17, 24, 28, 0.14);
+      border: 1px solid rgba(17, 24, 28, 0.12);
+      box-shadow: 0 10px 26px rgba(17, 24, 28, 0.12);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
     .btn-arch:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 32px rgba(17, 24, 28, 0.22);
+      box-shadow: 0 14px 32px rgba(17, 24, 28, 0.18);
     }
     .btn-arch.dark {
       background: var(--dark);
       color: #ffffff !important;
       border-color: rgba(255, 255, 255, 0.12);
+    }
+    .btn-arch.dark:hover {
+      background: #1b252b;
     }
     .btn-arch-ico {
       width: 34px;
@@ -141,176 +144,201 @@
       transform: translateX(2px);
     }
 
-    /* 1. DARK ARCHITECTURAL HERO */
-    .srv-hero-dark {
+    .btn-arch-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--dark) !important;
+      border: 1px solid var(--b);
+      font: 600 14.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+      text-decoration: none;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+    .btn-arch-secondary:hover {
+      border-color: var(--o);
+      background: #fffaf6;
+      transform: translateY(-2px);
+    }
+
+    /* 1. WARM LIGHT HOMEPAGE-STYLE HERO */
+    .srv-hero-light {
       position: relative;
       overflow: hidden;
-      padding: 56px 0 76px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .srv-hero-dark::before {
-      content: "";
-      position: absolute;
-      inset: 0;
       background:
-        radial-gradient(circle at 78% 30%, rgba(245, 95, 8, 0.16), transparent 48%),
-        radial-gradient(circle at 18% 80%, rgba(245, 95, 8, 0.07), transparent 45%);
-      pointer-events: none;
+        radial-gradient(circle at 84% 22%, rgba(245, 95, 8, 0.10), transparent 46%),
+        radial-gradient(circle at 12% 84%, rgba(245, 95, 8, 0.05), transparent 44%),
+        linear-gradient(180deg, #faf8f5 0%, #ffffff 100%);
+      padding: 36px 0 74px;
+      border-bottom: 1px solid var(--b);
     }
+    .srv-crumbs {
+      font-size: 13px;
+      color: var(--m);
+      margin-bottom: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .srv-crumbs a { color: var(--m); }
+    .srv-crumbs a:hover { color: var(--o); }
     .srv-hero-grid {
-      position: relative;
-      z-index: 1;
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 52px;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 48px;
       align-items: center;
     }
     @media (max-width: 960px) {
-      .srv-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .srv-hero-grid { grid-template-columns: 1fr; gap: 38px; }
     }
     .hero-tag-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 6px 14px;
-      border-radius: 8px;
-      background: rgba(245, 95, 8, 0.12);
-      border: 1px solid rgba(245, 95, 8, 0.35);
-      color: #ff8c47;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(245, 95, 8, 0.28);
+      color: var(--dark);
       font: 700 11.5px 'Plus Jakarta Sans', system-ui, sans-serif;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(17, 24, 28, 0.03);
     }
-    .srv-hero-dark h1 {
-      color: #ffffff;
-      font-size: clamp(2.3rem, 4.6vw, 3.65rem);
+    .hero-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--o);
+    }
+    .srv-hero-light h1 {
+      color: var(--dark);
+      font-size: clamp(2.4rem, 4.8vw, 3.85rem);
       font-weight: 800;
-      line-height: 1.06;
+      line-height: 1.05;
       letter-spacing: -0.035em;
       margin-bottom: 20px;
     }
-    .srv-hero-dark p.lead {
-      color: #b8c4ca;
+    .srv-hero-light p.lead {
+      color: var(--m);
       font-size: 1.08rem;
       line-height: 1.65;
-      max-width: 520px;
+      max-width: 530px;
       margin-bottom: 30px;
     }
-
-    /* Hero Connected Architecture Diagram */
-    .arch-diagram-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 22px;
-      padding: 28px 24px;
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.32);
-    }
-    .diag-channels {
+    .hero-actions {
       display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 22px;
       flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
     }
-    .diag-ch-badge {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
+
+    /* Right Hero: Clean Light Growth Matrix Card */
+    .hero-matrix-card {
       background: #ffffff;
-      color: var(--dark);
-      display: grid;
-      place-items: center;
-      font: 800 11px 'Plus Jakarta Sans', system-ui, sans-serif;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-      position: relative;
+      border: 1px solid var(--b);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 20px 48px rgba(17, 24, 28, 0.07);
     }
-    .diag-ch-badge span {
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
+    .hmc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--b);
     }
-    .diag-connector-lines {
-      height: 22px;
-      border-left: 1px dashed rgba(245, 95, 8, 0.55);
-      border-right: 1px dashed rgba(245, 95, 8, 0.55);
-      border-top: 1px dashed rgba(245, 95, 8, 0.55);
-      border-radius: 12px 12px 0 0;
-      width: 68%;
-      margin: 0 auto 14px;
+    .hmc-title {
+      font: 700 11.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--m);
     }
-    .diag-mid-row {
+    .hmc-badge {
+      background: #fff3eb;
+      color: var(--o);
+      font: 700 11px 'Plus Jakarta Sans', system-ui, sans-serif;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .hmc-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
-    @media (max-width: 480px) {
-      .diag-mid-row { grid-template-columns: 1fr; }
+    @media (max-width: 500px) {
+      .hmc-grid { grid-template-columns: 1fr; }
     }
-    .diag-node {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 13px;
-      padding: 13px 14px;
+    .hmc-tile {
+      background: #fbfbfa;
+      border: 1px solid var(--b);
+      border-radius: 14px;
+      padding: 15px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .hmc-tile:hover {
+      border-color: rgba(245, 95, 8, 0.4);
+      transform: translateY(-2px);
+    }
+    .hmc-tile-top {
       display: flex;
       align-items: center;
-      gap: 11px;
+      justify-content: space-between;
     }
-    .diag-node-ico {
+    .hmc-ico {
       width: 34px;
       height: 34px;
       border-radius: 9px;
-      background: rgba(245, 95, 8, 0.16);
-      color: #ff8c47;
       display: grid;
       place-items: center;
-      flex-shrink: 0;
     }
-    .diag-node strong {
+    .hmc-count {
+      font: 700 11px 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--m);
+      background: #ffffff;
+      border: 1px solid var(--b);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .hmc-tile strong {
       display: block;
-      font: 700 13.5px 'Plus Jakarta Sans', system-ui, sans-serif;
+      font: 700 14px 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--dark);
+      margin-bottom: 2px;
+    }
+    .hmc-tile span {
+      display: block;
+      font-size: 12.2px;
+      color: var(--m);
+      line-height: 1.45;
+    }
+    .hmc-foot {
+      background: #11181c;
       color: #ffffff;
-    }
-    .diag-node span {
-      display: block;
-      font-size: 11.8px;
-      color: #9aa8af;
-    }
-    .diag-center-node {
-      max-width: 260px;
-      margin: 0 auto 16px;
-    }
-    .diag-foundation {
-      background: linear-gradient(90deg, #ffffff 0%, #fff4ed 100%);
       border-radius: 14px;
       padding: 14px 18px;
       display: flex;
       align-items: center;
-      gap: 14px;
-      color: var(--dark);
-      max-width: 320px;
-      margin: 0 auto;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      justify-content: space-between;
+      gap: 12px;
     }
-    .diag-foundation-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--o);
+    .hmc-foot strong {
+      font: 700 13.5px 'Plus Jakarta Sans', system-ui, sans-serif;
       color: #ffffff;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
     }
-    .diag-foundation strong {
-      display: block;
-      font: 800 14px 'Plus Jakarta Sans', system-ui, sans-serif;
-      color: var(--dark);
-    }
-    .diag-foundation span {
-      font-size: 12px;
-      color: var(--m);
+    .hmc-foot span {
+      font: 700 12px 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: #ff8c47;
+      white-space: nowrap;
     }
 
     /* 2. EXECUTION WORKFLOW DIAGRAM SECTION */
@@ -515,7 +543,7 @@
       margin: 0;
     }
 
-    /* 4. TWO-COLUMN BENTO SHOWCASE (MATCHING REFERENCE) */
+    /* 4. TWO-COLUMN BENTO SHOWCASE */
     .bento-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -720,7 +748,7 @@
       margin: 0;
     }
 
-    /* 6. COMPARISON TABLE (FREELANCER VS INDIAN DIGITALS) */
+    /* 6. COMPARISON TABLE */
     .cmp-table-wrap {
       max-width: 960px;
       margin: 0 auto;
@@ -935,72 +963,97 @@
   </header>
 
   <main>
-    <!-- 1. DARK ARCHITECTURAL HERO WITH CONNECTED DIAGRAM -->
-    <section class="srv-hero-dark id-dark-surface">
-      <div class="wrap srv-hero-grid">
-        <div>
-          <span class="hero-tag-pill">Services</span>
-          <h1>Growth &amp; SaaS Content Services</h1>
-          <p class="lead">Everyone is chasing traffic. Pipeline comes from the right foundations across search, AI answer engines, conversion content, and web architecture. We build and run them under one roof.</p>
-          <a class="btn-arch" href="/contact/">
-            <span>Book a strategy call</span>
-            <span class="btn-arch-ico">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
-          </a>
-        </div>
+    <!-- 1. WARM LIGHT HOMEPAGE-STYLE HERO -->
+    <section class="srv-hero-light">
+      <div class="wrap">
+        <nav class="srv-crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span>&rsaquo;</span>
+          <span>Services</span>
+        </nav>
 
-        <!-- Connected Node Architecture Visual -->
-        <div class="arch-diagram-card" aria-hidden="true">
-          <div class="diag-channels">
-            <div class="diag-ch-badge" title="Google Search"><span>Google</span></div>
-            <div class="diag-ch-badge" title="ChatGPT"><span>GPT</span></div>
-            <div class="diag-ch-badge" title="Perplexity"><span>PPLX</span></div>
-            <div class="diag-ch-badge" title="Gemini"><span>Gemini</span></div>
-            <div class="diag-ch-badge" title="LinkedIn &amp; Ads"><span>Social</span></div>
+        <div class="srv-hero-grid">
+          <div>
+            <span class="hero-tag-pill">
+              <span class="hero-tag-dot"></span>
+              <span>18 Focused Capabilities</span>
+            </span>
+            <h1>Digital Marketing Services</h1>
+            <p class="lead">We help growing businesses win more customers across Google Search, AI answer engines, paid media, social channels, content, and high-converting websites. Start with one priority or combine capabilities into a single connected roadmap.</p>
+            <div class="hero-actions">
+              <a class="btn-arch dark" href="/contact/">
+                <span>Start a conversation</span>
+                <span class="btn-arch-ico">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+              </a>
+              <a class="btn-arch-secondary" href="#all-services">Explore all 18 services</a>
+            </div>
           </div>
 
-          <div class="diag-connector-lines"></div>
+          <!-- Clean Light Growth Matrix Board (Distinct from Homepage Deck) -->
+          <div class="hero-matrix-card" aria-hidden="true">
+            <div class="hmc-head">
+              <span class="hmc-title">Growth Channels &amp; Capabilities</span>
+              <span class="hmc-badge">One Connected Team</span>
+            </div>
 
-          <div class="diag-mid-row">
-            <div class="diag-node">
-              <span class="diag-node-ico">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-              </span>
-              <div>
-                <strong>SaaS &amp; B2B Content</strong>
-                <span>Strategy, PLG &amp; BOFU</span>
+            <div class="hmc-grid">
+              <div class="hmc-tile">
+                <div class="hmc-tile-top">
+                  <span class="hmc-ico pastel-orange">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  </span>
+                  <span class="hmc-count">3 Services</span>
+                </div>
+                <div>
+                  <strong>SEO &amp; AI Search</strong>
+                  <span>Organic rankings, local map-packs, ChatGPT &amp; AI Overviews</span>
+                </div>
+              </div>
+
+              <div class="hmc-tile">
+                <div class="hmc-tile-top">
+                  <span class="hmc-ico pastel-blue">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                  </span>
+                  <span class="hmc-count">3 Services</span>
+                </div>
+                <div>
+                  <strong>Paid, Social &amp; Email</strong>
+                  <span>Google &amp; Meta ads, social growth &amp; lifecycle automation</span>
+                </div>
+              </div>
+
+              <div class="hmc-tile">
+                <div class="hmc-tile-top">
+                  <span class="hmc-ico pastel-green">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+                  </span>
+                  <span class="hmc-count">9 Services</span>
+                </div>
+                <div>
+                  <strong>Content &amp; SaaS Writing</strong>
+                  <span>Blogs, B2B &amp; SaaS production, LinkedIn, refresh &amp; copy</span>
+                </div>
+              </div>
+
+              <div class="hmc-tile">
+                <div class="hmc-tile-top">
+                  <span class="hmc-ico pastel-purple">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
+                  </span>
+                  <span class="hmc-count">3 Services</span>
+                </div>
+                <div>
+                  <strong>Web, Design &amp; Retainers</strong>
+                  <span>Fast websites, brand creative &amp; full-funnel management</span>
+                </div>
               </div>
             </div>
 
-            <div class="diag-node">
-              <span class="diag-node-ico">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              </span>
-              <div>
-                <strong>SEO &amp; AI Search</strong>
-                <span>Rankings &amp; LLM Citations</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="diag-node diag-center-node">
-            <span class="diag-node-ico">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
-            </span>
-            <div>
-              <strong>Web &amp; Paid Channels</strong>
-              <span>Landing Pages, Ads &amp; Lifecycle</span>
-            </div>
-          </div>
-
-          <div class="diag-foundation">
-            <span class="diag-foundation-mark">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-            </span>
-            <div>
-              <strong>18 Connected Services</strong>
-              <span>Full-Funnel Execution</span>
+            <div class="hmc-foot">
+              <strong>10+ Years Guiding Businesses Across Global Markets</strong>
+              <span>100+ Clients</span>
             </div>
           </div>
         </div>
@@ -1012,7 +1065,7 @@
       <div class="wrap">
         <div class="center-intro">
           <h2>Most agencies hand you a spreadsheet, we hand you results</h2>
-          <p>A lot of agencies deliver audits, keyword lists, and reports, then leave you to figure out the rest. We find the gaps, fix the technical foundation, ship the content, and measure pipeline.</p>
+          <p>A lot of agencies deliver audits, keyword lists, and reports, then leave you to figure out the rest. We find the gaps, fix the technical foundation, ship the campaigns, and measure real business outcomes.</p>
         </div>
 
         <div class="exec-diagram-box" aria-hidden="true">
@@ -1079,10 +1132,10 @@
 
         <div class="filter-bar" role="tablist" aria-label="Filter services">
           <button class="filter-btn active" type="button" data-filter="all">All Services (18)</button>
-          <button class="filter-btn" type="button" data-filter="saas">B2B SaaS Suite (5)</button>
           <button class="filter-btn" type="button" data-filter="search">SEO &amp; AI Search (3)</button>
-          <button class="filter-btn" type="button" data-filter="content">Content &amp; Editorial (4)</button>
           <button class="filter-btn" type="button" data-filter="acquisition">Paid, Social &amp; Email (3)</button>
+          <button class="filter-btn" type="button" data-filter="content">Content &amp; Editorial (4)</button>
+          <button class="filter-btn" type="button" data-filter="saas">B2B SaaS Suite (5)</button>
           <button class="filter-btn" type="button" data-filter="web">Web, Design &amp; Managed (3)</button>
         </div>
 
@@ -1143,77 +1196,7 @@
             </div>
           </a>
 
-          <!-- 05. Content Production for B2B SaaS -->
-          <a class="svc-card" data-category="saas" href="/services/content-production-for-b2b-saas/">
-            <div>
-              <div class="svc-card-head">
-                <span class="svc-icon pastel-orange">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 3v18h18"/><path d="M7 16v-3"/><path d="M12 16V9"/><path d="M17 16V5"/></svg>
-                </span>
-                <span class="svc-pill saas-pill">B2B SaaS</span>
-              </div>
-              <h3>Content Production for B2B SaaS</h3>
-              <p>Dedicated SaaS content engines aligning product workflows, buyer pain points, search demand, and AI answer-engine discovery.</p>
-            </div>
-          </a>
-
-          <!-- 06. B2B SaaS Content Writing Agency -->
-          <a class="svc-card" data-category="saas" href="/services/b2b-saas-content-writing-agency/">
-            <div>
-              <div class="svc-card-head">
-                <span class="svc-icon pastel-orange">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                </span>
-                <span class="svc-pill saas-pill">B2B SaaS</span>
-              </div>
-              <h3>B2B SaaS Content Writing Agency</h3>
-              <p>Full-funnel SaaS writing across 11 formats, covering product-led walkthroughs, BOFU comparisons, whitepapers, eBooks, and ghostwriting.</p>
-            </div>
-          </a>
-
-          <!-- 07. Content Refresh for B2B SaaS -->
-          <a class="svc-card" data-category="saas" href="/services/content-refresh-for-b2b-saas/">
-            <div>
-              <div class="svc-card-head">
-                <span class="svc-icon pastel-green">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-                </span>
-                <span class="svc-pill saas-pill">B2B SaaS</span>
-              </div>
-              <h3>Content Refresh for B2B SaaS</h3>
-              <p>Audit and rebuild decaying SaaS articles with updated product positioning, stronger technical depth, and LLM-ready page structure.</p>
-            </div>
-          </a>
-
-          <!-- 08. Website & Landing Page Copy for B2B SaaS -->
-          <a class="svc-card" data-category="saas" href="/services/website-and-landing-page-copy-for-b2b-saas-brands/">
-            <div>
-              <div class="svc-card-head">
-                <span class="svc-icon pastel-blue">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 14h5"/></svg>
-                </span>
-                <span class="svc-pill saas-pill">B2B SaaS</span>
-              </div>
-              <h3>Website &amp; Landing Page Copy for B2B SaaS</h3>
-              <p>Sharp messaging and conversion-focused copy for SaaS homepages, feature pages, solution hubs, and paid-acquisition landing pages.</p>
-            </div>
-          </a>
-
-          <!-- 09. Case Studies Writing for B2B SaaS -->
-          <a class="svc-card" data-category="saas" href="/services/case-studies-writing-for-b2b-saas-brands/">
-            <div>
-              <div class="svc-card-head">
-                <span class="svc-icon pastel-purple">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-                </span>
-                <span class="svc-pill saas-pill">B2B SaaS</span>
-              </div>
-              <h3>Case Studies Writing for B2B SaaS</h3>
-              <p>Customer interviews turned into credible, metric-backed proof assets that help sales teams validate product outcomes and close deals.</p>
-            </div>
-          </a>
-
-          <!-- 10. Paid Media Management -->
+          <!-- 05. Paid Media Management -->
           <a class="svc-card" data-category="acquisition" href="/services/paid-media-management/">
             <div>
               <div class="svc-card-head">
@@ -1227,7 +1210,7 @@
             </div>
           </a>
 
-          <!-- 11. Social Media Marketing -->
+          <!-- 06. Social Media Marketing -->
           <a class="svc-card" data-category="acquisition" href="/services/social-media-marketing/">
             <div>
               <div class="svc-card-head">
@@ -1241,21 +1224,21 @@
             </div>
           </a>
 
-          <!-- 12. LinkedIn Strategy & Executive Ghostwriting -->
+          <!-- 07. LinkedIn Strategy & Executive Ghostwriting -->
           <a class="svc-card" data-category="content" href="/services/linkedin-strategy-ghostwriting/">
             <div>
               <div class="svc-card-head">
                 <span class="svc-icon pastel-purple">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
                 </span>
-                <span class="svc-pill">Founder &amp; B2B</span>
+                <span class="svc-pill">Executive Brand</span>
               </div>
               <h3>LinkedIn Strategy &amp; Executive Ghostwriting</h3>
               <p>Executive positioning, industry commentary, employee advocacy systems, and organic inbound pipeline generation on LinkedIn.</p>
             </div>
           </a>
 
-          <!-- 13. Content Strategy & Editorial Planning -->
+          <!-- 08. Content Strategy & Editorial Planning -->
           <a class="svc-card" data-category="content" href="/services/content-strategy/">
             <div>
               <div class="svc-card-head">
@@ -1269,7 +1252,7 @@
             </div>
           </a>
 
-          <!-- 14. Content Writing & Blog Production -->
+          <!-- 09. Content Writing & Blog Production -->
           <a class="svc-card" data-category="content" href="/services/content-writing-blog-production/">
             <div>
               <div class="svc-card-head">
@@ -1283,7 +1266,7 @@
             </div>
           </a>
 
-          <!-- 15. B2B Business Writing & Sales Enablement -->
+          <!-- 10. B2B Business Writing & Sales Enablement -->
           <a class="svc-card" data-category="content" href="/services/b2b-business-writing/">
             <div>
               <div class="svc-card-head">
@@ -1293,11 +1276,11 @@
                 <span class="svc-pill">Sales Enablement</span>
               </div>
               <h3>B2B Business Writing &amp; Sales Enablement</h3>
-              <p>Technical whitepapers, eBooks, solution briefs, one-pagers, and sales collateral built to support complex B2B buying committees.</p>
+              <p>Technical whitepapers, eBooks, solution briefs, one-pagers, and sales collateral built to support complex buying committees.</p>
             </div>
           </a>
 
-          <!-- 16. Email Marketing & Lifecycle Automation -->
+          <!-- 11. Email Marketing & Lifecycle Automation -->
           <a class="svc-card" data-category="acquisition" href="/services/email-marketing/">
             <div>
               <div class="svc-card-head">
@@ -1311,7 +1294,7 @@
             </div>
           </a>
 
-          <!-- 17. Graphic Design & Creative Production -->
+          <!-- 12. Graphic Design & Creative Production -->
           <a class="svc-card" data-category="web" href="/services/graphic-design/">
             <div>
               <div class="svc-card-head">
@@ -1325,7 +1308,7 @@
             </div>
           </a>
 
-          <!-- 18. Complete Digital Marketing Management -->
+          <!-- 13. Complete Digital Marketing Management -->
           <a class="svc-card" data-category="web" href="/services/complete-digital-marketing/">
             <div>
               <div class="svc-card-head">
@@ -1338,6 +1321,76 @@
               <p>An integrated retained team combining technical web upkeep, SEO, AI search visibility, paid media, and content under one roadmap.</p>
             </div>
           </a>
+
+          <!-- 14. Content Production for B2B SaaS -->
+          <a class="svc-card" data-category="saas" href="/services/content-production-for-b2b-saas/">
+            <div>
+              <div class="svc-card-head">
+                <span class="svc-icon pastel-orange">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 3v18h18"/><path d="M7 16v-3"/><path d="M12 16V9"/><path d="M17 16V5"/></svg>
+                </span>
+                <span class="svc-pill saas-pill">B2B SaaS</span>
+              </div>
+              <h3>Content Production for B2B SaaS</h3>
+              <p>Dedicated SaaS content engines aligning product workflows, buyer pain points, search demand, and AI answer-engine discovery.</p>
+            </div>
+          </a>
+
+          <!-- 15. B2B SaaS Content Writing Agency -->
+          <a class="svc-card" data-category="saas" href="/services/b2b-saas-content-writing-agency/">
+            <div>
+              <div class="svc-card-head">
+                <span class="svc-icon pastel-orange">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </span>
+                <span class="svc-pill saas-pill">B2B SaaS</span>
+              </div>
+              <h3>B2B SaaS Content Writing Agency</h3>
+              <p>Full-funnel SaaS writing across 11 formats, covering product-led walkthroughs, BOFU comparisons, whitepapers, eBooks, and ghostwriting.</p>
+            </div>
+          </a>
+
+          <!-- 16. Content Refresh for B2B SaaS -->
+          <a class="svc-card" data-category="saas" href="/services/content-refresh-for-b2b-saas/">
+            <div>
+              <div class="svc-card-head">
+                <span class="svc-icon pastel-green">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                </span>
+                <span class="svc-pill saas-pill">B2B SaaS</span>
+              </div>
+              <h3>Content Refresh for B2B SaaS</h3>
+              <p>Audit and rebuild decaying SaaS articles with updated product positioning, stronger technical depth, and LLM-ready page structure.</p>
+            </div>
+          </a>
+
+          <!-- 17. Website & Landing Page Copy for B2B SaaS -->
+          <a class="svc-card" data-category="saas" href="/services/website-and-landing-page-copy-for-b2b-saas-brands/">
+            <div>
+              <div class="svc-card-head">
+                <span class="svc-icon pastel-blue">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 14h5"/></svg>
+                </span>
+                <span class="svc-pill saas-pill">B2B SaaS</span>
+              </div>
+              <h3>Website &amp; Landing Page Copy for B2B SaaS</h3>
+              <p>Sharp messaging and conversion-focused copy for SaaS homepages, feature pages, solution hubs, and paid-acquisition landing pages.</p>
+            </div>
+          </a>
+
+          <!-- 18. Case Studies Writing for B2B SaaS -->
+          <a class="svc-card" data-category="saas" href="/services/case-studies-writing-for-b2b-saas-brands/">
+            <div>
+              <div class="svc-card-head">
+                <span class="svc-icon pastel-purple">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                </span>
+                <span class="svc-pill saas-pill">B2B SaaS</span>
+              </div>
+              <h3>Case Studies Writing for B2B SaaS</h3>
+              <p>Customer interviews turned into credible, metric-backed proof assets that help sales teams validate product outcomes and close deals.</p>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -1347,16 +1400,16 @@
       <div class="wrap">
         <div class="center-intro">
           <h2>Here is how we build compounding growth</h2>
-          <p>Every engagement pairs technical precision, senior writing, and conversion architecture so channels reinforce one another.</p>
+          <p>Every engagement pairs technical precision, senior writing, and conversion architecture so your marketing channels reinforce one another.</p>
         </div>
 
         <!-- Two-Column Bento Cards -->
         <div class="bento-2col">
           <div class="bento-card">
             <div>
-              <span class="bento-tag pastel-blue">Technical &amp; AI Search</span>
+              <span class="bento-tag pastel-blue">Search, Local &amp; AI Visibility</span>
               <h3>We fix what is broken, then scale visibility</h3>
-              <p>We audit crawl architecture, schema markup, page speed, and entity coverage, then implement the fixes across Google Search and AI answer engines.</p>
+              <p>We audit crawl architecture, schema markup, page speed, and local profiles, then implement the fixes across Google Search, Map-packs, and AI answer engines.</p>
             </div>
             <div class="bento-visual" aria-hidden="true">
               <div class="bv-bar accent-orange">
@@ -1375,35 +1428,35 @@
                 <span class="svc-icon pastel-green" style="width:32px;height:32px;">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                 </span>
-                <span>Local Map-Pack &amp; Multi-Hub Authority</span>
+                <span>Local Map-Pack &amp; Multi-Location Authority</span>
               </div>
             </div>
           </div>
 
           <div class="bento-card">
             <div>
-              <span class="bento-tag pastel-orange">B2B SaaS &amp; Editorial</span>
-              <h3>Content engineered for buyers, not vanity traffic</h3>
-              <p>Senior SaaS writers and editors produce product-led guides, comparison pages, whitepapers, and case studies built around real buyer decisions.</p>
+              <span class="bento-tag pastel-orange">Content, Social &amp; Paid Acquisition</span>
+              <h3>Campaigns and content engineered for real buyers</h3>
+              <p>From high-converting paid media and social campaigns to product-led content, whitepapers, and case studies, every asset is built around buyer intent and revenue.</p>
             </div>
             <div class="bento-visual" aria-hidden="true">
               <div class="bv-bar accent-orange">
                 <span class="svc-icon pastel-orange" style="width:32px;height:32px;">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
                 </span>
-                <span>Product-Led &amp; BOFU Comparison Assets</span>
+                <span>ROI-Tracked Google, Meta &amp; LinkedIn Campaigns</span>
               </div>
               <div class="bv-bar accent-blue">
                 <span class="svc-icon pastel-blue" style="width:32px;height:32px;">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                 </span>
-                <span>Content Refresh &amp; Decay Recovery</span>
+                <span>Editorial, Product-Led &amp; BOFU Content</span>
               </div>
               <div class="bv-bar accent-green">
                 <span class="svc-icon pastel-green" style="width:32px;height:32px;">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                 </span>
-                <span>Customer Case Studies &amp; Whitepapers</span>
+                <span>Customer Case Studies, Whitepapers &amp; Lifecycle Flows</span>
               </div>
             </div>
           </div>
@@ -1419,7 +1472,7 @@
 
           <div class="bento-checks">
             <div class="bento-check-row"><span class="bento-check-ico">&#10003;</span><span>Clean SEO &amp; LLM-readable site architecture</span></div>
-            <div class="bento-check-row"><span class="bento-check-ico">&#10003;</span><span>High-converting B2B SaaS &amp; service landing copy</span></div>
+            <div class="bento-check-row"><span class="bento-check-ico">&#10003;</span><span>High-converting service, local &amp; SaaS landing copy</span></div>
             <div class="bento-check-row"><span class="bento-check-ico">&#10003;</span><span>Fast page speed &amp; responsive mobile layouts</span></div>
             <div class="bento-check-row"><span class="bento-check-ico">&#10003;</span><span>Aligned paid media, social &amp; email creative</span></div>
           </div>
@@ -1429,7 +1482,7 @@
         <div class="dark-mid-strip id-dark-surface">
           <div>
             <h3>Not sure <em>which service</em> you need?</h3>
-            <p>Start with a discovery call. We will review your current visibility and recommend the fastest path to pipeline.</p>
+            <p>Start with a discovery call. We will review your current visibility and recommend the fastest path to leads and revenue.</p>
           </div>
           <a class="btn-arch" href="/contact/">
             <span>Book a strategy call</span>
@@ -1444,7 +1497,7 @@
     <!-- 5. THREE-PHASE ROADMAP (DARK SECTION) -->
     <section class="phases-section id-dark-surface">
       <div class="wrap">
-        <h2>From audit to pipeline in <em>three phases</em></h2>
+        <h2>From audit to revenue in <em>three phases</em></h2>
 
         <div class="phases-grid">
           <div class="phase-col">
@@ -1455,14 +1508,14 @@
 
           <div class="phase-col">
             <span class="phase-pill"><span class="phase-pill-dot"></span>Months 1 to 6</span>
-            <h3>Phase 2: Fix, build &amp; publish</h3>
+            <h3>Phase 2: Fix, build &amp; launch</h3>
             <p>Technical fixes, content production, landing page copy, and campaign execution running in parallel with transparent reporting and regular check-ins.</p>
           </div>
 
           <div class="phase-col">
             <span class="phase-pill"><span class="phase-pill-dot"></span>Month 6+</span>
             <h3>Phase 3: Scale &amp; compound</h3>
-            <p>Expand topic clusters, refresh high-potential pages, deepen authority citations, and optimize conversion paths across search and AI assistants.</p>
+            <p>Expand topic clusters, refresh high-potential pages, deepen authority citations, and optimize conversion paths across search, social, and AI assistants.</p>
           </div>
         </div>
       </div>
@@ -1473,7 +1526,7 @@
       <div class="wrap">
         <div class="center-intro">
           <h2>Single-channel hire vs. Indian Digitals</h2>
-          <p>You could piece together freelancers or point vendors. Here is how an integrated team compares.</p>
+          <p>You could piece together freelancers or point vendors. Here is how an integrated digital marketing team compares.</p>
         </div>
 
         <div class="cmp-table-wrap">
@@ -1493,19 +1546,19 @@
           <div class="cmp-row">
             <div class="cmp-cell label-col">Scope</div>
             <div class="cmp-cell other-col"><span class="cmp-x">&times;</span><span>SEO or content or ads, pick one</span></div>
-            <div class="cmp-cell id-col"><span class="cmp-check">&#10003;</span><span>SEO, AI search, SaaS content, web, design, and paid media in one team</span></div>
+            <div class="cmp-cell id-col"><span class="cmp-check">&#10003;</span><span>SEO, AI search, paid media, social, content, web, and design in one team</span></div>
           </div>
 
           <div class="cmp-row">
             <div class="cmp-cell label-col">Execution</div>
             <div class="cmp-cell other-col"><span class="cmp-x">&times;</span><span>Delivers slide decks for your team to implement</span></div>
-            <div class="cmp-cell id-col"><span class="cmp-check">&#10003;</span><span>Full implementation from technical fixes to published pages</span></div>
+            <div class="cmp-cell id-col"><span class="cmp-check">&#10003;</span><span>Full implementation from technical fixes to live campaigns and pages</span></div>
           </div>
 
           <div class="cmp-row">
-            <div class="cmp-cell label-col">SaaS &amp; B2B Depth</div>
-            <div class="cmp-cell other-col"><span class="cmp-x">&times;</span><span>Generic writers unfamiliar with product-led GTM</span></div>
-            <div class="cmp-cell id-col"><span class="cmp-check">&#10003;</span><span>Dedicated B2B SaaS writers, editors, and conversion copywriters</span></div>
+            <div class="cmp-cell label-col">Industry Range</div>
+            <div class="cmp-cell other-col"><span class="cmp-x">&times;</span><span>One-size-fits-all templates across every business model</span></div>
+            <div class="cmp-cell id-col"><span class="cmp-check">&#10003;</span><span>Tailored playbooks for local brands, B2B, SaaS, healthcare, real estate, and e-commerce</span></div>
           </div>
 
           <div class="cmp-row">
@@ -1540,7 +1593,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M8 13h8"/></svg>
           </span>
 
-          <h2>Ready to scale <em>search &amp; content?</em></h2>
+          <h2>Ready to grow <em>leads &amp; revenue?</em></h2>
           <p>Tell us about your current goals, website, and bottlenecks. We will put together a clear action plan with zero commitment required.</p>
           <a class="btn-arch" href="/contact/">
             <span>Book a strategy call</span>
@@ -1558,22 +1611,22 @@
           <div>
             <details class="faq">
               <summary>Can we start with one service and expand later?</summary>
-              <p>Yes. Many teams start with a single priority such as SEO, AI Search Optimization, or B2B SaaS Content Writing, then add landing page copy, content refreshes, or paid media as pipeline grows.</p>
+              <p>Yes. Many teams start with a single priority such as SEO, Local SEO, Paid Media, or AI Search Optimization, then add content production, landing page copy, or social media as growth compounds.</p>
+            </details>
+
+            <details class="faq">
+              <summary>What types of businesses do you work with?</summary>
+              <p>We work with local and multi-location businesses, B2B companies, SaaS brands, healthcare clinics, real estate developers, financial firms, e-commerce stores, and funded startups across India and global markets.</p>
             </details>
 
             <details class="faq">
               <summary>What is included in your B2B SaaS content suite?</summary>
-              <p>Our dedicated SaaS suite covers end-to-end content production, full-funnel writing across 11 formats, decaying article refreshes, website and landing page copy, and customer case studies.</p>
-            </details>
-
-            <details class="faq">
-              <summary>Do you work with non-SaaS and local businesses too?</summary>
-              <p>Yes. Alongside B2B SaaS, we work with manufacturing, healthcare, real estate, financial services, e-commerce, and multi-location regional businesses across India and global markets.</p>
+              <p>Alongside our core digital marketing services, we offer a dedicated 5-service SaaS suite covering content production, full-funnel writing across 11 formats, decaying article refreshes, website and landing page copy, and customer case studies.</p>
             </details>
 
             <details class="faq">
               <summary>How do you optimize for AI answer engines alongside Google?</summary>
-              <p>We structure pages around clear buyer questions, entity relationships, schema markup, and authoritative third-party citations so your brand is surfaced in Google AI Overviews, ChatGPT, Perplexity, and Gemini.</p>
+              <p>We structure pages around clear buyer questions, entity relationships, schema markup, and authoritative third-party citations so your business is surfaced in Google AI Overviews, ChatGPT, Perplexity, and Gemini.</p>
             </details>
           </div>
         </div>
