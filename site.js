@@ -121,7 +121,7 @@ function getContextualIcon(text, href, isLocation){
 }
 
 // ============================================================
-// INJECT DESKTOP MEGA-DROPDOWN + MOBILE ACCORDION STYLES
+// INJECT CENTERED PILL-BAR HEADER + MEGA-DROPDOWN + MOBILE STYLES
 // ============================================================
 function injectDropdownStyles(){
   if(document.getElementById('id-mega-dd-styles')) return;
@@ -151,9 +151,70 @@ function injectDropdownStyles(){
       'flex-shrink: 0 !important;' +
     '}' +
 
-    /* Desktop Mega-Menu & Hover Bridge */
+    /* Desktop Split Header: Left Logo | Centered Pill Nav | Right CTA Pill */
     '@media (min-width: 961px) {' +
       'header.hdr, header.hdr .wrap, header.hdr nav.nav { overflow: visible !important; }' +
+      'header.hdr .wrap {' +
+        'display: flex !important;' +
+        'align-items: center !important;' +
+        'justify-content: space-between !important;' +
+        'gap: 16px !important;' +
+      '}' +
+      'header.hdr .logo {' +
+        'flex-shrink: 0 !important;' +
+      '}' +
+      'header.hdr nav.nav {' +
+        'display: inline-flex !important;' +
+        'align-items: center !important;' +
+        'justify-content: center !important;' +
+        'gap: 4px !important;' +
+        'padding: 6px 14px !important;' +
+        'border-radius: 999px !important;' +
+        'background: #ffffff !important;' +
+        'border: 1px solid #e2e8f0 !important;' +
+        'box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;' +
+        'margin: 0 auto !important;' +
+      '}' +
+      'header.hdr nav.nav > a,' +
+      'header.hdr nav.nav > .dd > a {' +
+        'padding: 8px 13px !important;' +
+        'border-radius: 999px !important;' +
+        'font-size: 14px !important;' +
+        'font-weight: 500 !important;' +
+        'white-space: nowrap !important;' +
+        'border: none !important;' +
+        'transition: background 0.16s ease, color 0.16s ease !important;' +
+      '}' +
+      'header.hdr nav.nav > a:hover,' +
+      'header.hdr nav.nav > .dd:hover > a,' +
+      'header.hdr nav.nav > .dd.dd-open > a {' +
+        'background: #f8fafc !important;' +
+        'color: #F55F08 !important;' +
+      '}' +
+      'header.hdr .hdr-cta-btn {' +
+        'display: inline-flex !important;' +
+        'align-items: center !important;' +
+        'justify-content: center !important;' +
+        'padding: 11px 24px !important;' +
+        'border-radius: 999px !important;' +
+        'background: #F55F08 !important;' +
+        'color: #ffffff !important;' +
+        'font-size: 14px !important;' +
+        'font-weight: 600 !important;' +
+        'white-space: nowrap !important;' +
+        'text-decoration: none !important;' +
+        'border: 1px solid #F55F08 !important;' +
+        'box-shadow: 0 4px 14px rgba(245, 95, 8, 0.25) !important;' +
+        'flex-shrink: 0 !important;' +
+        'transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease !important;' +
+      '}' +
+      'header.hdr .hdr-cta-btn:hover {' +
+        'background: #e05200 !important;' +
+        'box-shadow: 0 6px 20px rgba(245, 95, 8, 0.34) !important;' +
+        'transform: translateY(-1px) !important;' +
+      '}' +
+
+      /* Dropdown positioning & hover bridge */
       'header.hdr nav.nav .dd { position: relative !important; }' +
       'header.hdr nav.nav .dd::after {' +
         'content: "" !important;' +
@@ -161,7 +222,7 @@ function injectDropdownStyles(){
         'left: -16px !important;' +
         'right: -16px !important;' +
         'top: 100% !important;' +
-        'height: 28px !important;' +
+        'height: 30px !important;' +
         'background: transparent !important;' +
         'display: none !important;' +
         'z-index: 9998 !important;' +
@@ -171,7 +232,9 @@ function injectDropdownStyles(){
         'display: block !important;' +
       '}' +
       'header.hdr nav.nav .dd:not(.mega-dd) > .ddm {' +
-        'margin-top: 6px !important;' +
+        'margin-top: 10px !important;' +
+        'border-radius: 14px !important;' +
+        'box-shadow: 0 16px 36px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04) !important;' +
         'z-index: 9999 !important;' +
       '}' +
       'header.hdr nav.nav .dd:not(.mega-dd):hover > .ddm,' +
@@ -181,13 +244,13 @@ function injectDropdownStyles(){
       'header.hdr nav.nav .dd.mega-dd { position: static !important; }' +
       'header.hdr nav.nav .dd.mega-dd > .ddm {' +
         'position: fixed !important;' +
-        'top: var(--id-hdr-bottom, 68px) !important;' +
+        'top: var(--id-hdr-bottom, 74px) !important;' +
         'left: 50% !important;' +
         'right: auto !important;' +
         'transform: translateX(-50%) !important;' +
         'width: min(1060px, calc(100vw - 32px)) !important;' +
         'max-width: min(1060px, calc(100vw - 32px)) !important;' +
-        'max-height: calc(100vh - 88px) !important;' +
+        'max-height: calc(100vh - 92px) !important;' +
         'overflow-y: auto !important;' +
         'grid-template-columns: repeat(3, minmax(0, 1fr)) !important;' +
         'gap: 8px 14px !important;' +
@@ -198,14 +261,13 @@ function injectDropdownStyles(){
         'background: #ffffff !important;' +
         'z-index: 9999 !important;' +
       '}' +
-      /* Invisible top bridge inside fixed panel so moving diagonally never drops hover */
       'header.hdr nav.nav .dd.mega-dd > .ddm::before {' +
         'content: "" !important;' +
         'position: fixed !important;' +
-        'top: calc(var(--id-hdr-bottom, 68px) - 24px) !important;' +
+        'top: calc(var(--id-hdr-bottom, 74px) - 26px) !important;' +
         'left: 0 !important;' +
         'right: 0 !important;' +
-        'height: 28px !important;' +
+        'height: 30px !important;' +
         'background: transparent !important;' +
       '}' +
       'header.hdr nav.nav .dd.mega-dd:hover > .ddm,' +
@@ -223,6 +285,7 @@ function injectDropdownStyles(){
 
     /* Mobile Sidebar Accordion */
     '@media (max-width: 960px) {' +
+      'header.hdr .hdr-cta-btn { display: none !important; }' +
       'header.hdr nav.nav .dd {' +
         'width: 100% !important;' +
         'display: block !important;' +
@@ -268,10 +331,12 @@ function injectDropdownStyles(){
   injectDropdownStyles();
 
   var hdr = document.querySelector('header.hdr');
+  var hdrWrap = hdr ? hdr.querySelector('.wrap') : null;
+
   function syncHeaderBottom(){
     if(!hdr) return;
     var rect = hdr.getBoundingClientRect();
-    var bottomPx = Math.max(54, Math.round(rect.bottom));
+    var bottomPx = Math.max(58, Math.round(rect.bottom));
     document.documentElement.style.setProperty('--id-hdr-bottom', bottomPx + 'px');
   }
   syncHeaderBottom();
@@ -302,19 +367,37 @@ function injectDropdownStyles(){
       standaloneAiLink.remove();
     }
 
-    // 2. Remove duplicate plain "Contact" link from header (keep "Let's Talk" button)
+    // 2. Remove duplicate plain "Contact" link from header
     var contactLink = nav.querySelector('a[href="/contact/"]:not(.btn)');
     if(contactLink){
       contactLink.remove();
     }
 
-    // 3. Rename "Insights" to "Blogs" (keep /blog URL)
+    // 3. Extract "Let's Talk" CTA button out of the center pill container onto the right side on desktop
+    var ctaBtn = nav.querySelector('a.btn[href="/contact/"], a.btn');
+    if(ctaBtn && hdrWrap && !hdrWrap.querySelector('.hdr-cta-btn')){
+      var rightCta = ctaBtn.cloneNode(true);
+      rightCta.className = 'hdr-cta-btn';
+      // Insert right after nav (before any mobile hamburger button if present)
+      if(nav.nextSibling){
+        hdrWrap.insertBefore(rightCta, nav.nextSibling);
+      } else {
+        hdrWrap.appendChild(rightCta);
+      }
+      // Keep original CTA visible only inside mobile drawer
+      ctaBtn.classList.add('mob-only-cta');
+      var mobCtaStyle = document.createElement('style');
+      mobCtaStyle.textContent = '@media (min-width: 961px) { header.hdr nav.nav .mob-only-cta { display: none !important; } }';
+      document.head.appendChild(mobCtaStyle);
+    }
+
+    // 4. Rename "Insights" to "Blogs" (keep /blog URL)
     var blogLink = nav.querySelector(':scope > a[href="/blog"]');
     if(blogLink){
       blogLink.textContent = 'Blogs';
     }
 
-    // 4. Add all 5 new B2B SaaS service pages to the Services dropdown
+    // 5. Add all 5 new B2B SaaS service pages to the Services dropdown
     var servicesDd = nav.querySelector('.dd');
     if(servicesDd){
       servicesDd.classList.add('services-dd');
@@ -331,7 +414,7 @@ function injectDropdownStyles(){
       }
     }
 
-    // 5. Inject "Free Resources" dropdown (Playbooks)
+    // 6. Inject "Free Resources" dropdown (Playbooks)
     if(FREE_RESOURCES.length && !nav.querySelector('.free-resources-dd')){
       var resDd = document.createElement('div');
       resDd.className = 'dd free-resources-dd';
@@ -356,7 +439,7 @@ function injectDropdownStyles(){
       }
     }
 
-    // 6. Inject "Free Tools" dropdown
+    // 7. Inject "Free Tools" dropdown
     if(FREE_TOOLS.length && !nav.querySelector('.free-tools-dd')){
       var dd = document.createElement('div');
       dd.className = 'dd free-tools-dd';
@@ -386,7 +469,7 @@ function injectDropdownStyles(){
       }
     }
 
-    // 7. Inject "About" dropdown right between Free Tools and Blogs
+    // 8. Inject "About" dropdown right between Free Tools and Blogs
     if(ABOUT_PAGES.length && !nav.querySelector('.about-dd')){
       var aboutDd = document.createElement('div');
       aboutDd.className = 'dd about-dd';
@@ -411,7 +494,7 @@ function injectDropdownStyles(){
       }
     }
 
-    // 8. Convert tall dropdowns into horizontal mega-menus, add icons, & wire hover/mobile behavior
+    // 9. Convert tall dropdowns into horizontal mega-menus, add icons, & wire hover/mobile behavior
     var tints = [
       { bg: '#e8f1fb', fg: '#3b82f6' },
       { bg: '#f6ebe7', fg: '#b45349' },
@@ -493,6 +576,8 @@ function injectDropdownStyles(){
         }
       });
     });
+
+    syncHeaderBottom();
   }
 
   // Upgrade Footer with Services, Industries, Locations, Free Resources, Free Tools, About, Blogs
