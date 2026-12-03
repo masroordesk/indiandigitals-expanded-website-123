@@ -403,12 +403,13 @@ function injectDropdownStyles(){
       'width: auto !important;' +
     '}' +
 
-    /* Footer left logo below trust seals, centered copyright, and huge bottom wordmark */
-    'footer.ftr .ftr-left-logo {' +
+    /* Footer right column logo above summary text, centered copyright, and huge bottom wordmark */
+    'footer.ftr .ftr-right-logo {' +
       'display: inline-flex !important;' +
       'align-items: center !important;' +
       'gap: 10px !important;' +
-      'margin-top: 20px !important;' +
+      'margin-top: 22px !important;' +
+      'margin-bottom: 10px !important;' +
       'text-decoration: none !important;' +
       'font-size: 20px !important;' +
       'font-weight: 700 !important;' +
@@ -918,7 +919,7 @@ function injectDropdownStyles(){
     syncHeaderBottom();
   }
 
-  // Upgrade Footer with Review Stickers -> Award Shield Badges -> Security/DMCA Seals -> Brand Logo
+  // Upgrade Footer with Review Stickers -> Award Shield Badges -> Security/DMCA Seals -> Right Brand Logo
   var ftr = document.querySelector('footer.ftr');
   if(ftr){
     var stickersHtml = REVIEW_BADGES.map(function(b){
@@ -949,7 +950,7 @@ function injectDropdownStyles(){
         '<div class="ftr-seal-block">' +
           '<span class="ftr-seal-lbl">We are protected by:</span>' +
           '<a href="//www.dmca.com/Protection/Status.aspx?ID=36622459-429b-4d30-8dd6-8e6d0fbbbb8b" title="DMCA.com Protection Status" class="dmca-badge" target="_blank" rel="noopener noreferrer">' +
-            '<img src="https://images.dmca.com/Badges/dmca_protected_sml_120a.png?ID=36622459-429b-4d30-8dd6-8e6d0fbbbb8b" alt="DMCA.com Protection Status" />' +
+            '<img src="https://images.dmca.com/Badges/dmca_protected_sml_120k.png?ID=36622459-429b-4d30-8dd6-8e6d0fbbbb8b" alt="DMCA.com Protection Status" />' +
           '</a>' +
         '</div>' +
       '</div>';
@@ -985,10 +986,6 @@ function injectDropdownStyles(){
             '<div class="ftr-stickers">' + stickersHtml + '</div>' +
             '<div class="ftr-award-grid">' + listicleBadgesHtml + '</div>' +
             trustSealsHtml +
-            '<a class="ftr-left-logo" href="/" aria-label="Indian Digitals home">' +
-              getLogoSvg(30) +
-              getBrandWordmarkHtml('#F55F08') +
-            '</a>' +
           '</div>' +
           '<div class="ftr-col-div">' +
             '<span class="ftr-pill">Services</span>' +
@@ -1025,6 +1022,10 @@ function injectDropdownStyles(){
             '<a href="/digital-marketing-agency-in-prayagraj/">Prayagraj</a>' +
             '<div style="margin-top:22px;"><span class="ftr-pill">Follow Us</span></div>' +
             '<div class="ftr-socials">' + socialsHtml + '</div>' +
+            '<a class="ftr-right-logo" href="/" aria-label="Indian Digitals home">' +
+              getLogoSvg(30) +
+              getBrandWordmarkHtml('#F55F08') +
+            '</a>' +
             '<p style="font-size:13px;color:#83929a;">10+ years guiding B2B, SaaS, and local market leaders across Google Search and AI answer engines.</p>' +
           '</div>' +
         '</div>' +
