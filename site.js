@@ -68,58 +68,78 @@ var REVIEW_BADGES = [
 ];
 
 // ============================================================
-// MONOCHROME WORDMARK + STACKED SUBTITLE LISTICLE BADGES
+// RECOGNITION BADGES (Custom Shield/Hexagon Medallions)
 // ============================================================
 var LISTICLE_BADGES = [
   {
     name: 'The Manifest',
-    sub: 'Top Digital Strategy (Oct 2026)',
+    top1: 'TOP DIGITAL',
+    top2: 'STRATEGY',
+    brand: 'THE MANIFEST',
+    bottom1: 'FEATURED',
+    bottom2: 'OCT 2026',
+    accent: '#ef4444',
     titleAttr: 'The Best Digital Strategy Companies - Oct 2026 | The Manifest',
-    url: 'https://themanifest.com/company/indian-digitals',
-    wordmarkSvg:
-      '<svg height="17" viewBox="0 0 176 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-        '<rect x="1" y="3" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/>' +
-        '<path d="M5 14V8L9 12L13 8V14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<text x="23" y="16" fill="currentColor" font-family="Georgia, \'Times New Roman\', serif" font-weight="700" font-size="14.5" letter-spacing="0.02em">THE MANIFEST</text>' +
-      '</svg>'
+    url: 'https://themanifest.com/company/indian-digitals'
   },
   {
     name: 'GoodFirms',
-    sub: 'Top Digital Marketing Agency',
+    top1: 'TOP DIGITAL',
+    top2: 'MARKETING',
+    brand: 'GoodFirms',
+    bottom1: 'INDIA',
+    bottom2: '2026',
+    accent: '#3b82f6',
     titleAttr: 'Leading Digital Marketing Companies in India | GoodFirms',
-    url: 'https://www.goodfirms.co/company/indian-digitals',
-    wordmarkSvg:
-      '<svg height="17" viewBox="0 0 148 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-        '<rect x="1" y="3" width="16" height="16" rx="3" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6"/>' +
-        '<path d="M12.5 8.5H9V11.5H12.2C11.9 13 10.7 14 9.1 14C7.2 14 5.8 12.6 5.8 11C5.8 9.4 7.2 8 9.1 8C10 8 10.8 8.3 11.4 8.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<text x="23" y="16" fill="currentColor" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="700" font-size="15" letter-spacing="-0.02em">Good<tspan font-weight="500">Firms</tspan></text>' +
-      '</svg>'
+    url: 'https://www.goodfirms.co/company/indian-digitals'
   },
   {
     name: 'SelectedFirms',
-    sub: 'Top SEO & Social Media (UP)',
+    top1: 'TOP SEO &',
+    top2: 'SOCIAL MEDIA',
+    brand: 'SelectedFirms',
+    bottom1: 'UTTAR PRADESH',
+    bottom2: '2026',
+    accent: '#10b981',
     titleAttr: 'Top Social Media Marketing Companies in Uttar Pradesh & Top SEO Companies in India | SelectedFirms',
-    url: 'https://selectedfirms.co/agency/indian-digitals',
-    wordmarkSvg:
-      '<svg height="17" viewBox="0 0 166 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-        '<polygon points="9,2 16,6.5 16,15.5 9,20 2,15.5 2,6.5" stroke="currentColor" stroke-width="1.8" fill="none"/>' +
-        '<path d="M6.2 11.2L8.2 13.2L12.2 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<text x="22" y="16" fill="currentColor" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="700" font-size="14.5" letter-spacing="-0.02em">Selected<tspan font-weight="500">Firms</tspan></text>' +
-      '</svg>'
+    url: 'https://selectedfirms.co/agency/indian-digitals'
   },
   {
     name: 'Sortlist',
-    sub: 'Top Growth Marketing Agency',
+    top1: 'TOP GROWTH',
+    top2: 'MARKETING',
+    brand: 'sortlist',
+    bottom1: 'INDIA',
+    bottom2: '2026',
+    accent: '#f59e0b',
     titleAttr: 'Top Growth Marketing Agencies in India | Sortlist',
-    url: 'https://www.sortlist.com/agency/indian-digitals',
-    wordmarkSvg:
-      '<svg height="17" viewBox="0 0 124 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-        '<circle cx="9" cy="11" r="7.5" stroke="currentColor" stroke-width="1.8"/>' +
-        '<path d="M6.5 9.2C6.5 8 7.6 7.2 9 7.2C10.4 7.2 11.4 7.9 11.4 8.9C11.4 11.2 6.5 10.6 6.5 13C6.5 14.1 7.6 14.8 9 14.8C10.4 14.8 11.5 14 11.5 12.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>' +
-        '<text x="22" y="16.2" fill="currentColor" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="800" font-size="15.5" letter-spacing="-0.02em">sortlist</text>' +
-      '</svg>'
+    url: 'https://www.sortlist.com/agency/indian-digitals'
   }
 ];
+
+function renderAwardMedallionSvg(b){
+  return '<svg class="ftr-award-svg" viewBox="0 0 116 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    /* Outer metallic shield */
+    '<polygon points="58,3 111,26 111,94 58,127 5,94 5,26" fill="#131c24" stroke="#94a3b8" stroke-width="2.5"/>' +
+    /* Inner hairline frame */
+    '<polygon points="58,9 105,30 105,90 58,120 11,90 11,30" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>' +
+    /* Top accent star */
+    '<polygon points="58,15 59.6,18.4 63.3,18.9 60.6,21.5 61.3,25.2 58,23.4 54.7,25.2 55.4,21.5 52.7,18.9 56.4,18.4" fill="' + b.accent + '"/>' +
+    /* Top recognition lines */
+    '<text x="58" y="36" text-anchor="middle" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="7.5" letter-spacing="0.08em">' + b.top1 + '</text>' +
+    '<text x="58" y="45.5" text-anchor="middle" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="7.5" letter-spacing="0.08em">' + b.top2 + '</text>' +
+    /* Center ribbon band */
+    '<rect x="7" y="53" width="102" height="24" rx="2" fill="#1e293b" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>' +
+    '<rect x="7" y="53" width="3.5" height="24" fill="' + b.accent + '"/>' +
+    '<rect x="105.5" y="53" width="3.5" height="24" fill="' + b.accent + '"/>' +
+    '<text x="58" y="68.5" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="11.2" letter-spacing="0.02em">' + b.brand + '</text>' +
+    /* Bottom location & year lines */
+    '<text x="58" y="90" text-anchor="middle" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="7.2" letter-spacing="0.09em">' + b.bottom1 + '</text>' +
+    '<text x="58" y="100.5" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="8.2" letter-spacing="0.1em">' + b.bottom2 + '</text>' +
+    /* Bottom chevron accent */
+    '<path d="M49 107L58 112.5L67 107" stroke="' + b.accent + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+  '</svg>';
+}
 
 // ============================================================
 // SOCIAL MEDIA ICONS
@@ -312,47 +332,31 @@ function injectDropdownStyles(){
       'flex-shrink: 0 !important;' +
     '}' +
 
-    /* Footer Monochrome Wordmark + Stacked Subtitle Badges */
+    /* Footer Shield/Hexagon Medallion Badges */
     'footer.ftr { overflow: hidden !important; }' +
-    'footer.ftr .ftr-listicle-badges {' +
+    'footer.ftr .ftr-award-grid {' +
       'display: grid !important;' +
-      'grid-template-columns: repeat(2, minmax(0, 1fr)) !important;' +
+      'grid-template-columns: repeat(4, minmax(0, 1fr)) !important;' +
       'gap: 8px !important;' +
-      'margin-top: 12px !important;' +
+      'margin-top: 14px !important;' +
+      'max-width: 340px !important;' +
     '}' +
-    'footer.ftr .ftr-listicle-badge {' +
+    'footer.ftr .ftr-award-item {' +
       'display: flex !important;' +
-      'flex-direction: column !important;' +
-      'align-items: flex-start !important;' +
-      'justify-content: center !important;' +
-      'gap: 5px !important;' +
-      'padding: 10px 12px !important;' +
-      'border-radius: 10px !important;' +
-      'background: rgba(255, 255, 255, 0.03) !important;' +
-      'border: 1px solid rgba(255, 255, 255, 0.10) !important;' +
-      'color: #e2e8f0 !important;' +
-      'text-decoration: none !important;' +
-      'transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease !important;' +
-    '}' +
-    'footer.ftr .ftr-listicle-badge:hover {' +
-      'background: rgba(255, 255, 255, 0.07) !important;' +
-      'border-color: rgba(255, 255, 255, 0.24) !important;' +
-      'color: #ffffff !important;' +
-      'transform: translateY(-1px) !important;' +
-    '}' +
-    'footer.ftr .ftr-listicle-wm {' +
-      'display: inline-flex !important;' +
       'align-items: center !important;' +
-      'color: #f8fafc !important;' +
-      'opacity: 0.94 !important;' +
+      'justify-content: center !important;' +
+      'text-decoration: none !important;' +
+      'transition: transform 0.18s ease, filter 0.18s ease !important;' +
     '}' +
-    'footer.ftr .ftr-listicle-sub {' +
-      'font-size: 9.5px !important;' +
-      'font-weight: 700 !important;' +
-      'line-height: 1.25 !important;' +
-      'letter-spacing: 0.06em !important;' +
-      'text-transform: uppercase !important;' +
-      'color: #9aa8b2 !important;' +
+    'footer.ftr .ftr-award-item:hover {' +
+      'transform: translateY(-3px) !important;' +
+      'filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45)) !important;' +
+    '}' +
+    'footer.ftr .ftr-award-svg {' +
+      'display: block !important;' +
+      'width: 100% !important;' +
+      'max-width: 82px !important;' +
+      'height: auto !important;' +
     '}' +
 
     /* Footer Security & Protection Badges (Cloudflare + DMCA) */
@@ -914,7 +918,7 @@ function injectDropdownStyles(){
     syncHeaderBottom();
   }
 
-  // Upgrade Footer with Review Stickers -> Listicle Wordmark Badges -> Security/DMCA Seals -> Brand Logo
+  // Upgrade Footer with Review Stickers -> Award Shield Badges -> Security/DMCA Seals -> Brand Logo
   var ftr = document.querySelector('footer.ftr');
   if(ftr){
     var stickersHtml = REVIEW_BADGES.map(function(b){
@@ -925,9 +929,8 @@ function injectDropdownStyles(){
     }).join('');
 
     var listicleBadgesHtml = LISTICLE_BADGES.map(function(b){
-      return '<a class="ftr-listicle-badge" href="' + b.url + '" target="_blank" rel="noopener noreferrer" aria-label="' + b.name + ' — ' + b.sub + '" title="' + b.titleAttr + '">' +
-        '<span class="ftr-listicle-wm">' + b.wordmarkSvg + '</span>' +
-        '<span class="ftr-listicle-sub">' + b.sub + '</span>' +
+      return '<a class="ftr-award-item" href="' + b.url + '" target="_blank" rel="noopener noreferrer" aria-label="' + b.name + '" title="' + b.titleAttr + '">' +
+        renderAwardMedallionSvg(b) +
       '</a>';
     }).join('');
 
@@ -980,7 +983,7 @@ function injectDropdownStyles(){
             '&#128222; <a href="tel:+919451300365">+91 9451300365</a><br>' +
             '&#128222; <a href="tel:+919455536550">+91 9455536550</a></p>' +
             '<div class="ftr-stickers">' + stickersHtml + '</div>' +
-            '<div class="ftr-listicle-badges">' + listicleBadgesHtml + '</div>' +
+            '<div class="ftr-award-grid">' + listicleBadgesHtml + '</div>' +
             trustSealsHtml +
             '<a class="ftr-left-logo" href="/" aria-label="Indian Digitals home">' +
               getLogoSvg(30) +
