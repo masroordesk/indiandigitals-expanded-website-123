@@ -54,7 +54,7 @@ var ABOUT_PAGES = [
 ];
 
 // ============================================================
-// VERIFIED REVIEW & DIRECTORY STICKERS
+// VERIFIED REVIEW & DIRECTORY STICKERS (Keep as-is for reviews)
 // ============================================================
 var REVIEW_BADGES = [
   { name: 'Clutch', sub: '5.0 Rating ★', url: 'https://clutch.co/profile/indian-digitals', bg: '#1e293b', fg: '#ff3d2e', mark: 'C' },
@@ -65,6 +65,60 @@ var REVIEW_BADGES = [
   { name: 'TechBehemoths', sub: 'Verified Partner', url: 'https://techbehemoths.com/company/indian-digitals', bg: '#0f172a', fg: '#38bdf8', mark: 'TB' },
   { name: 'Google (Noida)', sub: 'Write a Review ★', url: 'https://maps.app.goo.gl/61HaWbgc4TwRTyhP9', bg: '#ffffff', fg: '#4285F4', mark: 'G' },
   { name: 'Google (Varanasi)', sub: 'Write a Review ★', url: 'https://maps.app.goo.gl/JNgmXMjXbp7ZfMLm7', bg: '#ffffff', fg: '#34A853', mark: 'G' }
+];
+
+// ============================================================
+// MONOCHROME WORDMARK + STACKED SUBTITLE LISTICLE BADGES
+// ============================================================
+var LISTICLE_BADGES = [
+  {
+    name: 'The Manifest',
+    sub: 'Top Digital Strategy (Oct 2026)',
+    titleAttr: 'The Best Digital Strategy Companies - Oct 2026 | The Manifest',
+    url: 'https://themanifest.com/company/indian-digitals',
+    wordmarkSvg:
+      '<svg height="17" viewBox="0 0 176 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<rect x="1" y="3" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/>' +
+        '<path d="M5 14V8L9 12L13 8V14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<text x="23" y="16" fill="currentColor" font-family="Georgia, \'Times New Roman\', serif" font-weight="700" font-size="14.5" letter-spacing="0.02em">THE MANIFEST</text>' +
+      '</svg>'
+  },
+  {
+    name: 'GoodFirms',
+    sub: 'Top Digital Marketing Agency',
+    titleAttr: 'Leading Digital Marketing Companies in India | GoodFirms',
+    url: 'https://www.goodfirms.co/company/indian-digitals',
+    wordmarkSvg:
+      '<svg height="17" viewBox="0 0 148 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<rect x="1" y="3" width="16" height="16" rx="3" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6"/>' +
+        '<path d="M12.5 8.5H9V11.5H12.2C11.9 13 10.7 14 9.1 14C7.2 14 5.8 12.6 5.8 11C5.8 9.4 7.2 8 9.1 8C10 8 10.8 8.3 11.4 8.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<text x="23" y="16" fill="currentColor" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="700" font-size="15" letter-spacing="-0.02em">Good<tspan font-weight="500">Firms</tspan></text>' +
+      '</svg>'
+  },
+  {
+    name: 'SelectedFirms',
+    sub: 'Top SEO & Social Media (UP)',
+    titleAttr: 'Top Social Media Marketing Companies in Uttar Pradesh & Top SEO Companies in India | SelectedFirms',
+    url: 'https://selectedfirms.co/agency/indian-digitals',
+    wordmarkSvg:
+      '<svg height="17" viewBox="0 0 166 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<polygon points="9,2 16,6.5 16,15.5 9,20 2,15.5 2,6.5" stroke="currentColor" stroke-width="1.8" fill="none"/>' +
+        '<path d="M6.2 11.2L8.2 13.2L12.2 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<text x="22" y="16" fill="currentColor" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="700" font-size="14.5" letter-spacing="-0.02em">Selected<tspan font-weight="500">Firms</tspan></text>' +
+      '</svg>'
+  },
+  {
+    name: 'Sortlist',
+    sub: 'Top Growth Marketing Agency',
+    titleAttr: 'Top Growth Marketing Agencies in India | Sortlist',
+    url: 'https://www.sortlist.com/agency/indian-digitals',
+    wordmarkSvg:
+      '<svg height="17" viewBox="0 0 124 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<circle cx="9" cy="11" r="7.5" stroke="currentColor" stroke-width="1.8"/>' +
+        '<path d="M6.5 9.2C6.5 8 7.6 7.2 9 7.2C10.4 7.2 11.4 7.9 11.4 8.9C11.4 11.2 6.5 10.6 6.5 13C6.5 14.1 7.6 14.8 9 14.8C10.4 14.8 11.5 14 11.5 12.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>' +
+        '<text x="22" y="16.2" fill="currentColor" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="800" font-size="15.5" letter-spacing="-0.02em">sortlist</text>' +
+      '</svg>'
+  }
 ];
 
 // ============================================================
@@ -258,8 +312,94 @@ function injectDropdownStyles(){
       'flex-shrink: 0 !important;' +
     '}' +
 
-    /* Footer left logo below review stickers, centered copyright, and huge bottom wordmark */
+    /* Footer Monochrome Wordmark + Stacked Subtitle Badges */
     'footer.ftr { overflow: hidden !important; }' +
+    'footer.ftr .ftr-listicle-badges {' +
+      'display: grid !important;' +
+      'grid-template-columns: repeat(2, minmax(0, 1fr)) !important;' +
+      'gap: 8px !important;' +
+      'margin-top: 12px !important;' +
+    '}' +
+    'footer.ftr .ftr-listicle-badge {' +
+      'display: flex !important;' +
+      'flex-direction: column !important;' +
+      'align-items: flex-start !important;' +
+      'justify-content: center !important;' +
+      'gap: 5px !important;' +
+      'padding: 10px 12px !important;' +
+      'border-radius: 10px !important;' +
+      'background: rgba(255, 255, 255, 0.03) !important;' +
+      'border: 1px solid rgba(255, 255, 255, 0.10) !important;' +
+      'color: #e2e8f0 !important;' +
+      'text-decoration: none !important;' +
+      'transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease !important;' +
+    '}' +
+    'footer.ftr .ftr-listicle-badge:hover {' +
+      'background: rgba(255, 255, 255, 0.07) !important;' +
+      'border-color: rgba(255, 255, 255, 0.24) !important;' +
+      'color: #ffffff !important;' +
+      'transform: translateY(-1px) !important;' +
+    '}' +
+    'footer.ftr .ftr-listicle-wm {' +
+      'display: inline-flex !important;' +
+      'align-items: center !important;' +
+      'color: #f8fafc !important;' +
+      'opacity: 0.94 !important;' +
+    '}' +
+    'footer.ftr .ftr-listicle-sub {' +
+      'font-size: 9.5px !important;' +
+      'font-weight: 700 !important;' +
+      'line-height: 1.25 !important;' +
+      'letter-spacing: 0.06em !important;' +
+      'text-transform: uppercase !important;' +
+      'color: #9aa8b2 !important;' +
+    '}' +
+
+    /* Footer Security & Protection Badges (Cloudflare + DMCA) */
+    'footer.ftr .ftr-trust-seals {' +
+      'display: flex !important;' +
+      'flex-wrap: wrap !important;' +
+      'align-items: flex-start !important;' +
+      'gap: 18px !important;' +
+      'margin-top: 16px !important;' +
+      'padding-top: 14px !important;' +
+      'border-top: 1px solid rgba(255, 255, 255, 0.08) !important;' +
+    '}' +
+    'footer.ftr .ftr-seal-block {' +
+      'display: flex !important;' +
+      'flex-direction: column !important;' +
+      'align-items: flex-start !important;' +
+      'gap: 6px !important;' +
+    '}' +
+    'footer.ftr .ftr-seal-lbl {' +
+      'font-size: 10px !important;' +
+      'font-weight: 700 !important;' +
+      'letter-spacing: 0.08em !important;' +
+      'text-transform: uppercase !important;' +
+      'color: #9aa8b2 !important;' +
+      'line-height: 1.2 !important;' +
+    '}' +
+    'footer.ftr .ftr-cf-badge {' +
+      'display: inline-flex !important;' +
+      'flex-direction: column !important;' +
+      'align-items: flex-start !important;' +
+      'gap: 1px !important;' +
+      'text-decoration: none !important;' +
+      'color: #ffffff !important;' +
+      'padding: 2px 0 !important;' +
+    '}' +
+    'footer.ftr .dmca-badge {' +
+      'display: inline-flex !important;' +
+      'align-items: center !important;' +
+      'line-height: 1 !important;' +
+    '}' +
+    'footer.ftr .dmca-badge img {' +
+      'display: block !important;' +
+      'height: 24px !important;' +
+      'width: auto !important;' +
+    '}' +
+
+    /* Footer left logo below trust seals, centered copyright, and huge bottom wordmark */
     'footer.ftr .ftr-left-logo {' +
       'display: inline-flex !important;' +
       'align-items: center !important;' +
@@ -774,7 +914,7 @@ function injectDropdownStyles(){
     syncHeaderBottom();
   }
 
-  // Upgrade Footer with Services, Industries, Locations, Free Resources, Free Tools, About, Blogs
+  // Upgrade Footer with Review Stickers -> Listicle Wordmark Badges -> Security/DMCA Seals -> Brand Logo
   var ftr = document.querySelector('footer.ftr');
   if(ftr){
     var stickersHtml = REVIEW_BADGES.map(function(b){
@@ -783,6 +923,33 @@ function injectDropdownStyles(){
         '<span class="ftr-sticker-meta"><span class="ftr-sticker-name">' + b.name + '</span><span class="ftr-sticker-sub">' + b.sub + '</span></span>' +
       '</a>';
     }).join('');
+
+    var listicleBadgesHtml = LISTICLE_BADGES.map(function(b){
+      return '<a class="ftr-listicle-badge" href="' + b.url + '" target="_blank" rel="noopener noreferrer" aria-label="' + b.name + ' — ' + b.sub + '" title="' + b.titleAttr + '">' +
+        '<span class="ftr-listicle-wm">' + b.wordmarkSvg + '</span>' +
+        '<span class="ftr-listicle-sub">' + b.sub + '</span>' +
+      '</a>';
+    }).join('');
+
+    var trustSealsHtml =
+      '<div class="ftr-trust-seals">' +
+        '<div class="ftr-seal-block">' +
+          '<span class="ftr-seal-lbl">We are secured by:</span>' +
+          '<div class="ftr-cf-badge" aria-label="Secured by Cloudflare">' +
+            '<svg width="112" height="32" viewBox="0 0 140 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+              '<path d="M98.4 22.8H60.2C59.8 22.8 59.5 22.4 59.6 22C60.4 18.8 63.3 16.5 66.7 16.5C67.1 16.5 67.5 16.5 67.9 16.6C69.6 12.1 74 8.9 79.1 8.9C85.5 8.9 90.8 13.9 91.2 20.2C92.1 19.7 93.2 19.4 94.3 19.4C97.5 19.4 100.1 21.8 100.4 24.9C100.4 25.1 100.2 25.3 100 25.3H98.4V22.8Z" fill="#F38020"/>' +
+              '<path d="M103.5 18.6C103.2 18.6 102.9 18.6 102.6 18.7C102.4 18.7 102.3 18.9 102.2 19.1L101.3 22.2C100.9 23.5 101.1 24.7 101.8 25.4C102.4 26 103.4 26.4 104.6 26.4H109.7C110.1 26.4 110.4 26.1 110.5 25.7C110.9 24.4 110.7 23.2 110 22.5C109.4 21.9 108.4 21.5 107.2 21.5L103.5 18.6Z" fill="#FAAD3F"/>' +
+              '<text x="0" y="37" fill="#FFFFFF" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.16em">CLOUDFLARE</text>' +
+            '</svg>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ftr-seal-block">' +
+          '<span class="ftr-seal-lbl">We are protected by:</span>' +
+          '<a href="//www.dmca.com/Protection/Status.aspx?ID=36622459-429b-4d30-8dd6-8e6d0fbbbb8b" title="DMCA.com Protection Status" class="dmca-badge" target="_blank" rel="noopener noreferrer">' +
+            '<img src="https://images.dmca.com/Badges/dmca_protected_sml_120a.png?ID=36622459-429b-4d30-8dd6-8e6d0fbbbb8b" alt="DMCA.com Protection Status" />' +
+          '</a>' +
+        '</div>' +
+      '</div>';
 
     var socialsHtml = SOCIALS.map(function(s){
       return '<a class="ftr-soc-btn" href="' + s.url + '" target="_blank" rel="noopener noreferrer" aria-label="' + s.name + '" title="' + s.name + '">' + s.svg + '</a>';
@@ -813,6 +980,8 @@ function injectDropdownStyles(){
             '&#128222; <a href="tel:+919451300365">+91 9451300365</a><br>' +
             '&#128222; <a href="tel:+919455536550">+91 9455536550</a></p>' +
             '<div class="ftr-stickers">' + stickersHtml + '</div>' +
+            '<div class="ftr-listicle-badges">' + listicleBadgesHtml + '</div>' +
+            trustSealsHtml +
             '<a class="ftr-left-logo" href="/" aria-label="Indian Digitals home">' +
               getLogoSvg(30) +
               getBrandWordmarkHtml('#F55F08') +
@@ -859,6 +1028,14 @@ function injectDropdownStyles(){
         '<p class="ftr-copy-center">&copy; Indian Digitals 2026. All rights reserved.</p>' +
         '<span class="ftr-giant-wordmark" aria-hidden="true">Indian<b>Digitals</b></span>' +
       '</div>';
+
+    // Load DMCA Badge Helper script dynamically (since innerHTML <script> tags don't execute)
+    if(!document.querySelector('script[src*="DMCABadgeHelper.min.js"]')){
+      var dmcaScript = document.createElement('script');
+      dmcaScript.src = 'https://images.dmca.com/Badges/DMCABadgeHelper.min.js';
+      dmcaScript.async = true;
+      document.body.appendChild(dmcaScript);
+    }
   }
 })();
 
